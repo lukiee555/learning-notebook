@@ -1,0 +1,169 @@
+{
+ "title": "Search in a 2D Matrix",
+ "subtitle": "Read the matrix as one long sorted array",
+ "aside": "One index for two dimensions",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "as one array",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12"
+      ],
+      "marks": {
+       "5": "orange",
+       "7": "green"
+      },
+      "pointers": {
+       "5": "mid",
+       "7": "target"
+      }
+     }
+    },
+    {
+     "code": "mat = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], target = 8\noutput = true"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Search the places 0 to n × m - 1.",
+      "Turn mid into a cell: row = mid / m, column = mid % m.",
+      "Compare and halve, as in a normal binary search."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** row = index / columns, column = index % columns"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "mid",
+       "Cell",
+       "Next"
+      ],
+      [
+       "0",
+       "11",
+       "5",
+       "row 1, column 1: 6",
+       "too small"
+      ],
+      [
+       "6",
+       "11",
+       "8",
+       "row 2, column 0: 9",
+       "too large"
+      ],
+      [
+       "6",
+       "7",
+       "6",
+       "row 1, column 2: 7",
+       "too small"
+      ],
+      [
+       "7",
+       "7",
+       "7",
+       "row 1, column 3: 8",
+       "found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "m = len(mat[0])\nlow, high = 0, len(mat) * m - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    value = mat[mid // m][mid % m]\n    if value == target:\n        return True\n    if value < target:\n        low = mid + 1\n    else:\n        high = mid - 1\nreturn False"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every cell",
+       "O(n × m)",
+       "O(1)"
+      ],
+      [
+       "Find the row, then search in it",
+       "O(log n + log m)",
+       "O(1)"
+      ],
+      [
+       "One binary search",
+       "O(log(n × m))",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Dividing by the number of rows instead of the number of columns",
+      "Using this when only the rows and columns are sorted on their own"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Rows follow each other?",
+    "One long array"
+   ],
+   [
+    "Rows and columns sorted?",
+    "Staircase from a corner"
+   ],
+   [
+    "Nothing sorted?",
+    "Look at every cell"
+   ]
+  ]
+ },
+ "tall": true
+}

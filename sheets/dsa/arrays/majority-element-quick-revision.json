@@ -1,0 +1,176 @@
+{
+ "title": "Majority Element",
+ "subtitle": "Let different values cancel each other",
+ "aside": "Boyer-Moore voting",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "7",
+       "0",
+       "0",
+       "1",
+       "7",
+       "7",
+       "2",
+       "7",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "4": "green",
+       "5": "green",
+       "7": "green",
+       "8": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [7, 0, 0, 1, 7, 7, 2, 7, 7]\noutput = 7, five times out of nine"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Keep one candidate and a count.",
+      "Count is 0: the current value becomes the candidate.",
+      "Same as the candidate: count + 1. Different: count - 1.",
+      "The last candidate is the answer.",
+      "Not sure a majority exists? Count it once more."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the majority has more votes than all others together"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Value",
+       "Candidate",
+       "Count"
+      ],
+      [
+       "7",
+       "7",
+       "1"
+      ],
+      [
+       "0",
+       "7",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "7, 7",
+       "7",
+       "2"
+      ],
+      [
+       "2",
+       "7",
+       "1"
+      ],
+      [
+       "7, 7",
+       "7",
+       "3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "candidate, count = None, 0\nfor number in nums:\n    if count == 0:\n        candidate = number\n    count += 1 if number == candidate else -1\nreturn candidate"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count with a hash map",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Sort and take the middle",
+       "O(n log n)",
+       "O(1) extra"
+      ],
+      [
+       "Voting",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Trusting the candidate when a majority is not promised: count it again",
+      "Thinking the final count is how often the value appears"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "More than n/2?",
+    "One candidate"
+   ],
+   [
+    "More than n/3?",
+    "Two candidates"
+   ],
+   [
+    "Most frequent, no majority?",
+    "Hash map"
+   ]
+  ]
+ }
+}

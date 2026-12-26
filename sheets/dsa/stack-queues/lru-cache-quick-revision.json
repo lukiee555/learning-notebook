@@ -1,0 +1,151 @@
+{
+ "title": "LRU Cache",
+ "subtitle": "A map finds the entry, a list knows its age",
+ "aside": "Hash map plus doubly linked list",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "oldest",
+       "tone": "red"
+      },
+      {
+       "t": "key 2"
+      },
+      {
+       "t": "key 1"
+      },
+      {
+       "t": "newest",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "capacity 2: put(1,1), put(2,2), get(1) = 1\nput(3,3) removes key 2, so get(2) = -1"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The list goes from oldest to newest, with a dummy node at both ends.",
+      "get: find the node, move it to the newest end.",
+      "put: a known key is removed first.",
+      "Add the node at the newest end and to the map.",
+      "Too many: remove the node after the oldest dummy, also from the map."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** every use moves the entry to the newest end"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Capacity 2"
+    },
+    {
+     "table": [
+      [
+       "Call",
+       "Oldest to newest",
+       "Returns"
+      ],
+      [
+       "put 1, put 2",
+       "1, 2",
+       "nothing"
+      ],
+      [
+       "get 1",
+       "2, 1",
+       "1"
+      ],
+      [
+       "put 3",
+       "1, 3",
+       "2 is removed"
+      ],
+      [
+       "get 2",
+       "1, 3",
+       "-1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.data = OrderedDict()  # a hash map with a linked list inside\n\n    def get(self, key):\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Map with a time for each entry",
+       "put O(n)",
+       "O(capacity)"
+      ],
+      [
+       "Hash map and doubly linked list",
+       "O(1)",
+       "O(capacity)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Not saving the key in the node: you need it to clean the map",
+      "Forgetting that `get` also counts as a use",
+      "A singly linked list: removing a node then needs its previous node"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Oldest use goes?",
+    "LRU"
+   ],
+   [
+    "Fewest uses go?",
+    "LFU"
+   ],
+   [
+    "Built-in allowed?",
+    "LinkedHashMap or OrderedDict"
+   ]
+  ]
+ },
+ "tall": true
+}

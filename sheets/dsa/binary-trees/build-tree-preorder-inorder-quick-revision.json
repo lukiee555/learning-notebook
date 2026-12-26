@@ -1,0 +1,173 @@
+{
+ "title": "Build a Tree from Preorder and Inorder",
+ "subtitle": "Preorder names the root, inorder splits the sides",
+ "aside": "Divide and build",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "preorder",
+      "cells": [
+       "3",
+       "9",
+       "20",
+       "15",
+       "7"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "green",
+       "2": "orange",
+       "3": "orange",
+       "4": "orange"
+      },
+      "pointers": {
+       "0": "root"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "inorder",
+      "cells": [
+       "9",
+       "3",
+       "15",
+       "20",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "blue",
+       "2": "orange",
+       "3": "orange",
+       "4": "orange"
+      },
+      "pointers": {
+       "1": "root"
+      }
+     }
+    },
+    {
+     "code": "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]\noutput = [3, 9, 20, null, null, 15, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Save each value's place in inorder.",
+      "Take the next value in preorder: it is the root.",
+      "In inorder, everything left of it is the left side.",
+      "Build the left side, then the right side.",
+      "An empty range means no node."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the first in preorder is the root"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Next root",
+       "Left part of inorder",
+       "Right part"
+      ],
+      [
+       "3",
+       "9",
+       "15, 20, 7"
+      ],
+      [
+       "9",
+       "empty",
+       "empty"
+      ],
+      [
+       "20",
+       "15",
+       "7"
+      ],
+      [
+       "15, then 7",
+       "empty",
+       "empty"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "place = {value: i for i, value in enumerate(inorder)}\nvalues = iter(preorder)\ndef build(low, high):\n    if low > high:\n        return None\n    root = TreeNode(next(values))\n    mid = place[root.val]\n    root.left = build(low, mid - 1)\n    root.right = build(mid + 1, high)\n    return root\nreturn build(0, len(inorder) - 1)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Search for the root in inorder each time",
+       "O(n²)",
+       "O(h)"
+      ],
+      [
+       "Map from value to its place in inorder",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Building the right side first: preorder lists the left side first",
+      "Cutting the lists into new ones in every call: O(n²) copying",
+      "Expecting it to work with repeated values"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Preorder + inorder?",
+    "Root from the front, left first"
+   ],
+   [
+    "Postorder + inorder?",
+    "Root from the back, right first"
+   ],
+   [
+    "BST preorder alone?",
+    "Use value limits"
+   ]
+  ]
+ }
+}

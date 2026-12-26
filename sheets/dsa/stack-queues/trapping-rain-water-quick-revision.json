@@ -1,0 +1,188 @@
+{
+ "title": "Trapping Rainwater",
+ "subtitle": "The lower side decides how high the water stands",
+ "aside": "Two pointers with the highest wall from each side",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "height",
+      "cells": [
+       "0",
+       "1",
+       "0",
+       "2",
+       "1",
+       "0",
+       "1",
+       "3",
+       "2",
+       "1",
+       "2",
+       "1"
+      ],
+      "marks": {
+       "3": "orange",
+       "7": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "water",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "2",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "marks": {
+       "2": "blue",
+       "4": "blue",
+       "5": "blue",
+       "6": "blue",
+       "9": "blue"
+      }
+     }
+    },
+    {
+     "code": "height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]\noutput = 6"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Pointers at both ends. Keep the highest wall seen from each side.",
+      "Work on the side with the lower bar.",
+      "Raise that side's highest wall if needed.",
+      "Add highest wall - bar, then move the pointer."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** water here = lower of the two highest walls - own height"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "height = [3, 0, 2]"
+    },
+    {
+     "table": [
+      [
+       "Left bar",
+       "Right bar",
+       "Side",
+       "Highest there",
+       "Water"
+      ],
+      [
+       "3",
+       "2",
+       "right",
+       "2",
+       "0"
+      ],
+      [
+       "3",
+       "0",
+       "right",
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3",
+       "stop",
+       "-",
+       "2 in total"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "left, right = 0, len(height) - 1\nhigh_left = high_right = water = 0\nwhile left < right:\n    if height[left] <= height[right]:\n        high_left = max(high_left, height[left])\n        water += high_left - height[left]\n        left += 1\n    else:\n        high_right = max(high_right, height[right])\n        water += high_right - height[right]\n        right -= 1\nreturn water"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "For each bar, look for the highest on both sides",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Save the highest from the left and from the right",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Two pointers",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Taking the higher of the two walls: water runs over the lower one",
+      "Adding negative water: raise the highest wall before you subtract"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Water over all bars?",
+    "Highest wall from both sides"
+   ],
+   [
+    "Two walls only?",
+    "Container with most water"
+   ],
+   [
+    "In 2D?",
+    "Heap from the border inwards"
+   ]
+  ]
+ },
+ "tall": true
+}

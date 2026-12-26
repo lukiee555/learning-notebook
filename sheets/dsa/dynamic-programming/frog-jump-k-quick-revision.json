@@ -1,0 +1,144 @@
+{
+ "title": "Frog Jump with K Distances",
+ "subtitle": "The same frog, now with up to k choices",
+ "aside": "One state, a loop over the choices",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "heights",
+      "cells": [
+       "10",
+       "5",
+       "20",
+       "0",
+       "15"
+      ],
+      "marks": {
+       "0": "green",
+       "2": "green",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "code": "heights = [10, 5, 20, 0, 15], k = 2\noutput = 15, by the stones 0, 2, 4: 10 + 5"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "State: the lowest cost to reach stone i.",
+      "For j from 1 to k, look at stone i - j if it exists.",
+      "Its cost + the height difference is one choice.",
+      "Keep the smallest choice."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** check that i - j is not below 0"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Stone",
+       "Choices, k = 2",
+       "Cost"
+      ],
+      [
+       "1",
+       "0 + 5",
+       "5"
+      ],
+      [
+       "2",
+       "5 + 15, 0 + 10",
+       "10"
+      ],
+      [
+       "3",
+       "10 + 20, 5 + 5",
+       "10"
+      ],
+      [
+       "4",
+       "10 + 15, 10 + 5",
+       "15"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "cost = [0] * len(heights)\nfor i in range(1, len(heights)):\n    cost[i] = min(cost[j] + abs(heights[i] - heights[j])\n                  for j in range(max(0, i - k), i))\nreturn cost[-1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every path",
+       "O(kⁿ)",
+       "O(n)"
+      ],
+      [
+       "Table with an inner loop over k",
+       "O(n × k)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Comparing with stone i - 1 inside the loop instead of i - j",
+      "Stopping the inner loop one stone early, so stone 0 is never used"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "k is 1 or 2?",
+    "Frog Jump"
+   ],
+   [
+    "k is large?",
+    "Keep the last k costs"
+   ],
+   [
+    "Counting ways instead?",
+    "Add the choices"
+   ]
+  ]
+ }
+}

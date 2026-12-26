@@ -1,0 +1,158 @@
+{
+ "title": "Aggressive Cows",
+ "subtitle": "Guess the gap and place the cows greedily",
+ "aside": "Largest answer that works",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "sorted stalls",
+      "cells": [
+       "0",
+       "3",
+       "4",
+       "7",
+       "9",
+       "10"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "3": "green",
+       "5": "green"
+      }
+     }
+    },
+    {
+     "code": "stalls = [0, 3, 4, 7, 10, 9], k = 4\noutput = 3, with cows at 0, 3, 7, 10"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the stalls.",
+      "Guess a gap between 1 and last - first.",
+      "Put a cow in the first stall. Then take every stall that is at least one gap further.",
+      "k cows fit: save the gap and try a larger one.",
+      "They do not fit: try a smaller one."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** maximise the minimum means binary search on that minimum"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "Gap",
+       "Cows placed at",
+       "Next"
+      ],
+      [
+       "1",
+       "10",
+       "5",
+       "0, 7",
+       "2 only: smaller"
+      ],
+      [
+       "1",
+       "4",
+       "2",
+       "0, 3, 7, 9",
+       "fits: larger"
+      ],
+      [
+       "3",
+       "4",
+       "3",
+       "0, 3, 7, 10",
+       "fits: larger"
+      ],
+      [
+       "4",
+       "4",
+       "4",
+       "0, 4, 9",
+       "3 only: answer 3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "nums.sort()\ndef fits(gap):\n    placed, last = 1, nums[0]\n    for stall in nums:\n        if stall - last >= gap:\n            placed += 1\n            last = stall\n    return placed >= k\nlow, high, best = 1, nums[-1] - nums[0], 0\nwhile low <= high:\n    gap = (low + high) // 2\n    if fits(gap):\n        best, low = gap, gap + 1\n    else:\n        high = gap - 1\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try gap 1, 2, 3 and so on",
+       "O(n × d)",
+       "O(1)"
+      ],
+      [
+       "Binary search on the gap",
+       "O(n log d)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Forgetting to sort the stalls",
+      "Going to smaller gaps after a gap that fits"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Maximise the minimum?",
+    "Fits: go larger"
+   ],
+   [
+    "Minimise the maximum?",
+    "Fits: go smaller"
+   ],
+   [
+    "Check is greedy?",
+    "Take the first that fits"
+   ]
+  ]
+ },
+ "tall": true
+}

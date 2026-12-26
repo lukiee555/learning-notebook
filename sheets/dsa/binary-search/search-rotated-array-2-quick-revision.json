@@ -1,0 +1,152 @@
+{
+ "title": "Search in a Rotated Array with Duplicates",
+ "subtitle": "When both ends equal the middle, step in from both sides",
+ "aside": "The same search plus one extra case",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "unclear",
+      "cells": [
+       "3",
+       "1",
+       "3",
+       "3",
+       "3"
+      ],
+      "marks": {
+       "0": "red",
+       "2": "red",
+       "4": "red"
+      },
+      "pointers": {
+       "0": "low",
+       "2": "mid",
+       "4": "high"
+      }
+     }
+    },
+    {
+     "code": "nums = [7, 8, 1, 2, 3, 3, 3, 4, 5, 6], target = 3\noutput = true"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The middle is the target: return true.",
+      "low, mid and high hold the same value: low + 1 and high - 1.",
+      "Otherwise find the sorted half, as before.",
+      "Go to the half that can hold the target."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** low, mid and high are equal: no half can be ruled out"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [3, 1, 3, 3, 3], target = 1"
+    },
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "mid",
+       "Action"
+      ],
+      [
+       "0",
+       "4",
+       "2, value 3",
+       "all equal 3: shrink both ends"
+      ],
+      [
+       "1",
+       "3",
+       "2, value 3",
+       "right half sorted, 1 is not in it: go left"
+      ],
+      [
+       "1",
+       "1",
+       "1, value 1",
+       "found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "low, high = 0, len(nums) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    if nums[mid] == target:\n        return True\n    if nums[low] == nums[mid] == nums[high]:\n        low += 1\n        high -= 1\n    elif nums[low] <= nums[mid]:\n        if nums[low] <= target < nums[mid]:\n            high = mid - 1\n        else:\n            low = mid + 1\n    elif nums[mid] < target <= nums[high]:\n        low = mid + 1\n    else:\n        high = mid - 1\nreturn False"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every number",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "Binary search that shrinks on a tie",
+       "O(log n), worst O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Leaving out the tie case, so the wrong half is thrown away",
+      "Promising O(log n) in an interview: say when it becomes O(n)"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Ends and middle equal?",
+    "Shrink by one"
+   ],
+   [
+    "Otherwise?",
+    "Use the sorted half"
+   ],
+   [
+    "All different?",
+    "The tie never happens"
+   ]
+  ]
+ },
+ "tall": true
+}

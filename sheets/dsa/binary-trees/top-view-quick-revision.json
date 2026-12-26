@@ -1,0 +1,236 @@
+{
+ "title": "Top View of a Binary Tree",
+ "subtitle": "The first node met in each column",
+ "aside": "BFS with a column number",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "4",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "green"
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "5",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "green"
+       },
+       "n5": {
+        "t": "6",
+        "at": [
+         5,
+         3
+        ]
+       },
+       "n2": {
+        "t": "3",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "7",
+        "at": [
+         7,
+         3
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 2, 3, 4, 5, 6, 7]\noutput = [4, 2, 1, 3, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Put (root, column 0) in a queue.",
+      "Take a node. If its column is new, save it.",
+      "Left child gets column - 1, right child column + 1.",
+      "Read the saved nodes from the smallest column to the largest."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** save a column only once"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "Column",
+       "Saved?"
+      ],
+      [
+       "1",
+       "0",
+       "yes"
+      ],
+      [
+       "2",
+       "-1",
+       "yes"
+      ],
+      [
+       "3",
+       "1",
+       "yes"
+      ],
+      [
+       "4",
+       "-2",
+       "yes"
+      ],
+      [
+       "5 and 6",
+       "0",
+       "no, 1 is above them"
+      ],
+      [
+       "7",
+       "2",
+       "yes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "if not root:\n    return []\nfirst, queue = {}, deque([(root, 0)])\nwhile queue:\n    node, col = queue.popleft()\n    first.setdefault(col, node.val)\n    if node.left:\n        queue.append((node.left, col - 1))\n    if node.right:\n        queue.append((node.right, col + 1))\nreturn [first[c] for c in range(min(first), max(first) + 1)]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "DFS that also compares depth",
+       "O(n log n)",
+       "O(n)"
+      ],
+      [
+       "BFS, keep the first node of each column",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Plain DFS: it can reach a deep node in a column before a higher one",
+      "Overwriting a column that is already saved"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "From above?",
+    "First in each column"
+   ],
+   [
+    "From below?",
+    "Last in each column"
+   ],
+   [
+    "From the side?",
+    "One per level"
+   ]
+  ]
+ }
+}

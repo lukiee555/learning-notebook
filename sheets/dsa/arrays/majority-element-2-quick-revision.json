@@ -1,0 +1,155 @@
+{
+ "title": "Majority Element II",
+ "subtitle": "At most two values can pass n / 3, so keep two candidates",
+ "aside": "Voting with two candidates",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "1",
+       "2",
+       "1",
+       "1",
+       "3",
+       "2",
+       "2"
+      ],
+      "marks": {
+       "0": "green",
+       "2": "green",
+       "3": "green",
+       "1": "orange",
+       "5": "orange",
+       "6": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [1, 2, 1, 1, 3, 2, 2]\noutput = [1, 2], each three times out of seven"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The value equals a candidate: add 1 to its count.",
+      "Otherwise, a count is 0: this value takes that place with count 1.",
+      "Otherwise, take 1 away from both counts.",
+      "Count both candidates again and keep those above n / 3."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** always count the two again at the end"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Value",
+       "Candidate A",
+       "Candidate B"
+      ],
+      [
+       "1",
+       "1, count 1",
+       "none"
+      ],
+      [
+       "2",
+       "1, count 1",
+       "2, count 1"
+      ],
+      [
+       "1, 1",
+       "1, count 3",
+       "2, count 1"
+      ],
+      [
+       "3",
+       "1, count 2",
+       "2, count 0"
+      ],
+      [
+       "2, 2",
+       "1, count 2",
+       "2, count 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "a = b = None\ncount_a = count_b = 0\nfor x in nums:\n    if x == a:\n        count_a += 1\n    elif x == b:\n        count_b += 1\n    elif count_a == 0:\n        a, count_a = x, 1\n    elif count_b == 0:\n        b, count_b = x, 1\n    else:\n        count_a -= 1\n        count_b -= 1\nreturn [x for x in {a, b} if x is not None and nums.count(x) > len(nums) // 3]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Hash map of counts",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Two candidates, then a check",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Checking for a zero count before checking for a match, so one value fills both places",
+      "Skipping the final count: the candidates may be wrong"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Above n/2?",
+    "One candidate"
+   ],
+   [
+    "Above n/3?",
+    "Two candidates"
+   ],
+   [
+    "Above n/k?",
+    "k - 1 candidates in a map"
+   ]
+  ]
+ },
+ "tall": true
+}

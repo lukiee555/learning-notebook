@@ -1,0 +1,164 @@
+{
+ "title": "Best Time to Buy and Sell Stock",
+ "subtitle": "Remember the cheapest day so far and test selling today",
+ "aside": "Keep the best of the past",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "prices",
+      "cells": [
+       "10",
+       "7",
+       "5",
+       "8",
+       "11",
+       "9"
+      ],
+      "marks": {
+       "2": "green",
+       "4": "orange"
+      },
+      "pointers": {
+       "2": "buy",
+       "4": "sell"
+      }
+     }
+    },
+    {
+     "code": "prices = [10, 7, 5, 8, 11, 9]\noutput = 6: buy at 5, sell at 11"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start with the lowest = first price and profit = 0.",
+      "For each day, profit if sold today = price - lowest.",
+      "Keep the larger profit.",
+      "Then lower `lowest` if today is cheaper."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** update the profit before or after the minimum, both work"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Price",
+       "Lowest before",
+       "Sell today",
+       "Best"
+      ],
+      [
+       "7",
+       "10",
+       "-3",
+       "0"
+      ],
+      [
+       "5",
+       "7",
+       "-2",
+       "0"
+      ],
+      [
+       "8",
+       "5",
+       "3",
+       "3"
+      ],
+      [
+       "11",
+       "5",
+       "6",
+       "6"
+      ],
+      [
+       "9",
+       "5",
+       "4",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "lowest, best = prices[0], 0\nfor price in prices:\n    best = max(best, price - lowest)\n    lowest = min(lowest, price)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every pair of days",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Track the lowest price so far",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Using the overall minimum and maximum: the maximum may come first",
+      "Returning a negative number when prices only fall"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One trade?",
+    "Lowest so far"
+   ],
+   [
+    "Any number of trades?",
+    "Add every rise"
+   ],
+   [
+    "At most k trades?",
+    "DP with day, holding and trades left"
+   ]
+  ]
+ }
+}

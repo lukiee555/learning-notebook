@@ -1,0 +1,188 @@
+{
+ "title": "Intersection Point of Two Linked Lists",
+ "subtitle": "Walk both lists, then switch: both paths are equally long",
+ "aside": "Equal total distance",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "1"
+      },
+      {
+       "t": "2"
+      },
+      {
+       "t": "4",
+       "tone": "green"
+      },
+      {
+       "t": "5",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "t": "3"
+      },
+      {
+       "t": "4",
+       "tone": "green"
+      },
+      {
+       "t": "5",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "list A = 1 -> 2 -> 4 -> 5, list B = 3 -> 4 -> 5\n4 and 5 are the same nodes: output = the node 4"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "One pointer starts at each head.",
+      "Both move by one node at a time.",
+      "A pointer that reaches null starts again at the other head.",
+      "They meet at the first shared node, or both at null."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** at the end of one list, continue with the head of the other"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "A = 1, 2, 4, 5 and B = 3, 4, 5"
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "Pointer a",
+       "Pointer b"
+      ],
+      [
+       "0",
+       "1",
+       "3"
+      ],
+      [
+       "1",
+       "2",
+       "4"
+      ],
+      [
+       "2",
+       "4",
+       "5"
+      ],
+      [
+       "3",
+       "5",
+       "null"
+      ],
+      [
+       "4",
+       "null",
+       "1"
+      ],
+      [
+       "5",
+       "3",
+       "2"
+      ],
+      [
+       "6",
+       "4",
+       "4, same node"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "a, b = headA, headB\nwhile a is not b:\n    a = a.next if a else headB\n    b = b.next if b else headA\nreturn a"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Save the nodes of A in a set",
+       "O(n + m)",
+       "O(n)"
+      ],
+      [
+       "Skip the difference in length, walk together",
+       "O(n + m)",
+       "O(1)"
+      ],
+      [
+       "Switch heads",
+       "O(n + m)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Comparing values: equal numbers can be in different nodes",
+      "Switching at the last node instead of at null: without a shared part it never ends"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Two lists meet?",
+    "Switch heads"
+   ],
+   [
+    "One list with a loop?",
+    "Slow and fast"
+   ],
+   [
+    "Parent links in a tree?",
+    "The same trick gives the LCA"
+   ]
+  ]
+ }
+}

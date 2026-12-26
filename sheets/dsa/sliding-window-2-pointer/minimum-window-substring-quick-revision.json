@@ -1,0 +1,149 @@
+{
+ "title": "Minimum Window Substring",
+ "subtitle": "Grow until everything is inside, then squeeze",
+ "aside": "Shortest valid window",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "s",
+      "cells": [
+       "A",
+       "D",
+       "O",
+       "B",
+       "E",
+       "C",
+       "O",
+       "D",
+       "E",
+       "B",
+       "A",
+       "N",
+       "C"
+      ],
+      "marks": {
+       "9": "green",
+       "10": "green",
+       "11": "blue",
+       "12": "green"
+      }
+     }
+    },
+    {
+     "code": "s = \"ADOBECODEBANC\", t = \"ABC\"\noutput = \"BANC\""
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`need` holds the counts of t. `missing` = length of t.",
+      "A letter enters. If it was still needed, missing - 1. Then need - 1.",
+      "While missing is 0: save the window if it is shorter.",
+      "Take out the left letter: need + 1. If need is now above 0, missing + 1."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** count how many letters are still missing"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Right reaches",
+       "Window that has all",
+       "Best"
+      ],
+      [
+       "C at 5",
+       "ADOBEC",
+       "ADOBEC, 6"
+      ],
+      [
+       "A at 10",
+       "CODEBA",
+       "ADOBEC, 6"
+      ],
+      [
+       "C at 12",
+       "BANC",
+       "BANC, 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "need, missing, left, best = Counter(t), len(t), 0, None\nfor right, c in enumerate(s):\n    if need[c] > 0:\n        missing -= 1\n    need[c] -= 1\n    while missing == 0:\n        if best is None or right - left < best[1] - best[0]:\n            best = (left, right)\n        need[s[left]] += 1\n        if need[s[left]] > 0:\n            missing += 1\n        left += 1\nreturn s[best[0]:best[1] + 1] if best else \"\""
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every piece",
+       "O(n²)",
+       "O(alphabet)"
+      ],
+      [
+       "Window with a missing counter",
+       "O(n + m)",
+       "O(alphabet)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Ignoring repeated letters in t: \"aa\" needs two",
+      "Saving the best window only once, before squeezing"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Shortest that contains all?",
+    "Squeeze while valid"
+   ],
+   [
+    "Longest that keeps a rule?",
+    "Shrink while broken"
+   ],
+   [
+    "Letters must be in order?",
+    "Minimum window subsequence"
+   ]
+  ]
+ },
+ "tall": true
+}

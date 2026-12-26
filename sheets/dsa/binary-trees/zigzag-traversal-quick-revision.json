@@ -1,0 +1,215 @@
+{
+ "title": "Zigzag Level Order Traversal",
+ "subtitle": "Level order that changes direction every level",
+ "aside": "Normal BFS, flip how you save",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n1": {
+        "t": "2",
+        "at": [
+         1,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n4": {
+        "t": "4",
+        "at": [
+         2,
+         3
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         3,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "8",
+        "at": [
+         4,
+         3
+        ],
+        "tone": "green"
+       },
+       "n2": {
+        "t": "3",
+        "at": [
+         5,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n6": {
+        "t": "5",
+        "at": [
+         6,
+         3
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 2, 3, null, 4, 8, 5]\noutput = [[1], [3, 2], [4, 8, 5]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Do a normal level order with a queue.",
+      "Make a list of `size` places for the level.",
+      "Left to right: node i goes to place i.",
+      "Right to left: node i goes to place size - 1 - i.",
+      "Flip the direction after each level."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** never change the queue order, only the place you write to"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Level",
+       "Direction",
+       "Out of the queue",
+       "Saved"
+      ],
+      [
+       "0",
+       "left to right",
+       "1",
+       "[1]"
+      ],
+      [
+       "1",
+       "right to left",
+       "2, 3",
+       "[3, 2]"
+      ],
+      [
+       "2",
+       "left to right",
+       "4, 8, 5",
+       "[4, 8, 5]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "if not root:\n    return []\nout, queue, left_to_right = [], deque([root]), True\nwhile queue:\n    size = len(queue)\n    row = [0] * size\n    for i in range(size):\n        node = queue.popleft()\n        row[i if left_to_right else size - 1 - i] = node.val\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    out.append(row)\n    left_to_right = not left_to_right\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Level order, then reverse every second list",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Fill a fixed list from the front or the back",
+       "O(n)",
+       "O(w)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Adding the right child first on odd levels, which breaks the order of later levels",
+      "Flipping the direction inside the inner loop"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One list per level?",
+    "Level order"
+   ],
+   [
+    "Every second level turned?",
+    "Zigzag"
+   ],
+   [
+    "Only one node per level?",
+    "Right or left view"
+   ]
+  ]
+ },
+ "tall": true
+}

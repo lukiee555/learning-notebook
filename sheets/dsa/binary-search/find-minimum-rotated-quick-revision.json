@@ -1,0 +1,166 @@
+{
+ "title": "Find the Minimum in a Rotated Sorted Array",
+ "subtitle": "Compare the middle with the right end",
+ "aside": "Search for the drop",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "4",
+       "5",
+       "6",
+       "7",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "marks": {
+       "4": "green",
+       "3": "orange"
+      },
+      "pointers": {
+       "0": "low",
+       "3": "mid",
+       "7": "high"
+      }
+     }
+    },
+    {
+     "code": "nums = [4, 5, 6, 7, 0, 1, 2, 3]\noutput = 0"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Loop while low < high.",
+      "`nums[mid] > nums[high]`: the drop is on the right, low = mid + 1.",
+      "Otherwise mid may be the minimum: high = mid.",
+      "low and high meet at the minimum."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** larger than the right end means the minimum is to the right"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "mid",
+       "Compare",
+       "Next"
+      ],
+      [
+       "0",
+       "7",
+       "3",
+       "7 > 3",
+       "low = 4"
+      ],
+      [
+       "4",
+       "7",
+       "5",
+       "1 < 3",
+       "high = 5"
+      ],
+      [
+       "4",
+       "5",
+       "4",
+       "0 < 1",
+       "high = 4"
+      ],
+      [
+       "4",
+       "4",
+       "stop",
+       "value 0",
+       "answer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "low, high = 0, len(nums) - 1\nwhile low < high:\n    mid = (low + high) // 2\n    if nums[mid] > nums[high]:\n        low = mid + 1\n    else:\n        high = mid\nreturn nums[low]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every number",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "Binary search for the drop",
+       "O(log n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "`high = mid - 1`, which can throw the minimum away",
+      "Comparing with the left end: in an array that is not rotated this points the wrong way"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Smallest number?",
+    "Compare with the right end"
+   ],
+   [
+    "Number of rotations?",
+    "Position of the smallest"
+   ],
+   [
+    "A target?",
+    "Search the sorted half"
+   ]
+  ]
+ }
+}

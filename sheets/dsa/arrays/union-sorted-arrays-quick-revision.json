@@ -1,0 +1,172 @@
+{
+ "title": "Union of Two Sorted Arrays",
+ "subtitle": "Merge both and skip what you just added",
+ "aside": "Two pointers, take the smaller",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums1",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "marks": {
+       "0": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "nums2",
+      "cells": [
+       "1",
+       "2",
+       "7"
+      ],
+      "marks": {
+       "0": "green"
+      }
+     }
+    },
+    {
+     "code": "nums1 = [1, 2, 3, 4, 5], nums2 = [1, 2, 7]\noutput = [1, 2, 3, 4, 5, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Point at the start of both arrays.",
+      "Take the smaller value and move that pointer.",
+      "Add it only if it differs from the last added value.",
+      "When one array ends, go on with the other."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** compare with the last value you added"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "From nums1",
+       "From nums2",
+       "Taken",
+       "Added?"
+      ],
+      [
+       "1",
+       "1",
+       "1",
+       "yes"
+      ],
+      [
+       "2",
+       "1",
+       "1",
+       "no, same as last"
+      ],
+      [
+       "2",
+       "2",
+       "2",
+       "yes"
+      ],
+      [
+       "3",
+       "2",
+       "2",
+       "no, same as last"
+      ],
+      [
+       "3, 4, 5",
+       "7",
+       "3, 4, 5",
+       "yes"
+      ],
+      [
+       "end",
+       "7",
+       "7",
+       "yes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "out, i, j = [], 0, 0\nwhile i < len(nums1) or j < len(nums2):\n    if j == len(nums2) or (i < len(nums1) and nums1[i] <= nums2[j]):\n        value = nums1[i]\n        i += 1\n    else:\n        value = nums2[j]\n        j += 1\n    if not out or out[-1] != value:\n        out.append(value)\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Put both into a sorted set",
+       "O((n+m) log(n+m))",
+       "O(n + m)"
+      ],
+      [
+       "Merge with two pointers",
+       "O(n + m)",
+       "O(1) extra"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Skipping repeats between the arrays but not inside one array",
+      "Forgetting the rest of the longer array"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "In either array?",
+    "Union: add every new value"
+   ],
+   [
+    "In both?",
+    "Intersection: add only on a match"
+   ],
+   [
+    "Keep repeats?",
+    "Plain merge"
+   ]
+  ]
+ }
+}

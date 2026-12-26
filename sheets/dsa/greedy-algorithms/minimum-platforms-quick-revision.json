@@ -1,0 +1,167 @@
+{
+ "title": "Minimum Platforms",
+ "subtitle": "Count trains that are in the station at the same time",
+ "aside": "Two sorted lists, one timeline",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "arrivals",
+      "cells": [
+       "900",
+       "940",
+       "950",
+       "1100"
+      ],
+      "marks": {
+       "1": "orange",
+       "2": "orange",
+       "3": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "departures",
+      "cells": [
+       "910",
+       "1120",
+       "1130",
+       "1200"
+      ],
+      "marks": {
+       "0": "green"
+      }
+     }
+    },
+    {
+     "code": "arrival = [900, 940, 950, 1100, 1500, 1800]\ndeparture = [910, 1200, 1120, 1130, 1900, 2000]\noutput = 3"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the arrivals and the departures, each on its own.",
+      "Next event is an arrival (time <= next departure): platforms + 1.",
+      "Next event is a departure: platforms - 1.",
+      "Keep the highest number."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** at the same minute, the arrival counts first"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Time",
+       "Event",
+       "In the station"
+      ],
+      [
+       "900",
+       "arrive",
+       "1"
+      ],
+      [
+       "910",
+       "leave",
+       "0"
+      ],
+      [
+       "940, 950, 1100",
+       "arrive three times",
+       "3"
+      ],
+      [
+       "1120, 1130, 1200",
+       "leave three times",
+       "0"
+      ],
+      [
+       "1500, 1800",
+       "arrive twice",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "arrival.sort()\ndeparture.sort()\nnow = best = out = 0\nfor time in arrival:\n    while departure[out] < time:\n        now -= 1\n        out += 1\n    now += 1\n    best = max(best, now)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Compare every train with all others",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Sort both lists and walk",
+       "O(n log n)",
+       "O(1) extra"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Sorting trains as pairs and comparing only neighbours",
+      "Letting a departure at the same minute free the platform first"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "How many at the same time?",
+    "Sorted events"
+   ],
+   [
+    "Which room for whom?",
+    "Heap of end times"
+   ],
+   [
+    "Most in one room?",
+    "Sort by end"
+   ]
+  ]
+ }
+}

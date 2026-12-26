@@ -1,0 +1,174 @@
+{
+ "title": "Sort an Array of 0s, 1s and 2s",
+ "subtitle": "Three zones that grow in one pass",
+ "aside": "Dutch national flag",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "zones",
+      "cells": [
+       "0",
+       "0",
+       "1",
+       "1",
+       "?",
+       "?",
+       "?",
+       "2",
+       "2"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "green",
+       "3": "green",
+       "7": "orange",
+       "8": "orange"
+      },
+      "pointers": {
+       "2": "low",
+       "4": "mid",
+       "6": "high"
+      }
+     }
+    },
+    {
+     "code": "nums = [1, 0, 2, 1, 0]\nresult = [0, 0, 1, 1, 2]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`low` and `mid` start at 0, `high` at the end.",
+      "At mid a **0**: swap with low, move low and mid.",
+      "At mid a **1**: move mid.",
+      "At mid a **2**: swap with high, move only high.",
+      "Stop when mid passes high."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** after swapping with high, look at the same place again"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Array",
+       "low",
+       "mid",
+       "high",
+       "Action"
+      ],
+      [
+       "1 0 2 1 0",
+       "0",
+       "0",
+       "4",
+       "1: mid moves"
+      ],
+      [
+       "1 0 2 1 0",
+       "0",
+       "1",
+       "4",
+       "0: swap with low"
+      ],
+      [
+       "0 1 2 1 0",
+       "1",
+       "2",
+       "4",
+       "2: swap with high"
+      ],
+      [
+       "0 1 0 1 2",
+       "1",
+       "2",
+       "3",
+       "0: swap with low"
+      ],
+      [
+       "0 0 1 1 2",
+       "2",
+       "3",
+       "3",
+       "1: mid moves, done"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "low, mid, high = 0, 0, len(nums) - 1\nwhile mid <= high:\n    if nums[mid] == 0:\n        nums[low], nums[mid] = nums[mid], nums[low]\n        low += 1\n        mid += 1\n    elif nums[mid] == 1:\n        mid += 1\n    else:\n        nums[mid], nums[high] = nums[high], nums[mid]\n        high -= 1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count each value, then refill",
+       "O(n), 2 passes",
+       "O(1)"
+      ],
+      [
+       "Three pointers",
+       "O(n), 1 pass",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Moving mid after a swap with high: the new value was not checked yet",
+      "Stopping at `mid < high`, which leaves the last value unchecked"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Three values?",
+    "Three pointers"
+   ],
+   [
+    "Two values?",
+    "Two pointers from both ends"
+   ],
+   [
+    "More small values?",
+    "Counting sort"
+   ]
+  ]
+ }
+}

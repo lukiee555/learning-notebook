@@ -1,0 +1,183 @@
+{
+ "title": "House Robber on a Circle",
+ "subtitle": "First and last are neighbours, so solve two straight streets",
+ "aside": "Take it or skip it",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "without last",
+      "cells": [
+       "2",
+       "1",
+       "4"
+      ],
+      "marks": {
+       "0": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "without first",
+      "cells": [
+       "1",
+       "4",
+       "9"
+      ],
+      "marks": {
+       "0": "orange",
+       "2": "orange"
+      }
+     }
+    },
+    {
+     "code": "money = [2, 1, 4, 9]\noutput = 10, from the houses with 1 and 9"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "One house: return its money.",
+      "Solve the street without the last house.",
+      "Solve the street without the first house.",
+      "In a street: best = max(skip it, take it + best up to two before).",
+      "Return the larger of the two results."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** leave out the first house, then leave out the last, keep the better"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "money = [2, 1, 4, 9]"
+    },
+    {
+     "table": [
+      [
+       "Street",
+       "House",
+       "Take",
+       "Skip",
+       "Best"
+      ],
+      [
+       "2, 1, 4",
+       "2",
+       "2",
+       "0",
+       "2"
+      ],
+      [
+       "",
+       "1",
+       "1",
+       "2",
+       "2"
+      ],
+      [
+       "",
+       "4",
+       "2 + 4",
+       "2",
+       "6"
+      ],
+      [
+       "1, 4, 9",
+       "1",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "",
+       "4",
+       "4",
+       "1",
+       "4"
+      ],
+      [
+       "",
+       "9",
+       "1 + 9",
+       "4",
+       "10"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def street(houses):\n    two_back = one_back = 0\n    for m in houses:\n        two_back, one_back = one_back, max(one_back, two_back + m)\n    return one_back\nif len(money) == 1:\n    return money[0]\nreturn max(street(money[:-1]), street(money[1:]))"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every set of houses",
+       "O(2ⁿ)",
+       "O(n)"
+      ],
+      [
+       "Two passes of the straight version",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Solving once and removing the first or last house afterwards",
+      "Forgetting the case with one house"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Street in a line?",
+    "One pass"
+   ],
+   [
+    "Street in a circle?",
+    "Two passes"
+   ],
+   [
+    "Houses in a tree?",
+    "Return both answers: taken and skipped"
+   ]
+  ]
+ }
+}

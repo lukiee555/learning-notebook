@@ -1,0 +1,180 @@
+{
+ "title": "Check for a Balanced Binary Tree",
+ "subtitle": "Measure the height and spot imbalance in the same walk",
+ "aside": "Postorder that can fail early",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "3",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "green"
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "blue"
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         3,
+         1
+        ],
+        "tone": "red"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [3, 9, 20, null, null, 15, 7]   gives true\nroot = [1, 2, null, 3]                 gives false"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "An empty tree has height 0.",
+      "Get the left height. If it is -1, return -1.",
+      "Get the right height. If it is -1, return -1.",
+      "If they differ by more than 1, return -1.",
+      "Otherwise return 1 plus the larger height."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** return -1 as soon as a part is not balanced"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "Node",
+       "Left",
+       "Right",
+       "Returns"
+      ],
+      [
+       "3",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "2",
+       "1",
+       "0",
+       "2"
+      ],
+      [
+       "1",
+       "2",
+       "0",
+       "-1, not balanced"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "def height(node):\n    if not node:\n        return 0\n    left = height(node.left)\n    if left == -1:\n        return -1\n    right = height(node.right)\n    if right == -1 or abs(left - right) > 1:\n        return -1\n    return 1 + max(left, right)\nreturn height(root) != -1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Find both heights again at every node",
+       "O(n²) worst",
+       "O(h)"
+      ],
+      [
+       "Height that returns -1 when unbalanced",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Checking only the root: a deeper node can be the unbalanced one",
+      "Calling a separate height function inside every call"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Need height and a yes or no?",
+    "One walk, -1 means no"
+   ],
+   [
+    "Need height and a best value?",
+    "Keep the best outside"
+   ],
+   [
+    "Only the height?",
+    "Plain recursion"
+   ]
+  ]
+ }
+}

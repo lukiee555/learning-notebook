@@ -1,0 +1,163 @@
+{
+ "title": "3 Sum",
+ "subtitle": "Sort, fix one number, close in with two pointers",
+ "aside": "One loop plus two pointers",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "sorted",
+      "cells": [
+       "-3",
+       "-2",
+       "0",
+       "2",
+       "3",
+       "5"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "green",
+       "5": "orange"
+      },
+      "pointers": {
+       "0": "fixed",
+       "1": "left",
+       "5": "right"
+      }
+     }
+    },
+    {
+     "code": "nums = [2, -2, 0, 3, -3, 5]\noutput = [[-3, -2, 5], [-3, 0, 3], [-2, 0, 2]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the numbers.",
+      "Fix `nums[i]`. Skip it if it equals the one before.",
+      "Left starts at i + 1, right at the end.",
+      "Sum below 0: left + 1. Above 0: right - 1.",
+      "Sum is 0: save it, move both, then skip equal left values."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** skip equal numbers at all three places"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Fixed -3 in [-3, -2, 0, 2, 3, 5]"
+    },
+    {
+     "table": [
+      [
+       "Left",
+       "Right",
+       "Sum",
+       "Action"
+      ],
+      [
+       "-2",
+       "5",
+       "0",
+       "save, move both"
+      ],
+      [
+       "0",
+       "3",
+       "0",
+       "save, move both"
+      ],
+      [
+       "2",
+       "2",
+       "pointers meet",
+       "next fixed number"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "nums.sort()\nout = []\nfor i in range(len(nums) - 2):\n    if nums[i] > 0:\n        break\n    if i > 0 and nums[i] == nums[i - 1]:\n        continue\n    left, right = i + 1, len(nums) - 1\n    while left < right:\n        total = nums[i] + nums[left] + nums[right]\n        if total < 0:\n            left += 1\n        elif total > 0:\n            right -= 1\n        else:\n            out.append([nums[i], nums[left], nums[right]])\n            left += 1\n            right -= 1\n            while left < right and nums[left] == nums[left - 1]:\n                left += 1\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Three loops and a set",
+       "O(n³)",
+       "O(answers)"
+      ],
+      [
+       "Two loops and a hash set",
+       "O(n²)",
+       "O(n)"
+      ],
+      [
+       "Sort and two pointers",
+       "O(n²)",
+       "O(1) extra"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Comparing with `nums[i + 1]` to skip repeats: that loses [-1, -1, 2]",
+      "Skipping repeats only for the fixed number"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Two numbers?",
+    "Hash map"
+   ],
+   [
+    "Three numbers?",
+    "Fix one"
+   ],
+   [
+    "Four numbers?",
+    "Fix two"
+   ],
+   [
+    "Closest sum?",
+    "Same loop, keep the nearest"
+   ]
+  ]
+ },
+ "tall": true
+}

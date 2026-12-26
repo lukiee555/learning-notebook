@@ -24,6 +24,11 @@ export async function choose(question, list, given) {
 }
 export async function pickPlace(given) {
   const track = trackById((await choose('Which track? (number)', tracks, given.track)).id);
+  if (track.course && given.after) {
+    const near = track.course.items.find((x) => x.id === given.after);
+    if (!near) throw new Error(`"${given.after}" is not in the course list`);
+    return { track, section: near.section, after: near.id };
+  }
   if (track.course) {
     let q = given.problem || given.title;
     for (;;) {

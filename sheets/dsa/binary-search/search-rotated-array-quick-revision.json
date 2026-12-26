@@ -1,0 +1,158 @@
+{
+ "title": "Search in a Rotated Sorted Array",
+ "subtitle": "One half is always sorted, so ask that half",
+ "aside": "Find the sorted half first",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "4",
+       "5",
+       "6",
+       "7",
+       "0",
+       "1",
+       "2"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "green"
+      },
+      "pointers": {
+       "0": "low",
+       "3": "mid",
+       "6": "high"
+      }
+     }
+    },
+    {
+     "code": "nums = [4, 5, 6, 7, 0, 1, 2], target = 0\noutput = 4"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The middle is the target: return it.",
+      "`nums[low] <= nums[mid]`: the left half is sorted.",
+      "Target between low and mid? Go left. Otherwise go right.",
+      "Or else the right half is sorted.",
+      "Target between mid and high? Go right. Otherwise go left."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** check whether the target lies inside the sorted half"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "mid",
+       "Sorted half",
+       "Next"
+      ],
+      [
+       "0",
+       "6",
+       "3, value 7",
+       "left: 4 to 7",
+       "0 is not inside, go right"
+      ],
+      [
+       "4",
+       "6",
+       "5, value 1",
+       "left: 0 to 1",
+       "0 is inside, go left"
+      ],
+      [
+       "4",
+       "4",
+       "4, value 0",
+       "found",
+       "return 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "low, high = 0, len(nums) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    if nums[mid] == target:\n        return mid\n    if nums[low] <= nums[mid]:\n        if nums[low] <= target < nums[mid]:\n            high = mid - 1\n        else:\n            low = mid + 1\n    elif nums[mid] < target <= nums[high]:\n        low = mid + 1\n    else:\n        high = mid - 1\nreturn -1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every number",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "One binary search",
+       "O(log n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "`nums[low] < nums[mid]` without the equal sign: it fails when low and mid are the same place",
+      "Comparing the target only with the middle, as in a normal search"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "All different?",
+    "This version"
+   ],
+   [
+    "Repeated values?",
+    "Shrink both ends on a tie"
+   ],
+   [
+    "Only the smallest?",
+    "Find Minimum"
+   ]
+  ]
+ },
+ "tall": true
+}

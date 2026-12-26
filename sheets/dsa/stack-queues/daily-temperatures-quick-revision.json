@@ -1,0 +1,157 @@
+{
+ "title": "Daily Temperatures",
+ "subtitle": "Next greater element, but asking how far away",
+ "aside": "Stack of days still waiting",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "days",
+      "cells": [
+       "73",
+       "74",
+       "75",
+       "71",
+       "69",
+       "72",
+       "76",
+       "73"
+      ],
+      "marks": {
+       "2": "orange",
+       "3": "orange",
+       "4": "orange",
+       "5": "green"
+      },
+      "pointers": {
+       "5": "today"
+      }
+     }
+    },
+    {
+     "code": "temperatures = [73, 74, 75, 71, 69, 72, 76, 73]\noutput = [1, 1, 4, 2, 1, 1, 0, 0]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Go from left to right. The stack holds days without an answer.",
+      "Today is warmer than the day on top: its answer is today - that day. Remove it.",
+      "Repeat while that is true.",
+      "Push today.",
+      "Days left at the end keep 0."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** store positions, the distance is their difference"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Day",
+       "Temperature",
+       "Answers found",
+       "Waiting days"
+      ],
+      [
+       "2",
+       "75",
+       "day 1: 1",
+       "2"
+      ],
+      [
+       "3, 4",
+       "71, 69",
+       "none",
+       "2, 3, 4"
+      ],
+      [
+       "5",
+       "72",
+       "day 4: 1, day 3: 2",
+       "2, 5"
+      ],
+      [
+       "6",
+       "76",
+       "day 5: 1, day 2: 4",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "out, waiting = [0] * len(temperatures), []\nfor day, now in enumerate(temperatures):\n    while waiting and temperatures[waiting[-1]] < now:\n        earlier = waiting.pop()\n        out[earlier] = day - earlier\n    waiting.append(day)\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look ahead for every day",
+       "O(n²)",
+       "O(1) extra"
+      ],
+      [
+       "Stack of waiting days",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Storing temperatures: you then cannot tell the distance",
+      "Counting an equal temperature as warmer"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "How far away?",
+    "Positions on the stack"
+   ],
+   [
+    "Which value?",
+    "Values are enough"
+   ],
+   [
+    "Days since a higher price?",
+    "Stock span, look to the left"
+   ]
+  ]
+ }
+}

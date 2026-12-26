@@ -1,0 +1,168 @@
+{
+ "title": "Valid Anagram",
+ "subtitle": "Same letters, same counts",
+ "aside": "Count up with one word, down with the other",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Letter",
+       "rat",
+       "car",
+       "Difference"
+      ],
+      [
+       "a",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "c",
+       "0",
+       "1",
+       "-1"
+      ],
+      [
+       "r",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "t",
+       "1",
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "code": "s = \"listen\", t = \"silent\"    gives true\ns = \"rat\", t = \"car\"          gives false"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Different lengths: return false.",
+      "Go through both words together.",
+      "Add 1 for the letter in s, take away 1 for the letter in t.",
+      "All counts must be 0 at the end."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** different lengths can never match"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "s = \"rat\", t = \"car\""
+    },
+    {
+     "table": [
+      [
+       "Position",
+       "+1",
+       "-1",
+       "Counts that are not 0"
+      ],
+      [
+       "0",
+       "r",
+       "c",
+       "r 1, c -1"
+      ],
+      [
+       "1",
+       "a",
+       "a",
+       "r 1, c -1"
+      ],
+      [
+       "2",
+       "t",
+       "r",
+       "t 1, c -1: false"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "return Counter(s) == Counter(t)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Sort both words and compare",
+       "O(n log n)",
+       "O(n)"
+      ],
+      [
+       "Count the letters",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Comparing sets of letters: \"aab\" and \"abb\" have the same set",
+      "Using 26 places when the text can hold any character: use a map then"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Two words?",
+    "Compare counts"
+   ],
+   [
+    "Many words?",
+    "Group by a key"
+   ],
+   [
+    "Inside a text?",
+    "Fixed window"
+   ]
+  ]
+ }
+}

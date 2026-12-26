@@ -1,0 +1,224 @@
+{
+ "title": "Delete a Node in a BST",
+ "subtitle": "Join the two sides that are left behind",
+ "aside": "Find it, then join its children",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "2",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "orange"
+       },
+       "n1": {
+        "t": "3",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "red"
+       },
+       "n4": {
+        "t": "4",
+        "at": [
+         3,
+         3
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "5",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "n2": {
+        "t": "6",
+        "at": [
+         5,
+         2
+        ]
+       },
+       "n6": {
+        "t": "7",
+        "at": [
+         6,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "flow": [
+      {
+       "t": "remove 3"
+      },
+      {
+       "t": "4 moves up",
+       "tone": "green"
+      },
+      {
+       "t": "2 hangs under 4",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "code": "root = [5, 3, 6, 2, 4, null, 7], key = 3\none right output = [5, 4, 6, 2, null, null, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Walk down to the key and remember its parent.",
+      "No left child: the right child takes the place.",
+      "No right child: the left child takes the place.",
+      "Both: hang the left side under the leftmost node of the right side. The right child moves up.",
+      "Link the parent to the new top."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the left side goes under the smallest node of the right side"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "What",
+       "Value"
+      ],
+      [
+       "Node to delete",
+       "3, parent 5"
+      ],
+      [
+       "Right side",
+       "4, its leftmost node is 4"
+      ],
+      [
+       "Hang the left side",
+       "4.left = 2"
+      ],
+      [
+       "Parent link",
+       "5.left = 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def join(left, right):\n    if not left or not right:\n        return left or right\n    smallest = right\n    while smallest.left:\n        smallest = smallest.left\n    smallest.left = left\n    return right\nparent, node = None, root\nwhile node and node.val != key:\n    parent, node = node, node.left if key < node.val else node.right\nif not node:\n    return root\njoined = join(node.left, node.right)\nif not parent:\n    return joined\nif parent.left is node:\n    parent.left = joined\nelse:\n    parent.right = joined\nreturn root"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Copy the next larger value into the node, delete that one",
+       "O(h)",
+       "O(h)"
+      ],
+      [
+       "Join the two sides by moving links",
+       "O(h)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Forgetting that the root itself may be deleted",
+      "Losing the left side when both children exist",
+      "Not linking the parent to the new top"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "No child?",
+    "Just remove it"
+   ],
+   [
+    "One child?",
+    "The child moves up"
+   ],
+   [
+    "Two children?",
+    "Join, or copy the next larger value"
+   ]
+  ]
+ },
+ "tall": true
+}

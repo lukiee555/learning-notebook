@@ -1,0 +1,180 @@
+{
+ "title": "Pascal's Triangle",
+ "subtitle": "Each value comes from the one before it in the row",
+ "aside": "Build each row from left to right",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "row 5",
+      "cells": [
+       "1",
+       "4",
+       "6",
+       "4",
+       "1"
+      ],
+      "marks": {
+       "2": "green"
+      },
+      "pointers": {
+       "0": "1",
+       "1": "2",
+       "2": "3"
+      }
+     }
+    },
+    {
+     "flow": [
+      {
+       "t": "1"
+      },
+      {
+       "t": "× 4 / 1 = 4"
+      },
+      {
+       "t": "× 3 / 2 = 6",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "n = 5\noutput = [[1], [1,1], [1,2,1], [1,3,3,1], [1,4,6,4,1]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Every row starts with 1.",
+      "For col = 1 to row - 1: multiply by `row - col`.",
+      "Divide by `col`. It always divides evenly.",
+      "Do this for rows 1 to n."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** next = value × (row - col) / col"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Row 5"
+    },
+    {
+     "table": [
+      [
+       "col",
+       "Rule",
+       "Value"
+      ],
+      [
+       "start",
+       "first value",
+       "1"
+      ],
+      [
+       "1",
+       "1 × 4 / 1",
+       "4"
+      ],
+      [
+       "2",
+       "4 × 3 / 2",
+       "6"
+      ],
+      [
+       "3",
+       "6 × 2 / 3",
+       "4"
+      ],
+      [
+       "4",
+       "4 × 1 / 4",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def pascalTriangleIII(self, n):\n    return [self.row(r) for r in range(1, n + 1)]\n\ndef row(self, r):  # question II\n    out = [1]\n    for col in range(1, r):\n        out.append(out[-1] * (r - col) // col)\n    return out\n\ndef value(self, r, c):  # question I, counted from 1\n    return comb(r - 1, c - 1)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "One value: C(row - 1, col - 1) in a short loop",
+       "O(col)",
+       "O(1)"
+      ],
+      [
+       "One row: use the rule once for each place",
+       "O(row)",
+       "O(1) extra"
+      ],
+      [
+       "All rows: add the two values above",
+       "O(n²)",
+       "O(1) extra"
+      ],
+      [
+       "All rows: build each row with the rule",
+       "O(n²)",
+       "O(1) extra"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Dividing before multiplying, which loses the remainder",
+      "Using `int` for the product in Java: it can overflow before the division",
+      "Mixing rows counted from 0 with rows counted from 1"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One value?",
+    "Combination formula"
+   ],
+   [
+    "One row?",
+    "Next from the one before"
+   ],
+   [
+    "All rows?",
+    "Repeat for every row"
+   ]
+  ]
+ }
+}

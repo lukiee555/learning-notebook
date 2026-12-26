@@ -1,0 +1,166 @@
+{
+ "title": "Find the Starting Point of a Loop",
+ "subtitle": "After the meeting, walk again from the head",
+ "aside": "Floyd's slow and fast pointers",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "1"
+      },
+      {
+       "t": "2"
+      },
+      {
+       "t": "3",
+       "tone": "green"
+      },
+      {
+       "t": "4"
+      },
+      {
+       "t": "5"
+      },
+      {
+       "t": "to 3",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "1 -> 2 -> 3 -> 4 -> 5, and 5 points back to 3\noutput = the node 3"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Slow moves by 1, fast by 2.",
+      "Fast reaches the end: there is no loop.",
+      "They meet: put slow back at the head.",
+      "Now both move by 1. They meet at the start of the loop."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** from the head and from the meeting point it is equally far"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Step",
+       "Slow",
+       "Fast"
+      ],
+      [
+       "1",
+       "2",
+       "3"
+      ],
+      [
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "3",
+       "4",
+       "4, they meet"
+      ],
+      [
+       "slow to the head",
+       "1",
+       "4"
+      ],
+      [
+       "4",
+       "2",
+       "5"
+      ],
+      [
+       "5",
+       "3",
+       "3, the start"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "slow = fast = head\nwhile fast and fast.next:\n    slow, fast = slow.next, fast.next.next\n    if slow is fast:\n        slow = head\n        while slow is not fast:\n            slow, fast = slow.next, fast.next\n        return slow\nreturn None"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Save visited nodes in a set",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Slow and fast pointers",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Comparing before the first move: both start at the head, so they look equal",
+      "Returning the meeting point: it is usually not the start"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Is there a loop?",
+    "Slow and fast meet"
+   ],
+   [
+    "Where does it start?",
+    "Second walk from the head"
+   ],
+   [
+    "Repeated number in an array?",
+    "The same idea on positions"
+   ]
+  ]
+ }
+}

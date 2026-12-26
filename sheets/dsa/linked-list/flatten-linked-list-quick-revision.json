@@ -1,0 +1,158 @@
+{
+ "title": "Flatten a Linked List",
+ "subtitle": "Merge the columns like sorted lists",
+ "aside": "Merge two sorted lists again and again",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Column 1",
+       "Column 2",
+       "Column 3",
+       "Column 4"
+      ],
+      [
+       "3",
+       "2",
+       "1",
+       "4"
+      ],
+      [
+       "",
+       "10",
+       "7",
+       "9"
+      ],
+      [
+       "",
+       "",
+       "11",
+       ""
+      ],
+      [
+       "",
+       "",
+       "12",
+       ""
+      ]
+     ]
+    },
+    {
+     "code": "columns: 3 | 2 -> 10 | 1 -> 7 -> 11 -> 12 | 4 -> 9\noutput = 1 -> 2 -> 3 -> 4 -> 7 -> 9 -> 10 -> 11 -> 12"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Split the columns into a left and a right half.",
+      "Flatten both halves with recursion.",
+      "Merge the two sorted columns by their child links.",
+      "Set every `next` link to null."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** only child links are used in the result"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Merge",
+       "Result"
+      ],
+      [
+       "3 and 2, 10",
+       "2, 3, 10"
+      ],
+      [
+       "1, 7, 11, 12 and 4, 9",
+       "1, 4, 7, 9, 11, 12"
+      ],
+      [
+       "both results",
+       "1, 2, 3, 4, 7, 9, 10, 11, 12"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def flatten(head):\n    if not head or not head.next:\n        return head\n    left, right = split_in_half(head)\n    return merge(flatten(left), flatten(right))\n\ndef merge(a, b):\n    dummy = last = Node()\n    while a and b:\n        if a.val <= b.val:\n            last.child, a = a, a.child\n        else:\n            last.child, b = b, b.child\n        last = last.child\n        last.next = None\n    last.child = a or b\n    return dummy.child"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Collect all values, sort, build a new list",
+       "O(N log N)",
+       "O(N)"
+      ],
+      [
+       "Merge columns one by one from the right",
+       "O(N × n)",
+       "O(n)"
+      ],
+      [
+       "Merge halves, like merge sort",
+       "O(N log n)",
+       "O(log n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Leaving old `next` links in the result",
+      "Merging along `next` instead of `child`"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Two sorted lists?",
+    "Merge"
+   ],
+   [
+    "Many sorted lists?",
+    "Merge in halves, or a heap"
+   ],
+   [
+    "Nothing sorted?",
+    "Collect and sort"
+   ]
+  ]
+ },
+ "tall": true
+}

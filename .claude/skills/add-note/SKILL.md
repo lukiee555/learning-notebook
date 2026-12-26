@@ -33,11 +33,11 @@ The most common mistake is saying again what another note already says. If the w
 
 ## 3. Write the note
 
-Make a new note with `npm run new -- --track <id> --section <id> --title "<title>"`. For DSA use the question's exact name and no section. Then fill it in. Read one good note of that track first and match it:
+Make a new note with `npm run new -- --track <id> --section <id> --title "<title>"`. For DSA use the question's exact name and no section; the study order then places it. A DSA question that is not in the course list gets `--after <id of the closest question>`, and a note that answers several listed questions names the others in `also:`. Then fill it in. Read one good note of that track first and match it:
 
 - System design: `notes/system-design/caching/cache-consistency.md`; a full design: `notes/system-design/questions/url-shortener.md`
 - DSA: `notes/dsa/binary-trees/level-order-traversal.md`
-- Applied AI and other concept topics: `notes/applied-ai/agentic-ai-mcp-and-skills/agent-patterns.md`
+- Applied AI and other concept topics: `notes/system-design/caching/cache-consistency.md`, until the track has its own
 
 What each track needs, besides Quick Revision:
 

@@ -1,0 +1,157 @@
+{
+ "title": "Selection Sort",
+ "subtitle": "Find the smallest and put it at the front",
+ "aside": "Pick the smallest of what is left",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "round 1",
+      "cells": [
+       "7",
+       "4",
+       "1",
+       "5",
+       "3"
+      ],
+      "marks": {
+       "0": "orange",
+       "2": "green"
+      },
+      "pointers": {
+       "0": "here",
+       "2": "smallest"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "after",
+      "cells": [
+       "1",
+       "4",
+       "7",
+       "5",
+       "3"
+      ],
+      "marks": {
+       "0": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [7, 4, 1, 5, 3]\nresult = [1, 3, 4, 5, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The sorted part starts empty at the front.",
+      "Find the position of the smallest number in the rest.",
+      "Swap it with the first number of the rest.",
+      "The sorted part is one longer. Repeat."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** at most n - 1 swaps"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Round",
+       "Smallest of the rest",
+       "Array after"
+      ],
+      [
+       "1",
+       "1",
+       "1 4 7 5 3"
+      ],
+      [
+       "2",
+       "3",
+       "1 3 7 5 4"
+      ],
+      [
+       "3",
+       "4",
+       "1 3 4 5 7"
+      ],
+      [
+       "4",
+       "5",
+       "1 3 4 5 7"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "for i in range(len(nums) - 1):\n    smallest = min(range(i, len(nums)), key=nums.__getitem__)\n    nums[i], nums[smallest] = nums[smallest], nums[i]\nreturn nums"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Selection sort",
+       "O(n²) always",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Swapping inside the inner loop at every smaller number",
+      "Calling it stable: a long swap can jump over an equal number"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Few writes?",
+    "Selection sort"
+   ],
+   [
+    "Almost sorted?",
+    "Insertion sort"
+   ],
+   [
+    "Large input?",
+    "Merge or quick sort"
+   ]
+  ]
+ }
+}

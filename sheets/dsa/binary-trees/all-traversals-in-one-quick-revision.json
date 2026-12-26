@@ -1,0 +1,236 @@
+{
+ "title": "Preorder, Inorder and Postorder in One Traversal",
+ "subtitle": "One stack with a small counter gives all three orders",
+ "aside": "Each node is met three times",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "5",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "3",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "2",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "7",
+        "at": [
+         5,
+         3
+        ]
+       },
+       "n2": {
+        "t": "4",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "6",
+        "at": [
+         7,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 3, 4, 5, 2, 7, 6]\noutput = [[5,3,2,1,7,4,6], [1,3,5,2,4,7,6], [5,2,3,7,6,4,1]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Push the root with state 1.",
+      "**State 1:** save to preorder, make it 2, push the left child.",
+      "**State 2:** save to inorder, make it 3, push the right child.",
+      "**State 3:** save to postorder and remove the node.",
+      "Every new child starts at state 1."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** state 1 is pre, state 2 is in, state 3 is post"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Top",
+       "State",
+       "What happens"
+      ],
+      [
+       "1",
+       "1",
+       "pre 1, push 3"
+      ],
+      [
+       "3",
+       "1",
+       "pre 3, push 5"
+      ],
+      [
+       "5",
+       "1, 2, 3",
+       "pre 5, in 5, post 5, removed"
+      ],
+      [
+       "3",
+       "2",
+       "in 3, push 2"
+      ],
+      [
+       "2",
+       "1, 2, 3",
+       "pre 2, in 2, post 2, removed"
+      ],
+      [
+       "3",
+       "3",
+       "post 3, removed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "pre, ino, post = [], [], []\nstack = [[root, 1]] if root else []\nwhile stack:\n    node, state = stack[-1]\n    if state == 3:\n        post.append(node.val)\n        stack.pop()\n        continue\n    (pre if state == 1 else ino).append(node.val)\n    stack[-1][1] += 1\n    child = node.left if state == 1 else node.right\n    if child:\n        stack.append([child, 1])\nreturn [ino, pre, post]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Three separate traversals",
+       "O(3n)",
+       "O(h)"
+      ],
+      [
+       "One stack of (node, state)",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Popping the node at state 1, so it never comes back for its next two visits",
+      "Returning the lists in the wrong order: read what the question asks for"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Asked for one order?",
+    "Use the simple version"
+   ],
+   [
+    "All three at once?",
+    "Stack with states"
+   ],
+   [
+    "No stack allowed?",
+    "Morris, for pre and in"
+   ]
+  ]
+ },
+ "tall": true
+}

@@ -1,0 +1,179 @@
+{
+ "title": "Median of Two Sorted Arrays",
+ "subtitle": "Cut both arrays so that the left parts hold half of everything",
+ "aside": "Binary search on the cut in the shorter array",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "arr1, cut after 1",
+      "cells": [
+       "2",
+       "4",
+       "6"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "orange",
+       "2": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "arr2, cut after 2",
+      "cells": [
+       "1",
+       "3",
+       "5"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "orange"
+      }
+     }
+    },
+    {
+     "flow": [
+      {
+       "t": "largest left = 3",
+       "tone": "green"
+      },
+      {
+       "t": "median 3.5"
+      },
+      {
+       "t": "smallest right = 4",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "code": "arr1 = [2, 4, 6], arr2 = [1, 3, 5]\noutput = 3.5, the average of 3 and 4"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Take the shorter array as A. Guess how many of its numbers go left: `i`.",
+      "B gives the rest: `j = half - i`.",
+      "Compare across the cut: A left <= B right, and B left <= A right.",
+      "A left is too large: i must go down. Otherwise i must go up.",
+      "Good cut: use the largest left and the smallest right."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** every left value must be at most every right value"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "A = [7, 8, 9], B = [1, 2, 3, 4], half = 4"
+    },
+    {
+     "table": [
+      [
+       "i",
+       "j",
+       "A left, A right",
+       "B left, B right",
+       "Result"
+      ],
+      [
+       "1",
+       "3",
+       "7, 8",
+       "3, 4",
+       "7 > 4, i goes down"
+      ],
+      [
+       "0",
+       "4",
+       "none, 7",
+       "4, none",
+       "good cut, median 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "if len(a) > len(b):\n    a, b = b, a\nm, n, inf = len(a), len(b), float(\"inf\")\nhalf, low, high = (m + n + 1) // 2, 0, m\nwhile True:\n    i = (low + high) // 2\n    j = half - i\n    a_left, a_right = a[i - 1] if i else -inf, a[i] if i < m else inf\n    b_left, b_right = b[j - 1] if j else -inf, b[j] if j < n else inf\n    if a_left > b_right:\n        high = i - 1\n    elif b_left > a_right:\n        low = i + 1\n    else:\n        left = max(a_left, b_left)\n        return float(left) if (m + n) % 2 else (left + min(a_right, b_right)) / 2"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Merge everything",
+       "O(m + n)",
+       "O(m + n)"
+      ],
+      [
+       "Walk like a merge and stop in the middle",
+       "O(m + n)",
+       "O(1)"
+      ],
+      [
+       "Binary search on the cut",
+       "O(log(min(m, n)))",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Searching in the longer array: `j` can then leave the array",
+      "Missing the cuts at the very start or end: use minus and plus infinity there",
+      "Whole number division for the average"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Median?",
+    "Cut at half"
+   ],
+   [
+    "Kth number?",
+    "Cut at k"
+   ],
+   [
+    "Many sorted lists?",
+    "Heap"
+   ]
+  ]
+ },
+ "tall": true
+}

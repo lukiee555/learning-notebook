@@ -1,0 +1,174 @@
+{
+ "title": "Merge Sort",
+ "subtitle": "Split in half, sort both, merge",
+ "aside": "Divide, solve, merge",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "left half",
+      "cells": [
+       "1",
+       "4",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "right half",
+      "cells": [
+       "3",
+       "5"
+      ],
+      "marks": {
+       "0": "orange",
+       "1": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "merged",
+      "cells": [
+       "1",
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "orange",
+       "2": "green",
+       "3": "orange",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [7, 4, 1, 5, 3]\nresult = [1, 3, 4, 5, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Zero or one number: already sorted.",
+      "Sort the left half, then the right half.",
+      "Compare the first numbers of both halves and take the smaller.",
+      "One half is empty: take the rest of the other."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** on a tie take from the left, that keeps it stable"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Left",
+       "Right",
+       "Merged"
+      ],
+      [
+       "7",
+       "4",
+       "4, 7"
+      ],
+      [
+       "4, 7",
+       "1",
+       "1, 4, 7"
+      ],
+      [
+       "5",
+       "3",
+       "3, 5"
+      ],
+      [
+       "1, 4, 7",
+       "3, 5",
+       "1, 3, 4, 5, 7"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "if len(nums) <= 1:\n    return nums\nmid = len(nums) // 2\nleft, right = self.mergeSort(nums[:mid]), self.mergeSort(nums[mid:])\nout, i, j = [], 0, 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        out.append(left[i])\n        i += 1\n    else:\n        out.append(right[j])\n        j += 1\nreturn out + left[i:] + right[j:]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Merge sort",
+       "O(n log n) always",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "`<` instead of `<=` in the merge: the sort is then not stable",
+      "Making a new temporary array in every call in Java"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Stable, always n log n?",
+    "Merge sort"
+   ],
+   [
+    "Linked list?",
+    "Merge sort"
+   ],
+   [
+    "Little memory?",
+    "Heap or quick sort"
+   ],
+   [
+    "Too big for memory?",
+    "Merge sorted files"
+   ]
+  ]
+ },
+ "tall": true
+}

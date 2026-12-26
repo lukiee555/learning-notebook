@@ -1,0 +1,226 @@
+{
+ "title": "Postorder Traversal",
+ "subtitle": "Finish both children before the node",
+ "aside": "Children first, the parent last",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "4",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "5",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n2": {
+        "t": "3",
+        "at": [
+         5,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "6",
+        "at": [
+         6,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 4, null, 4, 2]\noutput = [4, 2, 4, 1]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Empty tree: return an empty list.",
+      "Push the root. Pop a node and save its value.",
+      "Push left, then right, so right comes out first.",
+      "When the stack is empty, reverse what you saved."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** node, right, left, then reverse the list"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "Pop",
+       "Saved so far"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "3",
+       "1, 3"
+      ],
+      [
+       "6",
+       "1, 3, 6"
+      ],
+      [
+       "2",
+       "1, 3, 6, 2"
+      ],
+      [
+       "5 then 4",
+       "1, 3, 6, 2, 5, 4"
+      ],
+      [
+       "reverse",
+       "4, 5, 2, 6, 3, 1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "if not root:\n    return []\nout, stack = [], [root]\nwhile stack:\n    node = stack.pop()\n    out.append(node.val)\n    if node.left:\n        stack.append(node.left)\n    if node.right:\n        stack.append(node.right)\nreturn out[::-1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Recursion: call left, call right, save the node",
+       "O(n)",
+       "O(h)"
+      ],
+      [
+       "One stack, save node then right then left, and reverse",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Forgetting the final reverse",
+      "Using the reverse trick when work must really happen children first, such as freeing nodes"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Answer needs both children?",
+    "Postorder"
+   ],
+   [
+    "Only the list of values?",
+    "Reverse trick"
+   ],
+   [
+    "Delete a tree?",
+    "Real postorder"
+   ],
+   [
+    "Sorted BST values?",
+    "Inorder"
+   ]
+  ]
+ }
+}

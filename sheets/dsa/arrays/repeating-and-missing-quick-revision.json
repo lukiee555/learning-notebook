@@ -1,0 +1,172 @@
+{
+ "title": "Find the Repeating and Missing Numbers",
+ "subtitle": "Two unknowns need two equations",
+ "aside": "Compare the sums with what they should be",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "3",
+       "5",
+       "4",
+       "1",
+       "1"
+      ],
+      "marks": {
+       "3": "red",
+       "4": "red"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "1 to n",
+      "cells": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "marks": {
+       "1": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [3, 5, 4, 1, 1]\noutput = [1, 2]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Let r be the repeating and m the missing number.",
+      "`d` = real sum - expected sum = r - m.",
+      "`s` = real squares - expected squares = r² - m².",
+      "Then s / d = r + m.",
+      "r = (d + s / d) / 2, and m = r - d."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** difference of sums, then difference of squares"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [3, 5, 4, 1, 1]"
+    },
+    {
+     "table": [
+      [
+       "What",
+       "Real",
+       "Expected",
+       "Difference"
+      ],
+      [
+       "Sum",
+       "14",
+       "15",
+       "d = -1"
+      ],
+      [
+       "Squares",
+       "52",
+       "55",
+       "s = -3"
+      ],
+      [
+       "s / d",
+       "",
+       "",
+       "r + m = 3"
+      ],
+      [
+       "Answer",
+       "",
+       "",
+       "r = 1, m = 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "d = sum(nums) - sum(range(1, len(nums) + 1))\ns = sum(x * x for x in nums) - sum(x * x for x in range(1, len(nums) + 1))\ntotal = s // d\nrepeating = (d + total) // 2\nreturn [repeating, repeating - d]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count array",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Sum and sum of squares",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "XOR, split into two groups",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Using `int` for the squares in Java: they overflow quickly",
+      "Mixing up the order of the two answers"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One unknown?",
+    "One XOR or one sum"
+   ],
+   [
+    "Two unknowns?",
+    "Two equations"
+   ],
+   [
+    "May change the array?",
+    "Put each number at its place"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "title": "Maximum Width of a Binary Tree",
+ "subtitle": "Number the places as if the tree were full",
+ "aside": "BFS with positions: 2i + 1 and 2i + 2",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "5",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "green"
+       },
+       "n1": {
+        "t": "3",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n4": {
+        "t": "3",
+        "at": [
+         3,
+         3
+        ],
+        "tone": "orange"
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "n2": {
+        "t": "2",
+        "at": [
+         5,
+         2
+        ]
+       },
+       "n6": {
+        "t": "9",
+        "at": [
+         6,
+         3
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 3, 2, 5, 3, null, 9]\noutput = 4, from 5 to 9 on the last level"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Queue the root with position 0.",
+      "At each level, note the first position.",
+      "Take that first position away from all others, so the numbers stay small.",
+      "Children get 2i + 1 and 2i + 2.",
+      "Width is the last position - the first + 1."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** width = last - first + 1, gaps included"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Level",
+       "Positions",
+       "After taking away the first",
+       "Width"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "1, 2",
+       "0, 1",
+       "2"
+      ],
+      [
+       "2",
+       "1, 2, 4",
+       "0, 1, 3",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "if not root:\n    return 0\nbest, queue = 0, deque([(root, 0)])\nwhile queue:\n    first, last = queue[0][1], queue[-1][1]\n    best = max(best, last - first + 1)\n    for _ in range(len(queue)):\n        node, i = queue.popleft()\n        i -= first\n        if node.left:\n            queue.append((node.left, 2 * i + 1))\n        if node.right:\n            queue.append((node.right, 2 * i + 2))\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Fill in the empty nodes and count",
+       "O(2^h)",
+       "O(2^h)"
+      ],
+      [
+       "BFS that stores each node's position",
+       "O(n)",
+       "O(w)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Counting only the nodes in a level: gaps between them count too",
+      "Not taking away the first position, so numbers double each level and overflow in Java"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Most nodes in a level?",
+    "Largest queue size"
+   ],
+   [
+    "Gaps count too?",
+    "Positions"
+   ],
+   [
+    "Number of columns?",
+    "Highest - lowest column + 1"
+   ]
+  ]
+ },
+ "tall": true
+}

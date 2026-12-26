@@ -1,0 +1,170 @@
+{
+ "title": "Sliding Window Maximum",
+ "subtitle": "Keep only numbers that can still become the maximum",
+ "aside": "Decreasing deque of positions",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "arr",
+      "cells": [
+       "4",
+       "0",
+       "-1",
+       "3",
+       "5",
+       "3",
+       "6",
+       "8"
+      ],
+      "marks": {
+       "4": "green",
+       "5": "orange",
+       "6": "blue"
+      },
+      "pointers": {
+       "4": "front",
+       "6": "new"
+      }
+     }
+    },
+    {
+     "code": "arr = [4, 0, -1, 3, 5, 3, 6, 8], k = 3\noutput = [4, 3, 5, 5, 6, 8]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "The deque holds positions whose values go down.",
+      "Remove the front when it left the window.",
+      "Remove values from the back that are not larger than the new one.",
+      "Add the new position at the back.",
+      "From the first full window on, the front is the answer."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the front is always the maximum"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "arr = [4, 0, -1, 3, 5], k = 3"
+    },
+    {
+     "table": [
+      [
+       "New",
+       "Deque values",
+       "Answer"
+      ],
+      [
+       "4",
+       "4",
+       "none yet"
+      ],
+      [
+       "0",
+       "4, 0",
+       "none yet"
+      ],
+      [
+       "-1",
+       "4, 0, -1",
+       "4"
+      ],
+      [
+       "3",
+       "3, because 4 left",
+       "3"
+      ],
+      [
+       "5",
+       "5",
+       "5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "out, queue = [], deque()\nfor i, value in enumerate(arr):\n    if queue and queue[0] == i - k:\n        queue.popleft()\n    while queue and arr[queue[-1]] <= value:\n        queue.pop()\n    queue.append(i)\n    if i >= k - 1:\n        out.append(arr[queue[0]])\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every window",
+       "O(n × k)",
+       "O(1) extra"
+      ],
+      [
+       "Heap with old items removed later",
+       "O(n log n)",
+       "O(n)"
+      ],
+      [
+       "Monotonic deque",
+       "O(n)",
+       "O(k)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Storing values: you cannot tell when they leave the window",
+      "Looking only at the front and never cleaning the back"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Maximum of each window?",
+    "Deque"
+   ],
+   [
+    "Sum of each window?",
+    "One in, one out"
+   ],
+   [
+    "Median of each window?",
+    "Two heaps"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "title": "Bubble Sort",
+ "subtitle": "Swap neighbours until the largest reaches the end",
+ "aside": "Compare neighbours, push the larger to the right",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "compare",
+      "cells": [
+       "5",
+       "1",
+       "4",
+       "2"
+      ],
+      "marks": {
+       "0": "red",
+       "1": "red"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "after round 1",
+      "cells": [
+       "1",
+       "4",
+       "2",
+       "5"
+      ],
+      "marks": {
+       "3": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [5, 1, 4, 2]\nresult = [1, 2, 4, 5]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Go through the unsorted part from left to right.",
+      "The left neighbour is larger: swap them.",
+      "After each round, the largest number is at its place.",
+      "No swap in a round: stop."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a round without a swap means it is sorted"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Round",
+       "Swaps",
+       "Array after"
+      ],
+      [
+       "1",
+       "5-1, 5-4, 5-2",
+       "1 4 2 5"
+      ],
+      [
+       "2",
+       "4-2",
+       "1 2 4 5"
+      ],
+      [
+       "3",
+       "none",
+       "stop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "for end in range(len(nums) - 1, 0, -1):\n    swapped = False\n    for j in range(end):\n        if nums[j] > nums[j + 1]:\n            nums[j], nums[j + 1] = nums[j + 1], nums[j]\n            swapped = True\n    if not swapped:\n        break\nreturn nums"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Always n - 1 rounds",
+       "O(n²) always",
+       "O(1)"
+      ],
+      [
+       "Stop after a round without swaps",
+       "O(n) best, O(n²) worst",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Swapping on `>=`: equal numbers change places and the sort is not stable any more",
+      "Reading one place past the end with `j + 1`"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Explain sorting simply?",
+    "Bubble sort"
+   ],
+   [
+    "Real use on small arrays?",
+    "Insertion sort"
+   ],
+   [
+    "Count wrong pairs?",
+    "Merge sort"
+   ]
+  ]
+ }
+}

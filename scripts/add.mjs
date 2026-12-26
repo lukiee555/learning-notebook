@@ -27,7 +27,7 @@ async function addOne(source) {
     const title = (meta.title || h1?.[1] || path.basename(source).replace(/\.\w+$/, '').replace(/[-_]/g, ' ')).trim();
     // "## 1. Quick Revision" and "## Interview Q&A" become the headings used here.
     body = body.replace(/^(##+) \d+[.)] /gm, '$1 ').replace(/^## Quick revision.*$/gim, '## Quick Revision').replace(/^### (?:Q\d*[.:)]\s*)?(.+\?)\s*$/gm, '### Q: $1');
-    const place = await pickPlace({ track: o.track || meta.track, section: o.section || meta.section, problem: o.problem || meta.problem, title });
+    const place = await pickPlace({ track: o.track || meta.track, section: o.section || meta.section, problem: o.problem || meta.problem, after: o.after || (o.problem ? undefined : meta.after), title });
     const name = place.item?.title || title; const slug = slugify(name); const notes = loadNotes();
     const old = notes.find((n) => n.slug === slug || (place.item && n.meta.problem === place.item.id));
     if (old && !o.update) throw new Error(`there is already a note at ${path.relative(ROOT, old.file)}. Add your new points there, or run again with --update to replace it`);
@@ -54,10 +54,10 @@ async function addOne(source) {
       if (/\.(svg|gif)$/.test(out)) fs.copyFileSync(from, path.join(imgDir, out));
       else await sharp(from).rotate().resize({ width: 2000, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(imgDir, out));
     }
-    const order = place.item ? undefined : old?.meta.order || 1 + Math.max(0, ...notes.filter((n) => n.track === place.track.id && n.section === place.section).map((n) => Number(n.meta.order) || 0));
+    const order = place.item || place.after ? undefined : old?.meta.order || 1 + Math.max(0, ...notes.filter((n) => n.track === place.track.id && n.section === place.section).map((n) => Number(n.meta.order) || 0));
     const first = body.match(/^(?:- )?([A-Z*][^\n]{20,})$/m)?.[1].replace(/[*`]/g, '') || name;
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, formatNote({ title: name, summary: meta.summary || first.slice(0, 160), tags: meta.tags, problem: place.item?.id, link: meta.link, order, added: old?.meta.added || today(), updated: today() }, body));
+    fs.writeFileSync(target, formatNote({ title: name, summary: meta.summary || first.slice(0, 160), tags: meta.tags, problem: place.item?.id, also: old?.meta.also, after: place.after, link: meta.link, order, added: old?.meta.added || today(), updated: today() }, body));
     // Pictures only the replaced version used
     if (old) { const after = loadNotes().map((n) => n.body).join('\n'); for (const m of old.body.matchAll(/\]\(images\/([^)\s]+)/g)) if (!after.includes(`images/${m[1]}`)) fs.rmSync(path.join(imgDir, m[1]), { force: true }); }
     console.log(`Filed ${path.relative(ROOT, target)} with ${jobs.size} image${jobs.size === 1 ? '' : 's'}`);

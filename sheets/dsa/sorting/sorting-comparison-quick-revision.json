@@ -1,0 +1,208 @@
+{
+ "title": "Sorting Algorithms Compared",
+ "subtitle": "Which sort to pick, and how to sort without comparing",
+ "aside": "Know the input, then choose",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "value",
+      "cells": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     }
+    },
+    {
+     "array": {
+      "label": "count",
+      "cells": [
+       "0",
+       "0",
+       "2",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      "marks": {
+       "2": "green",
+       "3": "green",
+       "4": "green",
+       "8": "green"
+      }
+     }
+    },
+    {
+     "code": "counting sort: nums = [4, 2, 2, 8, 3]\nresult = [2, 2, 3, 4, 8]"
+    }
+   ]
+  },
+  {
+   "title": "Sorting without comparing",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "**Counting:** count each value, then write them out in order. For a small range of whole numbers.",
+      "**Bucket:** spread the values over buckets and sort each one. For evenly spread values.",
+      "**Radix:** stable counting sort by the last digit, then the one before, and so on."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** comparing alone can never beat O(n log n) in the worst case"
+    }
+   ]
+  },
+  {
+   "title": "All in one table",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Sort",
+       "Average",
+       "Worst",
+       "Space",
+       "Stable"
+      ],
+      [
+       "Bubble",
+       "n²",
+       "n²",
+       "1",
+       "yes"
+      ],
+      [
+       "Insertion",
+       "n²",
+       "n²",
+       "1",
+       "yes"
+      ],
+      [
+       "Selection",
+       "n²",
+       "n²",
+       "1",
+       "no"
+      ],
+      [
+       "Merge",
+       "n log n",
+       "n log n",
+       "n",
+       "yes"
+      ],
+      [
+       "Quick",
+       "n log n",
+       "n²",
+       "log n",
+       "no"
+      ],
+      [
+       "Heap",
+       "n log n",
+       "n log n",
+       "1",
+       "no"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "count = [0] * (max(nums) + 1)\nfor number in nums:\n    count[number] += 1\nout = []\nfor value, times in enumerate(count):\n    out += [value] * times"
+    }
+   ]
+  },
+  {
+   "title": "When to use which",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Good for"
+      ],
+      [
+       "Insertion",
+       "O(n²)",
+       "Short or almost sorted"
+      ],
+      [
+       "Merge",
+       "O(n log n)",
+       "Stable, linked lists, files"
+      ],
+      [
+       "Quick",
+       "O(n log n) average",
+       "General use in memory"
+      ],
+      [
+       "Counting",
+       "O(n + k)",
+       "Range k is not much larger than n"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Counting sort for a few numbers with a huge range: the count array is mostly empty",
+      "An unstable sort inside radix sort: it destroys the order of the earlier digits",
+      "Counting sort with negative numbers without shifting them first"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which sort?",
+  "steps": [
+   [
+    "Small range of whole numbers?",
+    "Counting sort"
+   ],
+   [
+    "Must keep equal items in order?",
+    "Merge sort"
+   ],
+   [
+    "Almost sorted?",
+    "Insertion sort"
+   ],
+   [
+    "Little memory, safe worst case?",
+    "Heap sort"
+   ]
+  ]
+ }
+}

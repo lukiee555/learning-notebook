@@ -1,0 +1,171 @@
+{
+ "title": "Build a Tree from Postorder and Inorder",
+ "subtitle": "Read postorder from the back and build the right side first",
+ "aside": "Same split, read backwards",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "postorder",
+      "cells": [
+       "9",
+       "15",
+       "7",
+       "20",
+       "3"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "orange",
+       "2": "orange",
+       "3": "orange",
+       "4": "blue"
+      },
+      "pointers": {
+       "4": "root"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "inorder",
+      "cells": [
+       "9",
+       "3",
+       "15",
+       "20",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "blue",
+       "2": "orange",
+       "3": "orange",
+       "4": "orange"
+      },
+      "pointers": {
+       "1": "root"
+      }
+     }
+    },
+    {
+     "code": "inorder = [9, 3, 15, 20, 7], postorder = [9, 15, 7, 20, 3]\noutput = [3, 9, 20, null, null, 15, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Map every inorder value to its place.",
+      "Take the last unused value in postorder as the root.",
+      "Split the inorder range at that value.",
+      "Build the **right** side first, then the left."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the last in postorder is the root, then comes the right side"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Root taken",
+       "Right part",
+       "Left part"
+      ],
+      [
+       "3",
+       "15, 20, 7",
+       "9"
+      ],
+      [
+       "20",
+       "7",
+       "15"
+      ],
+      [
+       "7, then 15",
+       "empty",
+       "empty"
+      ],
+      [
+       "9",
+       "empty",
+       "empty"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "place = {value: i for i, value in enumerate(inorder)}\nvalues = postorder[:]\ndef build(low, high):\n    if low > high:\n        return None\n    root = TreeNode(values.pop())\n    mid = place[root.val]\n    root.right = build(mid + 1, high)\n    root.left = build(low, mid - 1)\n    return root\nreturn build(0, len(inorder) - 1)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Find the root in inorder by searching",
+       "O(n²)",
+       "O(h)"
+      ],
+      [
+       "Map of places, read postorder from the end",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Building the left side first, which hands it the right side's values",
+      "Swapping the two inputs: check which list comes first in the question"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Root at the end?",
+    "Read backwards, right first"
+   ],
+   [
+    "Root at the start?",
+    "Read forwards, left first"
+   ],
+   [
+    "Both ends, no inorder?",
+    "Only sure for a full tree"
+   ]
+  ]
+ }
+}

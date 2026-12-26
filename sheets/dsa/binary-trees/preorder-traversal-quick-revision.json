@@ -1,0 +1,235 @@
+{
+ "title": "Preorder Traversal",
+ "subtitle": "Visit the node first, then left, then right",
+ "aside": "Save on arrival, stack the right child for later",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "3",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "4",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "1",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n2": {
+        "t": "5",
+        "at": [
+         5,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "6",
+        "at": [
+         6,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 4, null, 4, 2]\noutput = [1, 4, 4, 2]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Empty tree: return an empty list.",
+      "Push the root.",
+      "Pop a node and save its value.",
+      "Push its right child, then its left child.",
+      "Repeat until the stack is empty."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** push right before left, because a stack gives back the last one"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "Pop",
+       "Push",
+       "Stack, top first",
+       "Saved"
+      ],
+      [
+       "1",
+       "5, 2",
+       "2, 5",
+       "1"
+      ],
+      [
+       "2",
+       "4, 3",
+       "3, 4, 5",
+       "1, 2"
+      ],
+      [
+       "3",
+       "none",
+       "4, 5",
+       "1, 2, 3"
+      ],
+      [
+       "4",
+       "none",
+       "5",
+       "1, 2, 3, 4"
+      ],
+      [
+       "5",
+       "6",
+       "6",
+       "1, 2, 3, 4, 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "if not root:\n    return []\nout, stack = [], [root]\nwhile stack:\n    node = stack.pop()\n    out.append(node.val)\n    if node.right:\n        stack.append(node.right)\n    if node.left:\n        stack.append(node.left)\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Recursion: save the node, call left, call right",
+       "O(n)",
+       "O(h)"
+      ],
+      [
+       "One stack: pop, save, push right then left",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Pushing left first, which gives node, right, left",
+      "Pushing null children into a Java `ArrayDeque`: it throws an error"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Copy or save a tree?",
+    "Preorder"
+   ],
+   [
+    "Pass facts down, like depth or path?",
+    "Preorder"
+   ],
+   [
+    "Need answers from children?",
+    "Postorder"
+   ],
+   [
+    "Level by level?",
+    "BFS"
+   ]
+  ]
+ }
+}

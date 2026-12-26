@@ -69,6 +69,9 @@ The answer. It stays hidden until you open it.
 - Dates fill in by themselves. A new note gets today's date. A note that grows by 15 words or more counts as added to today.
 - A `java` block directly followed by a `python` block becomes two tabs.
 - DSA notes also have `problem: DSA-03-03-10`, which links them to the question in the course list. `npm run new` fills it in.
+  - DSA notes always follow the study order in `data/dsa-course.json`, on the track page, in the side menu and with Previous and Next. Nothing to number.
+  - A question that is not in the course list gets `after: DSA-12-03-03` instead. It then stands right behind that question, marked Extra: `npm run new -- --track dsa --title "Car Fleet" --after DSA-12-03-03`.
+  - `also: DSA-03-03-05, DSA-03-03-06` is for one note that answers more than one question of the list.
 - `link: https://...` adds a link to the source, or to the question for DSA.
 
 ## One idea, one place

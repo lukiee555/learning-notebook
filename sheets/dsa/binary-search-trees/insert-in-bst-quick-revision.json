@@ -1,0 +1,205 @@
+{
+ "title": "Insert into a BST",
+ "subtitle": "Search for the value and hang it where the search ends",
+ "aside": "A search that ends at an empty place",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "1",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "n4": {
+        "t": "3",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "4",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "5",
+        "at": [
+         5,
+         3
+        ],
+        "tone": "green"
+       },
+       "n2": {
+        "t": "7",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "blue"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [4, 2, 7, 1, 3], val = 5\noutput = [4, 2, 7, 1, 3, 5]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Empty tree: the new node is the root.",
+      "Walk left or right by comparing values.",
+      "The wanted side is empty: attach the new node there.",
+      "Return the old root."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a new value always becomes a leaf"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "At",
+       "Compare with 5",
+       "Action"
+      ],
+      [
+       "4",
+       "larger, right side exists",
+       "go to 7"
+      ],
+      [
+       "7",
+       "smaller, left is empty",
+       "attach 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "added = TreeNode(val)\nif not root:\n    return added\nnode = root\nwhile True:\n    if val < node.val:\n        if not node.left:\n            node.left = added\n            return root\n        node = node.left\n    else:\n        if not node.right:\n            node.right = added\n            return root\n        node = node.right"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Recursion that returns the changed side",
+       "O(h)",
+       "O(h)"
+      ],
+      [
+       "Loop",
+       "O(h)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Walking until the node is null and then losing its parent",
+      "Returning the last node instead of the root"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Add a value?",
+    "New leaf"
+   ],
+   [
+    "Remove a value?",
+    "Fix up to two children"
+   ],
+   [
+    "Sorted input?",
+    "Use a balanced tree"
+   ]
+  ]
+ },
+ "tall": true
+}

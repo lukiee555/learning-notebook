@@ -1,0 +1,164 @@
+{
+ "title": "Quick Sort",
+ "subtitle": "Put one number at its final place, then sort both sides",
+ "aside": "Partition around a pivot",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "pivot 4",
+      "cells": [
+       "1",
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "green",
+       "3": "orange",
+       "4": "orange"
+      },
+      "pointers": {
+       "2": "final"
+      }
+     }
+    },
+    {
+     "code": "nums = [7, 4, 1, 5, 3]\nresult = [1, 3, 4, 5, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Swap a random number to the end: the pivot.",
+      "`slot` marks where the next smaller number goes.",
+      "Each number below the pivot: swap it to `slot`, slot + 1.",
+      "Swap the pivot to `slot`. It is now at its final place.",
+      "Sort the left and the right side."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a random pivot avoids the slow case"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [7, 1, 5, 3, 4], pivot 4 at the end"
+    },
+    {
+     "table": [
+      [
+       "Number",
+       "slot",
+       "Array"
+      ],
+      [
+       "7",
+       "0",
+       "7 1 5 3 4"
+      ],
+      [
+       "1",
+       "1",
+       "1 7 5 3 4"
+      ],
+      [
+       "5",
+       "1",
+       "1 7 5 3 4"
+      ],
+      [
+       "3",
+       "2",
+       "1 3 5 7 4"
+      ],
+      [
+       "pivot to slot 2",
+       "2",
+       "1 3 4 7 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def sort(low, high):\n    if low >= high:\n        return\n    r = randint(low, high)\n    nums[r], nums[high] = nums[high], nums[r]\n    pivot, slot = nums[high], low\n    for i in range(low, high):\n        if nums[i] < pivot:\n            nums[i], nums[slot] = nums[slot], nums[i]\n            slot += 1\n    nums[slot], nums[high] = nums[high], nums[slot]\n    sort(low, slot - 1)\n    sort(slot + 1, high)\nsort(0, len(nums) - 1)\nreturn nums"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Pivot always first or last",
+       "O(n²) on sorted input",
+       "O(n) worst"
+      ],
+      [
+       "Random pivot",
+       "O(n log n) expected",
+       "O(log n) expected"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Including the pivot in one of the two calls, which may never end",
+      "A fixed first or last pivot on sorted input",
+      "Many equal numbers with this version: still O(n²), so use three zones"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Fast in practice, in place?",
+    "Quick sort"
+   ],
+   [
+    "Kth number?",
+    "Quickselect"
+   ],
+   [
+    "Many equal numbers?",
+    "Three zones"
+   ],
+   [
+    "Must be stable?",
+    "Merge sort"
+   ]
+  ]
+ },
+ "tall": true
+}

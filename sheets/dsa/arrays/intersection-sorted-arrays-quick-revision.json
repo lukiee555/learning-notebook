@@ -1,0 +1,178 @@
+{
+ "title": "Intersection of Two Sorted Arrays",
+ "subtitle": "Move the smaller side, keep the matches",
+ "aside": "Two pointers, act on equal",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums1",
+      "cells": [
+       "1",
+       "2",
+       "2",
+       "3",
+       "3",
+       "3"
+      ],
+      "marks": {
+       "1": "green",
+       "3": "green",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "nums2",
+      "cells": [
+       "2",
+       "3",
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "code": "nums1 = [1, 2, 2, 3, 3, 3], nums2 = [2, 3, 3, 4, 5, 7]\noutput = [2, 3, 3]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Point at the start of both arrays.",
+      "The smaller value cannot match: move past it.",
+      "Equal: save it and move both pointers.",
+      "Stop when one array ends."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** on a match, move both pointers"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "nums1",
+       "nums2",
+       "Action"
+      ],
+      [
+       "1",
+       "2",
+       "move in nums1"
+      ],
+      [
+       "2",
+       "2",
+       "save 2, move both"
+      ],
+      [
+       "2",
+       "3",
+       "move in nums1"
+      ],
+      [
+       "3",
+       "3",
+       "save 3, move both"
+      ],
+      [
+       "3",
+       "3",
+       "save 3, move both"
+      ],
+      [
+       "3",
+       "4",
+       "move, nums1 ends"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "out, i, j = [], 0, 0\nwhile i < len(nums1) and j < len(nums2):\n    if nums1[i] < nums2[j]:\n        i += 1\n    elif nums1[i] > nums2[j]:\n        j += 1\n    else:\n        out.append(nums1[i])\n        i += 1\n        j += 1\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count one array in a map, use up the counts",
+       "O(n + m)",
+       "O(n)"
+      ],
+      [
+       "Two pointers",
+       "O(n + m)",
+       "O(1) extra"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Moving only one pointer on a match, which counts a value twice",
+      "Going on after one array has ended: nothing can match any more"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Both sorted?",
+    "Two pointers"
+   ],
+   [
+    "Not sorted?",
+    "Count with a hash map"
+   ],
+   [
+    "One much smaller?",
+    "Binary search"
+   ]
+  ]
+ }
+}

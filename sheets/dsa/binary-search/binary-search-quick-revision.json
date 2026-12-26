@@ -1,0 +1,157 @@
+{
+ "title": "Search X in a Sorted Array",
+ "subtitle": "Look at the middle and throw half away",
+ "aside": "Halve the range each time",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "-1",
+       "0",
+       "3",
+       "5",
+       "9",
+       "12"
+      ],
+      "marks": {
+       "2": "orange",
+       "4": "green"
+      },
+      "pointers": {
+       "0": "low",
+       "2": "mid",
+       "5": "high"
+      }
+     }
+    },
+    {
+     "code": "nums = [-1, 0, 3, 5, 9, 12], target = 9\noutput = 4"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`low` is the first place, `high` the last.",
+      "`mid` is the middle of the two.",
+      "Equal: return mid.",
+      "`nums[mid]` is too small: low = mid + 1.",
+      "Too large: high = mid - 1.",
+      "The range is empty: return -1."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** loop while low <= high, and always move past mid"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "low",
+       "high",
+       "mid",
+       "Value",
+       "Next"
+      ],
+      [
+       "0",
+       "5",
+       "2",
+       "3",
+       "too small, low = 3"
+      ],
+      [
+       "3",
+       "5",
+       "4",
+       "9",
+       "found at 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "low, high = 0, len(nums) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    if nums[mid] == target:\n        return mid\n    if nums[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1\nreturn -1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every number",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "Binary search",
+       "O(log n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "`low = mid` instead of `mid + 1`, which can loop forever",
+      "`(low + high) / 2` in Java can overflow for very large ranges",
+      "`low < high` with this version misses a range of one number"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Exact value?",
+    "This version"
+   ],
+   [
+    "First place >= x?",
+    "Lower bound"
+   ],
+   [
+    "Smallest answer that works?",
+    "Search on answers"
+   ],
+   [
+    "Unsorted?",
+    "Hash map"
+   ]
+  ]
+ }
+}

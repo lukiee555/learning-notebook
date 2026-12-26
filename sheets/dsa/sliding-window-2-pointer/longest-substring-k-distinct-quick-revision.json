@@ -1,0 +1,166 @@
+{
+ "title": "Longest Substring With At Most K Distinct Characters",
+ "subtitle": "A window with a count map that may hold k keys",
+ "aside": "Longest valid window",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "s",
+      "cells": [
+       "a",
+       "a",
+       "b",
+       "a",
+       "b",
+       "b",
+       "c",
+       "a",
+       "a",
+       "c",
+       "c"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green",
+       "5": "green"
+      }
+     }
+    },
+    {
+     "code": "s = \"aababbcaacc\", k = 2\noutput = 6, from \"aababb\""
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Add the right character to the count map.",
+      "More than k keys: take out the left character and move left.",
+      "Its count is 0: delete the key.",
+      "Update the best length."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** remove a letter from the map when its count is 0"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "s = \"aabbc\", k = 2"
+    },
+    {
+     "table": [
+      [
+       "Letter",
+       "Counts",
+       "Window",
+       "Best"
+      ],
+      [
+       "a, a",
+       "a 2",
+       "aa",
+       "2"
+      ],
+      [
+       "b, b",
+       "a 2, b 2",
+       "aabb",
+       "4"
+      ],
+      [
+       "c",
+       "a 2, b 2, c 1",
+       "too many: shrink",
+       "4"
+      ],
+      [
+       "c",
+       "b 2, c 1",
+       "bbc",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "count, left, best = defaultdict(int), 0, 0\nfor right, c in enumerate(s):\n    count[c] += 1\n    while len(count) > k:\n        count[s[left]] -= 1\n        if count[s[left]] == 0:\n            del count[s[left]]\n        left += 1\n    best = max(best, right - left + 1)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every start and end",
+       "O(n²)",
+       "O(k)"
+      ],
+      [
+       "Window with counts",
+       "O(n)",
+       "O(k)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Leaving keys with count 0 in the map, so its size is wrong",
+      "Looping while left < n instead of while there are too many keys"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "At most k kinds?",
+    "Map size"
+   ],
+   [
+    "No repeats at all?",
+    "Last place"
+   ],
+   [
+    "Exactly k kinds?",
+    "Two counts, subtract"
+   ]
+  ]
+ }
+}

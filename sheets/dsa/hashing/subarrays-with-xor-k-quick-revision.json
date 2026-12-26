@@ -1,0 +1,180 @@
+{
+ "title": "Count Subarrays with XOR K",
+ "subtitle": "Ask how many earlier prefixes fit this one",
+ "aside": "Prefix value plus a map of counts",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "4",
+       "2",
+       "2",
+       "6",
+       "4"
+      ],
+      "marks": {
+       "3": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "prefix XOR",
+      "cells": [
+       "4",
+       "6",
+       "4",
+       "2",
+       "6"
+      ],
+      "marks": {
+       "1": "orange",
+       "4": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [4, 2, 2, 6, 4], k = 6\noutput = 4: [4,2], [4,2,2,6,4], [2,2,6], [6]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start the map with prefix 0 seen once.",
+      "XOR the number into `prefix`.",
+      "Add how often `prefix ^ k` was seen before.",
+      "Then count this prefix in the map."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** earlier prefix = current prefix ^ k"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Number",
+       "Prefix",
+       "Look for prefix ^ 6",
+       "Found",
+       "Total"
+      ],
+      [
+       "4",
+       "4",
+       "2",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "6",
+       "0",
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "4",
+       "2",
+       "0",
+       "1"
+      ],
+      [
+       "6",
+       "2",
+       "4",
+       "2",
+       "3"
+      ],
+      [
+       "4",
+       "6",
+       "0",
+       "1",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "seen = defaultdict(int, {0: 1})\nprefix = count = 0\nfor number in nums:\n    prefix ^= number\n    count += seen[prefix ^ k]\n    seen[prefix] += 1\nreturn count"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every run",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Prefix XOR and a hash map",
+       "O(n) average",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Forgetting that prefix 0 is seen once at the start: runs from index 0 get lost",
+      "Storing the prefix before looking it up, which is wrong when k is 0"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Count runs with sum k?",
+    "prefix - k"
+   ],
+   [
+    "Count runs with XOR k?",
+    "prefix ^ k"
+   ],
+   [
+    "Longest run?",
+    "Store the first place, not a count"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" style="--track:#c4632f;--track-dark:#d97a48">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frog Jump with K Distances · DSA</title>
+<meta name="description" content="The same frog, now with up to k choices">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>121</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span></a></nav>
+<p class="side-title">DSA</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All questions</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>121</b></a><details><summary>Binary Trees<b>28</b></summary><a href="binary-tree-introduction.html">Binary Tree Introduction</a><a href="inorder-traversal.html">Inorder Traversal</a><a href="preorder-traversal.html">Preorder Traversal</a><a href="postorder-traversal.html">Postorder Traversal</a><a href="level-order-traversal.html">Level Order Traversal</a><a href="all-traversals-in-one.html">Preorder, Inorder and Postorder in One Traversal</a><a href="maximum-depth.html">Maximum Depth of a Binary Tree</a><a href="identical-trees.html">Check If Two Trees Are Identical</a><a href="balanced-binary-tree.html">Check for a Balanced Binary Tree</a><a href="diameter.html">Diameter of a Binary Tree</a><a href="maximum-path-sum.html">Maximum Path Sum</a><a href="symmetric-tree.html">Check for a Symmetric Binary Tree</a><a href="zigzag-traversal.html">Zigzag Level Order Traversal</a><a href="boundary-traversal.html">Boundary Traversal</a><a href="vertical-order-traversal.html">Vertical Order Traversal</a><a href="top-view.html">Top View of a Binary Tree</a><a href="bottom-view.html">Bottom View of a Binary Tree</a><a href="right-left-view.html">Right and Left View of a Binary Tree</a><a href="root-to-leaf-paths.html">Root to Leaf Paths</a><a href="lowest-common-ancestor.html">Lowest Common Ancestor in a Binary Tree</a><a href="maximum-width.html">Maximum Width of a Binary Tree</a><a href="nodes-at-distance-k.html">All Nodes at Distance K</a><a href="burn-binary-tree.html">Minimum Time to Burn a Binary Tree</a><a href="build-tree-preorder-inorder.html">Build a Tree from Preorder and Inorder</a><a href="build-tree-postorder-inorder.html">Build a Tree from Postorder and Inorder</a><a href="serialize-deserialize.html">Serialize and Deserialize a Binary Tree</a><a href="morris-inorder.html">Morris Inorder Traversal</a><a href="morris-preorder.html">Morris Preorder Traversal</a></details><details><summary>Binary Search Trees<b>8</b></summary><a href="bst-introduction.html">Binary Search Tree Introduction</a><a href="search-in-bst.html">Search in a BST</a><a href="floor-ceil-bst.html">Floor and Ceil in a BST</a><a href="insert-in-bst.html">Insert into a BST</a><a href="delete-from-bst.html">Delete a Node in a BST</a><a href="kth-smallest-largest-bst.html">Kth Smallest and Largest in a BST</a><a href="validate-bst.html">Check If a Tree Is a BST</a><a href="find-mode-in-bst.html">Find Mode in a BST</a></details><details open><summary>Dynamic Programming<b>6</b></summary><a href="dp-introduction.html">Dynamic Programming Introduction</a><a href="climbing-stairs.html">Climbing Stairs</a><a href="frog-jump.html">Frog Jump</a><a href="frog-jump-k.html" aria-current="page">Frog Jump with K Distances</a><a href="house-robber-circle.html">House Robber on a Circle</a><a href="best-time-to-buy-sell-stock.html">Best Time to Buy and Sell Stock</a></details><details><summary>Arrays<b>23</b></summary><a href="move-zeros.html">Move Zeros to the End</a><a href="remove-duplicates-sorted.html">Remove Duplicates from a Sorted Array</a><a href="missing-number.html">Find the Missing Number</a><a href="union-sorted-arrays.html">Union of Two Sorted Arrays</a><a href="intersection-sorted-arrays.html">Intersection of Two Sorted Arrays</a><a href="product-except-self.html">Product of Array Except Self</a><a href="majority-element.html">Majority Element</a><a href="leaders-in-array.html">Leaders in an Array</a><a href="rearrange-by-sign.html">Rearrange Array Elements by Sign</a><a href="spiral-matrix.html">Print a Matrix in Spiral Order</a><a href="pascals-triangle.html">Pascal's Triangle</a><a href="rotate-matrix.html">Rotate a Matrix by 90 Degrees</a><a href="two-sum.html">Two Sum</a><a href="three-sum.html">3 Sum</a><a href="four-sum.html">4 Sum</a><a href="sort-colors.html">Sort an Array of 0s, 1s and 2s</a><a href="kadanes-algorithm.html">Kadane's Algorithm</a><a href="next-permutation.html">Next Permutation</a><a href="majority-element-2.html">Majority Element II</a><a href="repeating-and-missing.html">Find the Repeating and Missing Numbers</a><a href="reverse-pairs.html">Reverse Pairs</a><a href="maximum-product-subarray.html">Maximum Product Subarray</a><a href="valid-sudoku.html">Valid Sudoku</a></details><details><summary>Hashing<b>5</b></summary><a href="contains-duplicate.html">Contains Duplicate</a><a href="group-anagrams.html">Group Anagrams</a><a href="valid-anagram.html">Valid Anagram</a><a href="longest-consecutive-sequence.html">Longest Consecutive Sequence</a><a href="subarrays-with-xor-k.html">Count Subarrays with XOR K</a></details><details><summary>Sliding Window / 2 Pointer<b>8</b></summary><a href="sliding-window-introduction.html">Sliding Window and Two Pointers</a><a href="container-with-most-water.html">Container With Most Water</a><a href="permutation-in-string.html">Permutation in String</a><a href="longest-substring-no-repeat.html">Longest Substring Without Repeating Characters</a><a href="longest-substring-k-distinct.html">Longest Substring With At Most K Distinct Characters</a><a href="longest-repeating-replacement.html">Longest Repeating Character Replacement</a><a href="minimum-window-substring.html">Minimum Window Substring</a><a href="count-nice-subarrays.html">Count Nice Subarrays</a></details><details><summary>Binary Search<b>9</b></summary><a href="binary-search.html">Search X in a Sorted Array</a><a href="search-rotated-array.html">Search in a Rotated Sorted Array</a><a href="search-rotated-array-2.html">Search in a Rotated Array with Duplicates</a><a href="find-minimum-rotated.html">Find the Minimum in a Rotated Sorted Array</a><a href="koko-eating-bananas.html">Koko Eating Bananas</a><a href="aggressive-cows.html">Aggressive Cows</a><a href="median-two-sorted-arrays.html">Median of Two Sorted Arrays</a><a href="search-2d-matrix.html">Search in a 2D Matrix</a><a href="search-2d-matrix-2.html">Search in a 2D Matrix II</a></details><details><summary>Recursion<b>3</b></summary><a href="generate-parentheses.html">Generate Parentheses</a><a href="combination-sum-2.html">Combination Sum II</a><a href="n-queens.html">N Queens</a></details><details><summary>Heaps<b>2</b></summary><a href="heap-sort.html">Heap Sort</a><a href="top-k-frequent.html">Top K Frequent Elements</a></details><details><summary>Stack / Queues<b>12</b></summary><a href="balanced-parentheses.html">Balanced Parentheses</a><a href="evaluate-rpn.html">Evaluate Reverse Polish Notation</a><a href="next-greater-element.html">Next Greater Element</a><a href="daily-temperatures.html">Daily Temperatures</a><a href="asteroid-collision.html">Asteroid Collision</a><a href="car-fleet.html">Car Fleet</a><a href="sum-of-subarray-ranges.html">Sum of Subarray Ranges</a><a href="min-stack.html">Implement a Min Stack</a><a href="sliding-window-maximum.html">Sliding Window Maximum</a><a href="trapping-rain-water.html">Trapping Rainwater</a><a href="largest-rectangle-histogram.html">Largest Rectangle in a Histogram</a><a href="lru-cache.html">LRU Cache</a></details><details><summary>Greedy Algorithms<b>3</b></summary><a href="job-sequencing.html">Job Sequencing</a><a href="n-meetings-one-room.html">N Meetings in One Room</a><a href="minimum-platforms.html">Minimum Platforms</a></details><details><summary>Linked-List<b>7</b></summary><a href="sort-linked-list-012.html">Sort a Linked List of 0s, 1s and 2s</a><a href="palindrome-linked-list.html">Check If a Linked List Is a Palindrome</a><a href="intersection-of-lists.html">Intersection Point of Two Linked Lists</a><a href="linked-list-cycle-start.html">Find the Starting Point of a Loop</a><a href="reverse-in-k-groups.html">Reverse a Linked List in Groups of K</a><a href="flatten-linked-list.html">Flatten a Linked List</a><a href="clone-list-random-pointer.html">Clone a Linked List with Random Pointers</a></details><details><summary>Sorting<b>6</b></summary><a href="selection-sort.html">Selection Sort</a><a href="bubble-sort.html">Bubble Sort</a><a href="insertion-sort.html">Insertion Sort</a><a href="merge-sort.html">Merge Sort</a><a href="quick-sort.html">Quick Sort</a><a href="sorting-comparison.html">Sorting Algorithms Compared</a></details><details><summary>Bit Manipulation<b>1</b></summary><a href="single-number-3.html">Single Number III</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../dsa/index.html">DSA</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">DSA</a> / Dynamic Programming</p><h1>Frog Jump with K Distances</h1><p>The same frog, now with up to k choices</p><p class="chips"><span>Core</span><span>dp</span><span>1d</span></p><p class="meta">Added 27 Dec 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/dsa/dynamic-programming/frog-jump-k-quick-revision.webp" aria-label="Open image full size"><img src="../media/dsa/dynamic-programming/frog-jump-k-quick-revision.webp" alt="Frog Jump with K Distances: The same frog, now with up to k choices" loading="lazy" decoding="async"></button><figcaption>Quick revision</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li><strong>Pattern:</strong> One state, a loop over the choices.</li>
+<li><strong>Remember:</strong> check that i - j is not below 0.</li>
+<li><strong>Cost:</strong> O(n × k) time, O(n) space.</li>
+</ul>
+</section><section class="s-problem"><h2 id="problem">Problem</h2><p>Now the frog can jump 1 to <code>k</code> stones ahead. A jump still costs the height difference. Return the smallest total cost to reach the last stone.</p>
+<pre tabindex="0"><code>heights = [10, 5, 20, 0, 15], k = 2
+output = 15, by the stones 0, 2, 4: 10 + 5</code></pre></section><section class="s-approach"><h2 id="approach">Approach</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Try every path</td>
+<td>O(kⁿ)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Table with an inner loop over k</td>
+<td>O(n × k)</td>
+<td>O(n)</td>
+</tr>
+</tbody></table>
+</div><p>Steps for the best way:</p>
+<ol>
+<li>State: the lowest cost to reach stone i.</li>
+<li>For j from 1 to k, look at stone i - j if it exists.</li>
+<li>Its cost + the height difference is one choice.</li>
+<li>Keep the smallest choice.</li>
+</ol>
+</section><section class="s-dry-run"><h2 id="dry-run">Dry run</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Stone</th>
+<th>Choices, k = 2</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0 + 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 + 15, 0 + 10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10 + 20, 5 + 5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10 + 15, 10 + 5</td>
+<td>15</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-code"><h2 id="code">Code</h2><div class="code tabs"><div class="code-bar" role="tablist"><button type="button" role="tab" data-lang="java" aria-selected="true">Java</button><button type="button" role="tab" data-lang="python" aria-selected="false">Python</button><button class="copy" type="button">Copy</button></div><div role="tabpanel" data-lang="java"><pre tabindex="0"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">frogJump</span><span class="hljs-params">(<span class="hljs-type">int</span>[] heights, <span class="hljs-type">int</span> k)</span> {
+        <span class="hljs-type">int</span>[] <span class="hljs-variable">cost</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[heights.length];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>; i &lt; heights.length; i++) {
+            cost[i] = Integer.MAX_VALUE;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>; j &lt;= k &amp;&amp; i - j &gt;= <span class="hljs-number">0</span>; j++) {
+                cost[i] = Math.min(cost[i], cost[i - j] + Math.abs(heights[i] - heights[i - j]));
+            }
+        }
+        <span class="hljs-keyword">return</span> cost[heights.length - <span class="hljs-number">1</span>];
+    }
+}</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre tabindex="0"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">frogJump</span>(<span class="hljs-params">self, heights, k</span>):
+        cost = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(heights)
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(heights)):
+            cost[i] = <span class="hljs-built_in">min</span>(cost[j] + <span class="hljs-built_in">abs</span>(heights[i] - heights[j])
+                          <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, i - k), i))
+        <span class="hljs-keyword">return</span> cost[-<span class="hljs-number">1</span>]</code></pre></div></div></section><section class="s-mistakes-to-avoid"><h2 id="mistakes-to-avoid">Mistakes to avoid</h2><ul>
+<li>Comparing with stone i - 1 inside the loop instead of i - j.</li>
+<li>Stopping the inner loop one stone early, so stone 0 is never used.</li>
+</ul>
+</section><section class="s-test-yourself"><h2 id="test-yourself">Test yourself</h2><details class="q"><summary><span>Can the space go below O(n)?</span></summary><div class="a"><p>Only the last k costs matter, so O(k) is enough with a small rolling window.</p>
+</div></details><details class="q"><summary><span>What is the best cost when k is at least n - 1?</span></summary><div class="a"><p>The direct jump from first to last: no path can cost less than the height difference between them.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="frog-jump.html"><small>Previous</small>Frog Jump</a><a class="next" href="house-robber-circle.html"><small>Next</small>House Robber on a Circle</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#dry-run">Dry run</a><a href="#code">Code</a><a href="#mistakes-to-avoid">Mistakes to avoid</a><a href="#test-yourself">Test yourself</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

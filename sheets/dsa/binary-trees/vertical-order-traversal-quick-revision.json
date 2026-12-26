@@ -1,0 +1,205 @@
+{
+ "title": "Vertical Order Traversal",
+ "subtitle": "Give each node a row and a column, then sort",
+ "aside": "Coordinates, then group by column",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n1": {
+        "t": "9",
+        "at": [
+         1,
+         2
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "3",
+        "at": [
+         2,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "15",
+        "at": [
+         3,
+         3
+        ],
+        "tone": "blue"
+       },
+       "n2": {
+        "t": "20",
+        "at": [
+         4,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n6": {
+        "t": "7",
+        "at": [
+         5,
+         3
+        ],
+        "tone": "purple"
+       }
+      },
+      "edges": [
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [3, 9, 20, null, null, 15, 7]\noutput = [[9], [3, 15], [20], [7]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Walk the tree and save (column, row, value).",
+      "Sort the list: column, then row, then value.",
+      "Start a new group whenever the column changes."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** left is column - 1, right is column + 1"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "Column",
+       "Row"
+      ],
+      [
+       "9",
+       "-1",
+       "1"
+      ],
+      [
+       "3",
+       "0",
+       "0"
+      ],
+      [
+       "15",
+       "0",
+       "2"
+      ],
+      [
+       "20",
+       "1",
+       "1"
+      ],
+      [
+       "7",
+       "2",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "cells = []\ndef walk(node, col, row):\n    if node:\n        cells.append((col, row, node.val))\n        walk(node.left, col - 1, row + 1)\n        walk(node.right, col + 1, row + 1)\nwalk(root, 0, 0)\nout, last = [], None\nfor col, _, val in sorted(cells):\n    if col != last:\n        out.append([])\n    out[-1].append(val)\n    last = col\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Map of column, then row, to a small heap",
+       "O(n log n)",
+       "O(n)"
+      ],
+      [
+       "List of (column, row, value), sorted once",
+       "O(n log n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Sorting by value alone inside a column: the row comes first",
+      "Expecting column numbers to start at 0: they can be negative"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Whole column?",
+    "Vertical order"
+   ],
+   [
+    "First in each column?",
+    "Top view"
+   ],
+   [
+    "Last in each column?",
+    "Bottom view"
+   ]
+  ]
+ },
+ "tall": true
+}

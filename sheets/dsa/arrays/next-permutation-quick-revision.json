@@ -1,0 +1,184 @@
+{
+ "title": "Next Permutation",
+ "subtitle": "Make the smallest change, as far right as possible",
+ "aside": "Pivot, swap, reverse",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "find pivot",
+      "cells": [
+       "2",
+       "1",
+       "5",
+       "4",
+       "3",
+       "0",
+       "0"
+      ],
+      "marks": {
+       "1": "red",
+       "4": "green"
+      },
+      "pointers": {
+       "1": "pivot",
+       "4": "next larger"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "swap",
+      "cells": [
+       "2",
+       "3",
+       "5",
+       "4",
+       "1",
+       "0",
+       "0"
+      ],
+      "marks": {
+       "1": "green",
+       "4": "red"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "reverse",
+      "cells": [
+       "2",
+       "3",
+       "0",
+       "0",
+       "1",
+       "4",
+       "5"
+      ],
+      "marks": {
+       "2": "orange",
+       "3": "orange",
+       "4": "orange",
+       "5": "orange",
+       "6": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [2, 1, 5, 4, 3, 0, 0]\nresult = [2, 3, 0, 0, 1, 4, 5]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "From the right, find the first `nums[i] < nums[i + 1]`. That is the pivot.",
+      "No pivot: reverse the whole array. Done.",
+      "From the right, find the first number larger than the pivot.",
+      "Swap the two.",
+      "Reverse everything after the pivot's place."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the part after the pivot always goes down"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Step",
+       "Array"
+      ],
+      [
+       "Start",
+       "2 1 5 4 3 0 0"
+      ],
+      [
+       "Pivot is 1",
+       "0, 0, 3, 4, 5 grow from the right"
+      ],
+      [
+       "Swap 1 and 3",
+       "2 3 5 4 1 0 0"
+      ],
+      [
+       "Reverse the end",
+       "2 3 0 0 1 4 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "pivot = len(nums) - 2\nwhile pivot >= 0 and nums[pivot] >= nums[pivot + 1]:\n    pivot -= 1\nif pivot >= 0:\n    other = len(nums) - 1\n    while nums[other] <= nums[pivot]:\n        other -= 1\n    nums[pivot], nums[other] = nums[other], nums[pivot]\nnums[pivot + 1:] = reversed(nums[pivot + 1:])"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Make all orders, find the next one",
+       "O(n × n!)",
+       "O(n × n!)"
+      ],
+      [
+       "Pivot, swap, reverse",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Using `>` instead of `>=` when looking for the pivot, which fails with equal numbers",
+      "Sorting the end instead of reversing it: correct, but slower"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Next order?",
+    "Pivot, swap, reverse"
+   ],
+   [
+    "All orders?",
+    "Backtracking"
+   ],
+   [
+    "The kth order?",
+    "Use factorials"
+   ]
+  ]
+ }
+}

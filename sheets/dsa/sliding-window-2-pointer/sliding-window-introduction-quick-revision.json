@@ -1,0 +1,181 @@
+{
+ "title": "Sliding Window and Two Pointers",
+ "subtitle": "Four window patterns that cover most questions",
+ "aside": "Reuse the last window instead of starting again",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "window 1",
+      "cells": [
+       "3",
+       "1",
+       "2",
+       "5",
+       "4"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "window 2",
+      "cells": [
+       "3",
+       "1",
+       "2",
+       "5",
+       "4"
+      ],
+      "marks": {
+       "0": "red",
+       "1": "green",
+       "2": "green",
+       "3": "orange"
+      },
+      "pointers": {
+       "0": "out",
+       "3": "in"
+      }
+     }
+    },
+    {
+     "code": "nums = [3, 1, 2, 5, 4], window of 3\nsums: 6, then 6 - 3 + 5 = 8, then 8 - 1 + 4 = 11"
+    }
+   ]
+  },
+  {
+   "title": "Four patterns",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "**Fixed window:** size k is given. One in, one out.",
+      "**Longest valid:** grow on the right. When the rule breaks, shrink on the left.",
+      "**Count windows:** exactly k = at most k - at most (k - 1).",
+      "**Shortest valid:** grow until it is valid, then shrink while it stays valid."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** right always moves, left moves only when the rule breaks"
+    }
+   ]
+  },
+  {
+   "title": "How to spot them",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Words in the question",
+       "Pattern",
+       "Example"
+      ],
+      [
+       "\"of size k\"",
+       "Fixed",
+       "Maximum points from cards"
+      ],
+      [
+       "\"longest ... at most k\"",
+       "Longest valid",
+       "Longest repeating replacement"
+      ],
+      [
+       "\"how many ... exactly k\"",
+       "Count",
+       "Nice subarrays"
+      ],
+      [
+       "\"smallest ... that contains\"",
+       "Shortest valid",
+       "Minimum window substring"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "left = total = best = 0\nfor right, number in enumerate(nums):\n    total += number       # take one in\n    while total > k:      # rule broken: shrink\n        total -= nums[left]\n        left += 1\n    best = max(best, right - left + 1)"
+    }
+   ]
+  },
+  {
+   "title": "Which kind of two pointers",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Good for"
+      ],
+      [
+       "Same direction",
+       "O(n)",
+       "Windows and removing items"
+      ],
+      [
+       "From both ends",
+       "O(n)",
+       "Sorted pairs, water, palindromes"
+      ],
+      [
+       "Slow and fast",
+       "O(n)",
+       "Linked lists: middle and loop"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Using a window on sums with negative numbers: shrinking no longer makes the sum smaller",
+      "Counting \"exactly k\" with one window: turn it into two \"at most\" counts",
+      "Updating the best answer while the window is not valid"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which pattern?",
+  "steps": [
+   [
+    "Size is given?",
+    "Fixed window"
+   ],
+   [
+    "Longest?",
+    "Shrink while broken"
+   ],
+   [
+    "Shortest?",
+    "Shrink while valid"
+   ],
+   [
+    "Exactly k?",
+    "Two \"at most\" counts"
+   ]
+  ]
+ }
+}

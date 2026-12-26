@@ -1,0 +1,220 @@
+{
+ "title": "Maximum Path Sum",
+ "subtitle": "Like the diameter, but adding values and dropping losses",
+ "aside": "Return one side, record both sides",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n1": {
+        "t": "9",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "n0": {
+        "t": "-10",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "n5": {
+        "t": "15",
+        "at": [
+         3,
+         3
+        ],
+        "tone": "green"
+       },
+       "n2": {
+        "t": "20",
+        "at": [
+         4,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "7",
+        "at": [
+         5,
+         3
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [-10, 9, 20, null, null, 15, 7]\noutput = 42, by the path 15, 20, 7"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start `best` at the smallest number, not 0.",
+      "Take each side's gain, but never less than 0.",
+      "Update `best` with node + left + right.",
+      "Return node + the larger side."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a negative side counts as 0"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "Left gain",
+       "Right gain",
+       "Best",
+       "Returns"
+      ],
+      [
+       "9",
+       "0",
+       "0",
+       "9",
+       "9"
+      ],
+      [
+       "15",
+       "0",
+       "0",
+       "15",
+       "15"
+      ],
+      [
+       "7",
+       "0",
+       "0",
+       "15",
+       "7"
+      ],
+      [
+       "20",
+       "15",
+       "7",
+       "42",
+       "35"
+      ],
+      [
+       "-10",
+       "9",
+       "35",
+       "42",
+       "25"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "best = float(\"-inf\")\ndef gain(node):\n    nonlocal best\n    if not node:\n        return 0\n    left = max(0, gain(node.left))\n    right = max(0, gain(node.right))\n    best = max(best, node.val + left + right)\n    return node.val + max(left, right)\ngain(root)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every node as the bend and search down from it",
+       "O(n²)",
+       "O(h)"
+      ],
+      [
+       "One postorder walk",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Starting `best` at 0: a tree with only negative values then gives the wrong answer",
+      "Returning node + left + right, which is a forked path"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Longest path?",
+    "Count edges"
+   ],
+   [
+    "Biggest sum?",
+    "Drop negative sides"
+   ],
+   [
+    "Root to leaf only?",
+    "Pass the sum down"
+   ]
+  ]
+ }
+}

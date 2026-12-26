@@ -1,0 +1,239 @@
+{
+ "title": "Floor and Ceil in a BST",
+ "subtitle": "Remember the last good value while you walk down",
+ "aside": "Walk down and keep the best so far",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "2",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "4",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "n4": {
+        "t": "6",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "8",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "10",
+        "at": [
+         5,
+         3
+        ],
+        "tone": "green"
+       },
+       "n2": {
+        "t": "12",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n6": {
+        "t": "14",
+        "at": [
+         7,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [8, 4, 12, 2, 6, 10, 14], key = 11\noutput = [10, 12]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start with floor = -1 and ceil = -1.",
+      "Node equals the key: both are the key. Stop.",
+      "Node is smaller: it is the new floor. Go right.",
+      "Node is larger: it is the new ceil. Go left."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a smaller node may be the floor, a larger node may be the ceil"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "At",
+       "Compare with 11",
+       "Floor",
+       "Ceil"
+      ],
+      [
+       "8",
+       "smaller, go right",
+       "8",
+       "-1"
+      ],
+      [
+       "12",
+       "larger, go left",
+       "8",
+       "12"
+      ],
+      [
+       "10",
+       "smaller, go right",
+       "10",
+       "12"
+      ],
+      [
+       "empty",
+       "stop",
+       "10",
+       "12"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "floor = ceil = -1\nwhile root:\n    if root.val == key:\n        return [key, key]\n    if root.val < key:\n        floor, root = root.val, root.right\n    else:\n        ceil, root = root.val, root.left\nreturn [floor, ceil]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Inorder list, then scan",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Two walks, one for each answer",
+       "O(h)",
+       "O(1)"
+      ],
+      [
+       "One walk for both",
+       "O(h)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Stopping at the first smaller node: a closer one may be on its right",
+      "Using -1 for \"missing\" when -1 can be a real value"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "At most the key?",
+    "Floor: save, go right"
+   ],
+   [
+    "At least the key?",
+    "Ceil: save, go left"
+   ],
+   [
+    "Strictly larger?",
+    "Go right on equal too"
+   ]
+  ]
+ }
+}

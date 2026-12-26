@@ -1,0 +1,190 @@
+{
+ "title": "Product of Array Except Self",
+ "subtitle": "Everything to the left times everything to the right",
+ "aside": "One pass from the left, one from the right",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "left product",
+      "cells": [
+       "1",
+       "1",
+       "2",
+       "6"
+      ]
+     }
+    },
+    {
+     "array": {
+      "label": "right product",
+      "cells": [
+       "24",
+       "12",
+       "4",
+       "1"
+      ],
+      "marks": {
+       "0": "orange",
+       "1": "orange",
+       "2": "orange",
+       "3": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "answer",
+      "cells": [
+       "24",
+       "12",
+       "8",
+       "6"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [1, 2, 3, 4]\noutput = [24, 12, 8, 6]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`answer[i]` = product of everything left of i.",
+      "Go back from the right with `right = 1`.",
+      "Multiply `answer[i]` by `right`.",
+      "Then multiply `right` by `nums[i]`."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** no division, so zeros are no problem"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [1, 2, 3, 4], second pass"
+    },
+    {
+     "table": [
+      [
+       "i",
+       "Left product",
+       "Right",
+       "Answer"
+      ],
+      [
+       "3",
+       "6",
+       "1",
+       "6"
+      ],
+      [
+       "2",
+       "2",
+       "4",
+       "8"
+      ],
+      [
+       "1",
+       "1",
+       "12",
+       "12"
+      ],
+      [
+       "0",
+       "1",
+       "24",
+       "24"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "n = len(nums)\nanswer, left, right = [1] * n, 1, 1\nfor i in range(n):\n    answer[i] = left\n    left *= nums[i]\nfor i in range(n - 1, -1, -1):\n    answer[i] *= right\n    right *= nums[i]\nreturn answer"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Multiply all others for each place",
+       "O(n²)",
+       "O(1) extra"
+      ],
+      [
+       "Two extra arrays for left and right products",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Left products in the answer, right product in one variable",
+       "O(n)",
+       "O(1) extra"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Dividing the full product by each number: it breaks when there is a zero",
+      "Multiplying `right` by `nums[i]` before using it"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Need all but me?",
+    "Left pass and right pass"
+   ],
+   [
+    "Sum of a range?",
+    "Prefix sums"
+   ],
+   [
+    "Best product of neighbours?",
+    "Maximum Product Subarray"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "title": "Check If a Linked List Is a Palindrome",
+ "subtitle": "Reverse the second half and compare",
+ "aside": "Find the middle, reverse, compare",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "3",
+       "tone": "green"
+      },
+      {
+       "t": "7",
+       "tone": "green"
+      },
+      {
+       "t": "5"
+      },
+      {
+       "t": "7",
+       "tone": "orange"
+      },
+      {
+       "t": "3",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "code": "head = 3 -> 7 -> 5 -> 7 -> 3\noutput = true"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Slow moves by 1 and fast by 2. When fast ends, slow is at the middle.",
+      "Reverse the list from slow on.",
+      "Compare the first half with the reversed half.",
+      "Reverse the second half again to repair the list."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** put the list back the way it was"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "1 -> 2 -> 2 -> 1"
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "State"
+      ],
+      [
+       "Middle",
+       "slow at the second 2"
+      ],
+      [
+       "Reverse from there",
+       "1 -> 2"
+      ],
+      [
+       "Compare",
+       "1 = 1, 2 = 2"
+      ],
+      [
+       "Result",
+       "true"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def reverse(node):\n    before = None\n    while node:\n        node.next, before, node = before, node, node.next\n    return before\nslow = fast = head\nwhile fast and fast.next:\n    slow, fast = slow.next, fast.next.next\nback = reverse(slow)\na, b, same = head, back, True\nwhile b:\n    if a.val != b.val:\n        same = False\n    a, b = a.next, b.next\nreverse(back)\nreturn same"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Copy into an array, compare both ends",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Reverse the second half",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Comparing until the first half ends: compare until the reversed half ends",
+      "Leaving the list changed for whoever uses it next"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Middle needed?",
+    "Slow and fast"
+   ],
+   [
+    "Compare both ends?",
+    "Reverse one half"
+   ],
+   [
+    "May not change it?",
+    "Copy or stack"
+   ]
+  ]
+ },
+ "tall": true
+}

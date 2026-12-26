@@ -1,0 +1,164 @@
+{
+ "title": "Combination Sum II",
+ "subtitle": "Sort, then never start twice with the same value on one level",
+ "aside": "Choose the next number in a loop",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "sorted",
+      "cells": [
+       "1",
+       "1",
+       "2",
+       "2",
+       "5",
+       "6",
+       "7"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "red"
+      },
+      "pointers": {
+       "0": "start",
+       "1": "skip"
+      }
+     }
+    },
+    {
+     "code": "candidates = [2, 1, 2, 7, 6, 1, 5], target = 8\noutput = [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the numbers.",
+      "What is left is 0: save a copy of the path.",
+      "Loop i from `start`. Skip a value equal to the one before on this level.",
+      "The number is larger than what is left: stop the loop.",
+      "Add it, go on from i + 1, then remove it."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** skip when i > start and the value equals the one before"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "[1, 1, 2, 5, 6, 7], target 8"
+    },
+    {
+     "table": [
+      [
+       "Path",
+       "Left",
+       "What happens"
+      ],
+      [
+       "1, 1, 6",
+       "0",
+       "save"
+      ],
+      [
+       "1, 2, 5",
+       "0",
+       "save"
+      ],
+      [
+       "1, 7",
+       "0",
+       "save"
+      ],
+      [
+       "start with the second 1",
+       "skip",
+       "same as the first 1"
+      ],
+      [
+       "2, 6",
+       "0",
+       "save"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "candidates.sort()\nout, path = [], []\ndef pick(start, left):\n    if left == 0:\n        out.append(path[:])\n        return\n    for i in range(start, len(candidates)):\n        value = candidates[i]\n        if value > left:\n            break\n        if i > start and value == candidates[i - 1]:\n            continue\n        path.append(value)\n        pick(i + 1, left - value)\n        path.pop()\npick(0, target)\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "All subsets into a set",
+       "O(2ⁿ × n)",
+       "O(2ⁿ × n)"
+      ],
+      [
+       "Backtracking that skips repeats",
+       "O(2ⁿ × n) worst",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Skipping with `i > 0`: that also removes [1, 1, 6]",
+      "Forgetting to sort, so equal values are not neighbours",
+      "`path.remove(value)` in Java: with an int it removes by position"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Reuse allowed?",
+    "Go on from i"
+   ],
+   [
+    "Use once?",
+    "Go on from i + 1"
+   ],
+   [
+    "Repeats in the input?",
+    "Sort and skip"
+   ],
+   [
+    "Only a count?",
+    "DP"
+   ]
+  ]
+ },
+ "tall": true
+}

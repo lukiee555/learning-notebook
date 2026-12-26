@@ -1,0 +1,159 @@
+{
+ "title": "Job Sequencing",
+ "subtitle": "Best paid jobs first, each as late as it can be",
+ "aside": "Sort by profit, fill the latest free day",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "day 1 to 4",
+      "cells": [
+       "job3",
+       ".",
+       ".",
+       "job1"
+      ],
+      "marks": {
+       "0": "green",
+       "3": "green"
+      }
+     }
+    },
+    {
+     "code": "[id, deadline, profit]\n[1, 4, 20], [2, 1, 10], [3, 1, 40], [4, 1, 30]\noutput = [2, 60]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the jobs by profit, highest first.",
+      "For each job, find the latest free day up to its deadline.",
+      "There is one: take the job and mark the day.",
+      "Union find: a used day points to the day before it.",
+      "Day 0 means no free day is left."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** working late keeps the early days free"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Job",
+       "Deadline",
+       "Profit",
+       "Day",
+       "Total"
+      ],
+      [
+       "3",
+       "1",
+       "40",
+       "1",
+       "40"
+      ],
+      [
+       "4",
+       "1",
+       "30",
+       "none",
+       "40"
+      ],
+      [
+       "1",
+       "4",
+       "20",
+       "4",
+       "60"
+      ],
+      [
+       "2",
+       "1",
+       "10",
+       "none",
+       "60"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "free = list(range(max(job[1] for job in jobs) + 1))\ndef find(day):\n    while free[day] != day:\n        free[day] = free[free[day]]\n        day = free[day]\n    return day\ncount = profit = 0\nfor _, deadline, pay in sorted(jobs, key=lambda job: -job[2]):\n    day = find(deadline)\n    if day:\n        free[day] = day - 1\n        count += 1\n        profit += pay\nreturn [count, profit]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every order",
+       "O(n!)",
+       "O(n)"
+      ],
+      [
+       "Look for the latest free day in a list",
+       "O(n log n + n × d)",
+       "O(d)"
+      ],
+      [
+       "Find the free day with union find",
+       "O(n log n)",
+       "O(d)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Doing a job as early as possible: it may block a day that another job needs",
+      "Sorting by deadline alone"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Each job one day?",
+    "Sort by profit"
+   ],
+   [
+    "Jobs with start and end?",
+    "Sort by end"
+   ],
+   [
+    "Weights and long jobs?",
+    "DP"
+   ]
+  ]
+ },
+ "tall": true
+}

@@ -1,0 +1,247 @@
+{
+ "title": "Inorder Traversal",
+ "subtitle": "Visit left, then the node, then right",
+ "aside": "Go left as far as you can, then step back",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "1",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "2",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "3",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "n0": {
+        "t": "4",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "5",
+        "at": [
+         5,
+         3
+        ]
+       },
+       "n2": {
+        "t": "6",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "7",
+        "at": [
+         7,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [1, 4, null, 4, 2]\noutput = [4, 4, 2, 1]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start at the root with an empty stack.",
+      "While there is a node, push it and go left.",
+      "No node left? Pop one and save its value.",
+      "Move to its right child and repeat.",
+      "Stop when there is no node and the stack is empty."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** in a BST, inorder gives sorted values"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "At",
+       "Stack",
+       "Saved"
+      ],
+      [
+       "go left from 4",
+       "4, 2, 1",
+       "nothing"
+      ],
+      [
+       "pop 1",
+       "4, 2",
+       "1"
+      ],
+      [
+       "pop 2, go to 3",
+       "4",
+       "1, 2"
+      ],
+      [
+       "pop 3",
+       "4",
+       "1, 2, 3"
+      ],
+      [
+       "pop 4, go to 6",
+       "empty",
+       "1, 2, 3, 4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "out, stack, node = [], [], root\nwhile node or stack:\n    while node:\n        stack.append(node)\n        node = node.left\n    node = stack.pop()\n    out.append(node.val)\n    node = node.right\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Recursion: call left, save the node, call right",
+       "O(n)",
+       "O(h)"
+      ],
+      [
+       "Own stack: push while going left, pop, save, go right",
+       "O(n)",
+       "O(h)"
+      ],
+      [
+       "Morris: temporary links instead of a stack",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Checking only `!stack.isEmpty()`: the stack is empty at the start and after the root is popped",
+      "Forgetting to move right after a pop, which loops forever"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Sorted values from a BST?",
+    "Inorder"
+   ],
+   [
+    "Copy a tree?",
+    "Preorder"
+   ],
+   [
+    "Delete or measure children first?",
+    "Postorder"
+   ],
+   [
+    "No extra memory?",
+    "Morris"
+   ]
+  ]
+ }
+}

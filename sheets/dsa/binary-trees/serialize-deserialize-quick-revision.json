@@ -1,0 +1,183 @@
+{
+ "title": "Serialize and Deserialize a Binary Tree",
+ "subtitle": "Turn a tree into text and back without losing its shape",
+ "aside": "Level order with a mark for empty places",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n1": {
+        "t": "1",
+        "at": [
+         1,
+         2
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "2",
+        "at": [
+         2,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n2": {
+        "t": "3",
+        "at": [
+         3,
+         2
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "flow": [
+      {
+       "t": "tree"
+      },
+      {
+       "t": "text"
+      },
+      {
+       "t": "same tree"
+      }
+     ]
+    },
+    {
+     "code": "root = [2, 1, 3]\ntext = \"2,1,3,#,#,#,#\""
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "**Write:** take nodes from a queue in level order.",
+      "For an empty node write `#`. Otherwise write the value and queue both children.",
+      "**Read:** the first value is the root. Put it in a queue.",
+      "For each node in the queue, the next two values are its children.",
+      "Skip a `#`. Queue every real child."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** write down the missing children too"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "Next two values",
+       "Queue after"
+      ],
+      [
+       "2",
+       "1, 3",
+       "1, 3"
+      ],
+      [
+       "1",
+       "#, #",
+       "3"
+      ],
+      [
+       "3",
+       "#, #",
+       "empty"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "class Codec:\n    def serialize(self, root):\n        out, queue = [], deque([root])\n        while queue:\n            node = queue.popleft()\n            out.append(str(node.val) if node else \"#\")\n            if node:\n                queue.extend((node.left, node.right))\n        return \",\".join(out)\n\n    def deserialize(self, data):\n        make = lambda s: None if s == \"#\" else TreeNode(int(s))\n        values = iter(data.split(\",\"))\n        root = make(next(values))\n        queue = deque([root] if root else [])\n        while queue:\n            node = queue.popleft()\n            node.left = make(next(values))\n            node.right = make(next(values))\n            queue.extend(n for n in (node.left, node.right) if n)\n        return root"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Preorder with marks for empty nodes",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Level order with marks for empty nodes",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Saving only the values: many trees share them",
+      "No separator: 1 and 23 look like 12 and 3",
+      "Using Java's `ArrayDeque` for the queue in `serialize`: it does not accept null"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Any tree?",
+    "Marks for empty places"
+   ],
+   [
+    "BST?",
+    "Preorder values only"
+   ],
+   [
+    "Same values, new shape?",
+    "A traversal alone is not enough"
+   ]
+  ]
+ },
+ "tall": true
+}

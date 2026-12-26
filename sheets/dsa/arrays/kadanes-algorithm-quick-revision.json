@@ -1,0 +1,171 @@
+{
+ "title": "Kadane's Algorithm",
+ "subtitle": "Drop the running sum as soon as it turns negative",
+ "aside": "Extend it or start again",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "2",
+       "3",
+       "5",
+       "-2",
+       "7",
+       "-4"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [2, 3, 5, -2, 7, -4]\noutput = 15, from [2, 3, 5, -2, 7]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start `best` very small and `sum` at 0.",
+      "Add the number to `sum`.",
+      "Update `best` with `sum`.",
+      "If `sum` is below 0, set it back to 0.",
+      "To print the run, save the start when `sum` restarts, and both ends when `best` changes."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a negative start can only make the rest smaller"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [-2, 4, -1, 3, -6]"
+    },
+    {
+     "table": [
+      [
+       "Number",
+       "Sum",
+       "Best",
+       "Then"
+      ],
+      [
+       "-2",
+       "-2",
+       "-2",
+       "reset to 0"
+      ],
+      [
+       "4",
+       "4",
+       "4",
+       "keep"
+      ],
+      [
+       "-1",
+       "3",
+       "4",
+       "keep"
+      ],
+      [
+       "3",
+       "6",
+       "6",
+       "keep"
+      ],
+      [
+       "-6",
+       "0",
+       "6",
+       "keep"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "best, total = float(\"-inf\"), 0\nfor number in nums:\n    total += number\n    best = max(best, total)\n    if total < 0:\n        total = 0\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every start and end",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Kadane",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Starting `best` at 0: with only negative numbers the answer would be wrong",
+      "Resetting the sum before updating `best`"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Largest sum?",
+    "Kadane"
+   ],
+   [
+    "Exact sum K?",
+    "Prefix sum and hash map"
+   ],
+   [
+    "Largest product?",
+    "Track two sides"
+   ],
+   [
+    "Fixed length?",
+    "Sliding window"
+   ]
+  ]
+ }
+}

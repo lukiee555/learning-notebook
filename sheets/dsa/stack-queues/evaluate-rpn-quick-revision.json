@@ -1,0 +1,141 @@
+{
+ "title": "Evaluate Reverse Polish Notation",
+ "subtitle": "Numbers wait on the stack until an operator needs two",
+ "aside": "Take two, calculate, put one back",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "2, 1"
+      },
+      {
+       "t": "+ gives 3",
+       "tone": "green"
+      },
+      {
+       "t": "3, 3"
+      },
+      {
+       "t": "× gives 9",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "tokens = [\"2\", \"1\", \"+\", \"3\", \"*\"]\noutput = 9, because (2 + 1) × 3 = 9"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "A number: push it.",
+      "An operator: take b, then a.",
+      "Calculate `a operator b` and push the result.",
+      "One number is left at the end: the answer."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the first one you take is the right side"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "tokens = [\"4\", \"13\", \"5\", \"/\", \"+\"]"
+    },
+    {
+     "table": [
+      [
+       "Token",
+       "Stack after"
+      ],
+      [
+       "4, 13, 5",
+       "4, 13, 5"
+      ],
+      [
+       "/",
+       "4, 2, from 13 / 5"
+      ],
+      [
+       "+",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "work = {\n    \"+\": lambda a, b: a + b,\n    \"-\": lambda a, b: a - b,\n    \"*\": lambda a, b: a * b,\n    \"/\": lambda a, b: int(a / b),\n}\nstack = []\nfor token in tokens:\n    if token in work:\n        b, a = stack.pop(), stack.pop()\n        stack.append(work[token](a, b))\n    else:\n        stack.append(int(token))\nreturn stack.pop()"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Search the list for an operator and replace",
+       "O(n²)",
+       "O(n)"
+      ],
+      [
+       "Stack",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Swapping the two numbers for minus and divide",
+      "`//` in Python for negative numbers: it rounds down, so 7 // -2 is -4",
+      "Taking \"-2\" for an operator because it starts with a minus"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Postfix?",
+    "Read from the left, stack of numbers"
+   ],
+   [
+    "Prefix?",
+    "Read from the right"
+   ],
+   [
+    "Normal with brackets?",
+    "Convert to postfix first"
+   ]
+  ]
+ },
+ "tall": true
+}

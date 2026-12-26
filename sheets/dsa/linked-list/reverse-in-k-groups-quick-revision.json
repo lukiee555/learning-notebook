@@ -1,0 +1,155 @@
+{
+ "title": "Reverse a Linked List in Groups of K",
+ "subtitle": "Check for k nodes, reverse them, link both sides again",
+ "aside": "Work group by group with a dummy head",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "2",
+       "tone": "green"
+      },
+      {
+       "t": "1",
+       "tone": "green"
+      },
+      {
+       "t": "4",
+       "tone": "orange"
+      },
+      {
+       "t": "3",
+       "tone": "orange"
+      },
+      {
+       "t": "5"
+      }
+     ]
+    },
+    {
+     "code": "head = 1 -> 2 -> 3 -> 4 -> 5, k = 2\nresult = 2 -> 1 -> 4 -> 3 -> 5"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`before` is the node in front of the group. Start with a dummy.",
+      "Walk k nodes ahead. Not enough: done.",
+      "Reverse the k nodes. The first one now points to the rest.",
+      "Link `before` to the new first node.",
+      "The old first node is the new `before`."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** look ahead first, a short last group stays as it is"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "1 -> 2 -> 3 -> 4 -> 5, k = 2"
+    },
+    {
+     "table": [
+      [
+       "Group",
+       "List after",
+       "before is at"
+      ],
+      [
+       "1, 2",
+       "2 1 3 4 5",
+       "1"
+      ],
+      [
+       "3, 4",
+       "2 1 4 3 5",
+       "3"
+      ],
+      [
+       "5",
+       "too short",
+       "done"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "dummy = ListNode(0, head)\nbefore = dummy\nwhile True:\n    end = before\n    for _ in range(k):\n        end = end.next\n        if not end:\n            return dummy.next\n    first, after = before.next, end.next\n    done, node = after, first\n    while node is not after:\n        node.next, done, node = done, node, node.next\n    before.next = end\n    before = first"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Put k nodes on a stack",
+       "O(n)",
+       "O(k)"
+      ],
+      [
+       "Recursion for the rest of the list",
+       "O(n)",
+       "O(n / k)"
+      ],
+      [
+       "Loop with links",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Reversing first and finding out later that the group was too short",
+      "Losing the link to the rest of the list"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Whole list?",
+    "Three pointers"
+   ],
+   [
+    "Groups of k?",
+    "Look ahead, reverse, link"
+   ],
+   [
+    "Swap pairs?",
+    "The same with k = 2"
+   ]
+  ]
+ },
+ "tall": true
+}

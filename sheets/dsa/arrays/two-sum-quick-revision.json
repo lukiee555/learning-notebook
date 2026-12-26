@@ -1,22 +1,178 @@
 {
-  "title": "Two Sum",
-  "subtitle": "Remember what you have seen, and ask for what is missing",
-  "aside": "Pattern: one pass with a hash map",
-  "panels": [
-    { "title": "The problem", "span": 4, "blocks": [
-      { "array": { "label": "nums", "cells": ["2", "7", "11", "15"], "marks": { "0": "green", "1": "green" }, "pointers": { "0": "seen", "1": "now" } } },
-      { "text": "target = 9. Return the positions `[0, 1]`, because 2 + 7 = 9." } ] },
-    { "title": "The idea", "span": 4, "blocks": [
-      { "flow": [{ "t": "number", "s": "7" }, { "t": "missing", "s": "9 - 7 = 2", "tone": "orange" }, { "t": "in the map?", "s": "yes, at 0", "tone": "green" }] },
-      { "points": ["The map holds `value → position`.", "**Look first, store after.** Then a number never pairs with itself."] } ] },
-    { "title": "Dry run: [3, 2, 4], target 6", "span": 4, "blocks": [
-      { "table": [["At", "Number", "Missing", "Map before", "Result"], ["0", "3", "3", "empty", "store 3"], ["1", "2", "4", "3", "store 2"], ["2", "4", "2", "3, 2", "[1, 2]"]] } ] },
-    { "title": "Code", "span": 5, "blocks": [
-      { "code": "seen = {}\nfor i, number in enumerate(nums):\n    missing = target - number\n    if missing in seen:\n        return [seen[missing], i]\n    seen[number] = i" } ] },
-    { "title": "Ways to solve it", "span": 4, "blocks": [
-      { "table": [["Way", "Time", "Space"], ["Every pair", "O(n²)", "O(1)"], ["Sort + two pointers", "O(n log n)", "O(1) extra"], ["Hash map", "O(n) average", "O(n)"]] } ] },
-    { "title": "Mistakes", "span": 3, "blocks": [
-      { "crosses": ["Storing before looking", "Sorting, then returning positions", "Overflow in Java for extreme values"] } ] }
-  ],
-  "rule": { "title": "Which way?", "steps": [["Need positions?", "Hash map"], ["Already sorted?", "Two pointers"], ["Only the values?", "Sort + two pointers"], ["Three numbers?", "Sort, fix one, two pointers"]] }
+ "title": "Two Sum",
+ "subtitle": "Remember what you have seen and ask for what is missing",
+ "aside": "One pass with a hash map",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "1",
+       "6",
+       "2",
+       "10",
+       "3"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green"
+      },
+      "pointers": {
+       "0": "seen",
+       "1": "now"
+      }
+     }
+    },
+    {
+     "flow": [
+      {
+       "t": "6"
+      },
+      {
+       "t": "needs 7 - 6 = 1",
+       "tone": "orange"
+      },
+      {
+       "t": "in the map at 0",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "code": "nums = [1, 6, 2, 10, 3], target = 7\noutput = [0, 1], because 1 + 6 = 7"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Keep a map from number to position.",
+      "The missing number is `target - number`.",
+      "In the map: return its position and this one.",
+      "Not there: store this number and go on."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** look first, store after"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [3, 2, 4], target = 6"
+    },
+    {
+     "table": [
+      [
+       "Number",
+       "Missing",
+       "Map before",
+       "Result"
+      ],
+      [
+       "3",
+       "3",
+       "empty",
+       "store 3"
+      ],
+      [
+       "2",
+       "4",
+       "3",
+       "store 2"
+      ],
+      [
+       "4",
+       "2",
+       "3, 2",
+       "[1, 2]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "seen = {}\nfor i, number in enumerate(nums):\n    if target - number in seen:\n        return [seen[target - number], i]\n    seen[number] = i\nreturn [-1, -1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every pair",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Sort with positions, two pointers",
+       "O(n log n)",
+       "O(n)"
+      ],
+      [
+       "Hash map",
+       "O(n) average",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Storing before looking, so a number pairs with itself",
+      "Sorting and then returning the new positions"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Need positions?",
+    "Hash map"
+   ],
+   [
+    "Already sorted?",
+    "Two pointers"
+   ],
+   [
+    "Only the values?",
+    "Sort, two pointers"
+   ],
+   [
+    "Three numbers?",
+    "Fix one, then two pointers"
+   ]
+  ]
+ }
 }

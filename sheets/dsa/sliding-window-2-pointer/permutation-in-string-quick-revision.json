@@ -1,0 +1,157 @@
+{
+ "title": "Permutation in String",
+ "subtitle": "A window of fixed size with matching letter counts",
+ "aside": "Fixed window, one letter in and one out",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "s2",
+      "cells": [
+       "e",
+       "i",
+       "d",
+       "b",
+       "a",
+       "o",
+       "o",
+       "o"
+      ],
+      "marks": {
+       "3": "green",
+       "4": "green"
+      },
+      "pointers": {
+       "3": "window"
+      }
+     }
+    },
+    {
+     "code": "s1 = \"ab\", s2 = \"eidbaooo\"\noutput = true, because of \"ba\""
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "`need` = letter counts of s1.",
+      "Add the letter that enters the window: need - 1.",
+      "Need went below 0: move the left side until it is 0 again.",
+      "The window has the length of s1: return true."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** compare counts, not the order"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "s1 = \"ab\", s2 = \"eidba\""
+    },
+    {
+     "table": [
+      [
+       "Letter",
+       "Window after",
+       "Length 2?"
+      ],
+      [
+       "e, i, d",
+       "empty, not needed",
+       "no"
+      ],
+      [
+       "b",
+       "b",
+       "no"
+      ],
+      [
+       "a",
+       "ba",
+       "yes: true"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "need, left = Counter(s1), 0\nfor right, c in enumerate(s2):\n    need[c] -= 1\n    while need[c] < 0:\n        need[s2[left]] += 1\n        left += 1\n    if right - left + 1 == len(s1):\n        return True\nreturn False"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every order of s1",
+       "O(k! × n)",
+       "O(k)"
+      ],
+      [
+       "Sort every window",
+       "O(n × k log k)",
+       "O(k)"
+      ],
+      [
+       "Slide the counts",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Counting every window from the start again, which costs O(n × k)",
+      "Checking only that all letters are there, without how often"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Fixed length?",
+    "One in, one out"
+   ],
+   [
+    "Shortest window that has all?",
+    "Minimum window"
+   ],
+   [
+    "Longest valid window?",
+    "Grow and shrink"
+   ]
+  ]
+ }
+}

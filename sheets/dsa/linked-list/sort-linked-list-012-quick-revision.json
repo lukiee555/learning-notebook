@@ -1,0 +1,163 @@
+{
+ "title": "Sort a Linked List of 0s, 1s and 2s",
+ "subtitle": "Hang every node on one of three small lists",
+ "aside": "Three lists with dummy heads",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "0s: 0, 0",
+       "tone": "blue"
+      },
+      {
+       "t": "1s: 1, 1",
+       "tone": "green"
+      },
+      {
+       "t": "2s: 2",
+       "tone": "orange"
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "code": "head = 1 -> 0 -> 2 -> 0 -> 1\nresult = 0 -> 0 -> 1 -> 1 -> 2"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Make three dummy heads, one for each value.",
+      "Hang each node at the end of its list.",
+      "Join: end of 0s to the 1s, or to the 2s if there are no 1s.",
+      "Join: end of 1s to the 2s. End the 2s with null.",
+      "Return the node after the first dummy."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** join 0s to 1s to 2s, and end the last list with null"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "0s",
+       "1s",
+       "2s"
+      ],
+      [
+       "1",
+       "empty",
+       "1",
+       "empty"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "empty"
+      ],
+      [
+       "2",
+       "0",
+       "1",
+       "2"
+      ],
+      [
+       "0",
+       "0, 0",
+       "1",
+       "2"
+      ],
+      [
+       "1",
+       "0, 0",
+       "1, 1",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "first = [ListNode(), ListNode(), ListNode()]\nlast = first[:]\nnode = head\nwhile node:\n    last[node.val].next = node\n    last[node.val] = node\n    node = node.next\nlast[2].next = None\nlast[1].next = first[2].next\nlast[0].next = first[1].next\nreturn first[0].next"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count the values and write them again",
+       "O(n), 2 passes",
+       "O(1)"
+      ],
+      [
+       "Three lists",
+       "O(n), 1 pass",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Not ending the list of 2s with null, which can make a loop",
+      "Joining 0s to an empty list of 1s and losing the 2s"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Three values?",
+    "Three lists"
+   ],
+   [
+    "Odd and even places?",
+    "Two lists"
+   ],
+   [
+    "Any values?",
+    "Merge sort on the list"
+   ]
+  ]
+ }
+}

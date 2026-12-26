@@ -1,0 +1,182 @@
+{
+ "title": "N Meetings in One Room",
+ "subtitle": "Always take the meeting that ends first",
+ "aside": "Sort by end time",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Meeting",
+       "Taken?"
+      ],
+      [
+       "1 to 2",
+       "yes"
+      ],
+      [
+       "3 to 4",
+       "yes"
+      ],
+      [
+       "0 to 6",
+       "no"
+      ],
+      [
+       "5 to 7",
+       "yes"
+      ],
+      [
+       "8 to 9",
+       "yes"
+      ],
+      [
+       "5 to 9",
+       "no"
+      ]
+     ]
+    },
+    {
+     "code": "start = [1, 3, 0, 5, 8, 5], end = [2, 4, 6, 7, 9, 9]\noutput = 4: (1,2), (3,4), (5,7), (8,9)"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the meetings by end time.",
+      "Keep `free`, the end of the last taken meeting.",
+      "Start is later than `free`: take it and update `free`.",
+      "Otherwise skip it."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** an early end leaves the most room for the rest"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Meeting",
+       "Free since",
+       "Take?",
+       "Count"
+      ],
+      [
+       "1 to 2",
+       "nothing yet",
+       "yes",
+       "1"
+      ],
+      [
+       "3 to 4",
+       "2",
+       "yes",
+       "2"
+      ],
+      [
+       "0 to 6",
+       "4",
+       "no",
+       "2"
+      ],
+      [
+       "5 to 7",
+       "4",
+       "yes",
+       "3"
+      ],
+      [
+       "8 to 9",
+       "7",
+       "yes",
+       "4"
+      ],
+      [
+       "5 to 9",
+       "9",
+       "no",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "count, free = 0, -1\nfor stop, begin in sorted(zip(end, start)):\n    if begin > free:\n        count += 1\n        free = stop\nreturn count"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every set of meetings",
+       "O(2ⁿ × n)",
+       "O(n)"
+      ],
+      [
+       "Sort by end",
+       "O(n log n)",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Sorting by start: one early but very long meeting blocks everything",
+      "Sorting by length: a short meeting can overlap two others",
+      "Using >= when the next meeting must start strictly later"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Most meetings in one room?",
+    "Sort by end"
+   ],
+   [
+    "How many rooms?",
+    "Count overlaps"
+   ],
+   [
+    "Merge overlaps?",
+    "Sort by start"
+   ]
+  ]
+ }
+}

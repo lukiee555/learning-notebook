@@ -1,0 +1,157 @@
+{
+ "title": "Container With Most Water",
+ "subtitle": "Start wide and always move the shorter wall",
+ "aside": "Two pointers from both ends",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "heights",
+      "cells": [
+       "1",
+       "8",
+       "6",
+       "2",
+       "5",
+       "4",
+       "8",
+       "3",
+       "7"
+      ],
+      "marks": {
+       "1": "green",
+       "8": "green"
+      }
+     }
+    },
+    {
+     "code": "heights = [1, 8, 6, 2, 5, 4, 8, 3, 7]\noutput = 49: walls 8 and 7, distance 7"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Put one pointer at each end.",
+      "Water = distance × shorter wall. Keep the best.",
+      "Move the pointer at the shorter wall inwards.",
+      "Stop when they meet."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the shorter wall limits the water, so only it may move"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Left wall",
+       "Right wall",
+       "Distance",
+       "Water",
+       "Move"
+      ],
+      [
+       "1",
+       "7",
+       "8",
+       "8",
+       "left"
+      ],
+      [
+       "8",
+       "7",
+       "7",
+       "49",
+       "right"
+      ],
+      [
+       "8",
+       "3",
+       "6",
+       "18",
+       "right"
+      ],
+      [
+       "8",
+       "8",
+       "5",
+       "40",
+       "either one"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "left, right, best = 0, len(heights) - 1, 0\nwhile left < right:\n    best = max(best, (right - left) * min(heights[left], heights[right]))\n    if heights[left] < heights[right]:\n        left += 1\n    else:\n        right -= 1\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every pair",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Two pointers",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Moving the taller wall: the water can then never grow",
+      "Mixing it up with trapping rain water, where every place holds water"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Two walls only?",
+    "Two pointers"
+   ],
+   [
+    "Water over every bar?",
+    "Trapping rain water"
+   ],
+   [
+    "Largest solid block?",
+    "Histogram with a stack"
+   ]
+  ]
+ }
+}

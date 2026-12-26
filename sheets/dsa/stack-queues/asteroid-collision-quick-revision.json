@@ -1,0 +1,147 @@
+{
+ "title": "Asteroid Collision",
+ "subtitle": "Only right then left can crash",
+ "aside": "Stack of survivors",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "asteroids",
+      "cells": [
+       "10",
+       "20",
+       "-10"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "red"
+      }
+     }
+    },
+    {
+     "code": "asteroids = [10, 20, -10]\noutput = [10, 20]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Moving right: push it.",
+      "Moving left: remove smaller right movers from the top.",
+      "The top is an equal right mover: both are gone.",
+      "The top is a larger right mover: the new one is gone.",
+      "Nothing in the way: push it."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a crash needs a right mover on the stack and a left mover arriving"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "asteroids = [10, 2, -5]"
+    },
+    {
+     "table": [
+      [
+       "Asteroid",
+       "What happens",
+       "Stack"
+      ],
+      [
+       "10",
+       "push",
+       "10"
+      ],
+      [
+       "2",
+       "push",
+       "10, 2"
+      ],
+      [
+       "-5",
+       "2 explodes",
+       "10"
+      ],
+      [
+       "-5",
+       "10 is larger, -5 explodes",
+       "10"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "stack = []\nfor a in asteroids:\n    alive = True\n    while alive and a < 0 and stack and stack[-1] > 0:\n        top = stack[-1]\n        if top <= -a:\n            stack.pop()\n        if top >= -a:\n            alive = False\n    if alive:\n        stack.append(a)\nreturn stack"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Remove crashing neighbours again and again",
+       "O(n²)",
+       "O(n)"
+      ],
+      [
+       "Stack",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Letting [-5, 5] crash: they move away from each other",
+      "Checking the top only once: one asteroid can destroy several"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Neighbours cancel out?",
+    "Stack"
+   ],
+   [
+    "Left then right?",
+    "No crash"
+   ],
+   [
+    "Larger one survives?",
+    "Compare sizes in a loop"
+   ]
+  ]
+ },
+ "tall": true
+}

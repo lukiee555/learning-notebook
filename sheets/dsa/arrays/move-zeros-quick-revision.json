@@ -1,0 +1,171 @@
+{
+ "title": "Move Zeros to the End",
+ "subtitle": "Write every non-zero number at the next free place",
+ "aside": "A slow pointer for writing, a fast one for reading",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "before",
+      "cells": [
+       "0",
+       "1",
+       "4",
+       "0",
+       "5",
+       "2"
+      ],
+      "marks": {
+       "0": "red",
+       "3": "red"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "after",
+      "cells": [
+       "1",
+       "4",
+       "5",
+       "2",
+       "0",
+       "0"
+      ],
+      "marks": {
+       "4": "red",
+       "5": "red"
+      }
+     }
+    },
+    {
+     "code": "nums = [0, 1, 4, 0, 5, 2]\nresult = [1, 4, 5, 2, 0, 0]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Set `slot = 0`.",
+      "Read each number from left to right.",
+      "Not zero: swap it with the number at `slot`, then move `slot` on.",
+      "Zeros drift to the end by themselves."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the slow pointer marks where the next non-zero goes"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Read",
+       "Slot",
+       "Array after"
+      ],
+      [
+       "0",
+       "0",
+       "0 1 4 0 5 2"
+      ],
+      [
+       "1",
+       "0",
+       "1 0 4 0 5 2"
+      ],
+      [
+       "4",
+       "1",
+       "1 4 0 0 5 2"
+      ],
+      [
+       "5",
+       "2",
+       "1 4 5 0 0 2"
+      ],
+      [
+       "2",
+       "3",
+       "1 4 5 2 0 0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "slot = 0\nfor i, number in enumerate(nums):\n    if number != 0:\n        nums[slot], nums[i] = nums[i], nums[slot]\n        slot += 1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Copy the non-zeros into a new array",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Two pointers with a swap",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Swapping from both ends, which changes the order of the other numbers",
+      "Building a new array when the question says in place"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Keep the order?",
+    "Slow and fast pointer"
+   ],
+   [
+    "Order does not matter?",
+    "Swap from both ends"
+   ],
+   [
+    "Remove a value?",
+    "The same slot idea"
+   ]
+  ]
+ }
+}

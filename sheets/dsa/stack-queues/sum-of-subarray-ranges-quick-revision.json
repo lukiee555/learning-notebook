@@ -1,0 +1,158 @@
+{
+ "title": "Sum of Subarray Ranges",
+ "subtitle": "Count how often each number is the largest and the smallest",
+ "aside": "What does each number add to the total?",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Number",
+       "Times largest",
+       "Times smallest",
+       "Adds"
+      ],
+      [
+       "1",
+       "1",
+       "3",
+       "1 - 3 = -2"
+      ],
+      [
+       "2",
+       "2",
+       "2",
+       "4 - 4 = 0"
+      ],
+      [
+       "3",
+       "3",
+       "1",
+       "9 - 3 = 6"
+      ]
+     ]
+    },
+    {
+     "code": "nums = [1, 2, 3]\noutput = 4: ranges 1, 1 and 2, and 0 for single numbers"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "A number is the smallest in runs that start after the last smaller one and end before the next smaller one.",
+      "Count = (places to the left) × (places to the right).",
+      "Do the same for the largest, with signs turned around.",
+      "Equal numbers: strict on one side, not strict on the other.",
+      "Add value × (times largest - times smallest)."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** ranges = sum of all maximums - sum of all minimums"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Minimums of [3, 1, 2]"
+    },
+    {
+     "table": [
+      [
+       "Number",
+       "Starts",
+       "Ends",
+       "Times smallest"
+      ],
+      [
+       "3",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "2",
+       "2",
+       "4"
+      ],
+      [
+       "2",
+       "1",
+       "1",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def sum_of_minimums(a):\n    stack, total = [], 0\n    for i in range(len(a) + 1):\n        while stack and (i == len(a) or a[stack[-1]] >= a[i]):\n            mid = stack.pop()\n            before = stack[-1] if stack else -1\n            total += a[mid] * (mid - before) * (i - mid)\n        stack.append(i)\n    return total\n# the sum of maximums is minus the sum of minimums of the negated numbers\nreturn -sum_of_minimums([-x for x in nums]) - sum_of_minimums(nums)"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every run, keep largest and smallest",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Count with monotonic stacks",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Strict comparison on both sides: runs with equal numbers are counted twice",
+      "Using `int` for the total in Java"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Sum over all runs?",
+    "Count what each number adds"
+   ],
+   [
+    "Largest and smallest?",
+    "Two monotonic passes"
+   ],
+   [
+    "Only one run?",
+    "Simple scan"
+   ]
+  ]
+ }
+}

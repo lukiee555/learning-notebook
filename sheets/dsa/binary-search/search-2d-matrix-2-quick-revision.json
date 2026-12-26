@@ -1,0 +1,182 @@
+{
+ "title": "Search in a 2D Matrix II",
+ "subtitle": "Start at the top right corner, where every step removes a line",
+ "aside": "Staircase walk",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "row 0",
+      "cells": [
+       "1",
+       "4",
+       "7",
+       "11"
+      ],
+      "marks": {
+       "1": "orange",
+       "2": "orange",
+       "3": "orange"
+      },
+      "pointers": {
+       "3": "start"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "row 1",
+      "cells": [
+       "2",
+       "5",
+       "8",
+       "12"
+      ],
+      "marks": {
+       "1": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "row 2",
+      "cells": [
+       "3",
+       "6",
+       "9",
+       "16"
+      ]
+     }
+    },
+    {
+     "code": "matrix = [[1, 4, 7, 11], [2, 5, 8, 12], [3, 6, 9, 16]], target = 5\noutput = true"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start at the top right.",
+      "Equal: found.",
+      "The value is too large: its whole column is too large below. Go left.",
+      "The value is too small: its whole row is too small on the left. Go down.",
+      "Outside the matrix: not found."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** too large: go left, too small: go down"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Cell",
+       "Value",
+       "Move"
+      ],
+      [
+       "row 0, column 3",
+       "11",
+       "too large, left"
+      ],
+      [
+       "row 0, column 2",
+       "7",
+       "too large, left"
+      ],
+      [
+       "row 0, column 1",
+       "4",
+       "too small, down"
+      ],
+      [
+       "row 1, column 1",
+       "5",
+       "found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "row, col = 0, len(matrix[0]) - 1\nwhile row < len(matrix) and col >= 0:\n    if matrix[row][col] == target:\n        return True\n    if matrix[row][col] > target:\n        col -= 1\n    else:\n        row += 1\nreturn False"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look at every cell",
+       "O(n × m)",
+       "O(1)"
+      ],
+      [
+       "Binary search in every row",
+       "O(n log m)",
+       "O(1)"
+      ],
+      [
+       "Staircase",
+       "O(n + m)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Starting at the top left: both moves make the value larger, so nothing can be ruled out",
+      "Checking the column against the number of rows"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Rows and columns sorted?",
+    "Staircase"
+   ],
+   [
+    "Rows follow each other?",
+    "One binary search"
+   ],
+   [
+    "Count smaller values?",
+    "The staircase works too"
+   ]
+  ]
+ }
+}

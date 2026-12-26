@@ -1,0 +1,239 @@
+{
+ "title": "Dynamic Programming Introduction",
+ "subtitle": "Solve each smaller question once and reuse the answer",
+ "aside": "Recursion with a memory",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "f3",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "orange"
+       },
+       "n1": {
+        "t": "f4",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "blue"
+       },
+       "n4": {
+        "t": "f2",
+        "at": [
+         3,
+         3
+        ],
+        "tone": "red"
+       },
+       "n0": {
+        "t": "f5",
+        "at": [
+         4,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "f2",
+        "at": [
+         5,
+         3
+        ],
+        "tone": "red"
+       },
+       "n2": {
+        "t": "f3",
+        "at": [
+         6,
+         2
+        ],
+        "tone": "orange"
+       },
+       "n6": {
+        "t": "f1",
+        "at": [
+         7,
+         3
+        ],
+        "tone": "blue"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "fib(n) = fib(n - 1) + fib(n - 2)\nfib(0) = 0, fib(1) = 1"
+    }
+   ]
+  },
+  {
+   "title": "How to write one",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "**State:** which numbers describe a smaller question? Often an index.",
+      "**Choices:** try every possible move from this state.",
+      "**Combine:** count adds up, best takes min or max.",
+      "**Base case:** the smallest question, answered directly.",
+      "Write the recursion first, then add memory, then turn it into a loop."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** state, choices, base case: write these three first"
+    }
+   ]
+  },
+  {
+   "title": "Where the time goes",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "fib(n)",
+       "Calls without memory",
+       "With memory"
+      ],
+      [
+       "fib(5)",
+       "15",
+       "9"
+      ],
+      [
+       "fib(10)",
+       "177",
+       "19"
+      ],
+      [
+       "fib(30)",
+       "2,692,537",
+       "59"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "# top down\ndef solve(n):\n    if n <= 1: return n\n    if n not in memo:\n        memo[n] = solve(n - 1) + solve(n - 2)\n    return memo[n]\n\n# bottom up, last two only\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b"
+    }
+   ]
+  },
+  {
+   "title": "Three ways to write it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Top down: recursion with saved answers",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Bottom up: fill a table from the base case",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Only the last values you need",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Starting with a table before the recursion is clear",
+      "A state that misses something the answer depends on",
+      "Using DP where questions never repeat: plain recursion is enough there"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which kind of answer?",
+  "steps": [
+   [
+    "How many ways?",
+    "Add up the choices"
+   ],
+   [
+    "Smallest cost?",
+    "Take the minimum"
+   ],
+   [
+    "Largest gain?",
+    "Take the maximum"
+   ],
+   [
+    "Is it possible?",
+    "Any choice works"
+   ]
+  ]
+ }
+}

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { marked, Renderer } from 'marked';
 import hljs from 'highlight.js/lib/common';
-import { ROOT, NOTES, config, tracks, loadNotes, stampDates, revisionWindow, problems, slugify, trackById, addDays } from './lib.mjs';
+import { ROOT, NOTES, config, tracks, loadNotes, stampDates, revisionWindow, problems, answers, slugify, trackById, addDays } from './lib.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const niceDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -138,7 +138,7 @@ ${nav ? `<p class="side-title">${esc(track.title)}</p>${nav}` : ''}
 const bar = (value, total, label) => `<span class="bar" role="img" aria-label="${esc(label)}"><i style="width:${total ? Math.max(value ? 2 : 0, (value / total) * 100) : 0}%"></i></span>`;
 /** What a track covers: questions for a course, sections for the rest. */
 function coverage(t, list) {
-  if (t.course) return { done: list.length, total: t.course.items.length, unit: 'questions' };
+  if (t.course) return { done: list.flatMap(answers).length, total: t.course.items.length, unit: 'questions' };
   return { done: new Set(list.map((n) => n.section)).size, total: t.sections.length, unit: 'sections' };
 }
 /** Notes added per week, 12 weeks up to the last addition. */
@@ -186,14 +186,14 @@ export function build({ quiet = false } = {}) {
     /* track page */
     let main;
     if (t.course) {
-      const noteFor = new Map(list.map((n) => [n.meta.problem, n])); const items = t.course.items;
-      main = `<section class="card"><div class="card-head"><h2>Topics</h2><p>${list.length} of ${items.length} questions have notes</p></div><div class="cover">${t.sections.map((s) => { const all = items.filter((x) => x.section === s.id); const has = all.filter((x) => noteFor.has(x.id)).length; return `<a href="#${s.id}"><span>${esc(s.title)}</span>${bar(has, all.length, `${has} of ${all.length}`)}<b>${has}/${all.length}</b></a>`; }).join('')}</div></section><p class="hint">The order follows <a href="${esc(t.course.url)}" target="_blank" rel="noopener">${esc(t.course.name)}</a>, in my own study order. A question becomes a link once it has a note.</p>
+      const noteFor = new Map(list.flatMap((n) => answers(n).map((id) => [id, n]))); const extras = (id) => list.filter((n) => n.meta.after === id); const items = t.course.items;
+      main = `<section class="card"><div class="card-head"><h2>Topics</h2><p>${noteFor.size} of ${items.length} questions have notes</p></div><div class="cover">${t.sections.map((s) => { const all = items.filter((x) => x.section === s.id); const has = all.filter((x) => noteFor.has(x.id)).length; return `<a href="#${s.id}"><span>${esc(s.title)}</span>${bar(has, all.length, `${has} of ${all.length}`)}<b>${has}/${all.length}</b></a>`; }).join('')}</div></section><p class="hint">The order follows <a href="${esc(t.course.url)}" target="_blank" rel="noopener">${esc(t.course.name)}</a>, in my own study order. Extra questions stand behind the one they are closest to. A question becomes a link once it has a note.</p>
 ${t.sections.map((s) => {
         const its = items.filter((x) => x.section === s.id); const done = its.filter((x) => noteFor.has(x.id)).length;
         const parts = [...new Set(its.map((x) => x.part))];
         return `<details class="topic" id="${s.id}"${done ? ' open' : ''}><summary><span>${esc(s.title)}</span><b>${done ? `${done} of ${its.length}` : its.length}</b></summary>${parts.map((p) => `<h3>${esc(p)}</h3><ol>${its.filter((x) => x.part === p).map((x) => {
           const n = noteFor.get(x.id);
-          return `<li>${n ? `<a href="${n.slug}.html">${esc(x.title)}</a>` : `<span>${esc(x.title)}</span>`}${x.kind === 'lesson' ? '<em>Lesson</em>' : x.level ? `<em class="${x.level.toLowerCase()}">${esc(x.level)}</em>` : ''}</li>`;
+          return `<li>${n ? `<a href="${n.slug}.html">${esc(x.title)}</a>` : `<span>${esc(x.title)}</span>`}${x.kind === 'lesson' ? '<em>Lesson</em>' : x.level ? `<em class="${x.level.toLowerCase()}">${esc(x.level)}</em>` : ''}</li>${extras(x.id).map((e) => `<li class="extra"><a href="${e.slug}.html">${esc(e.title)}</a><em>Extra</em></li>`).join('')}`;
         }).join('')}</ol>`).join('')}</details>`;
       }).join('')}`;
     } else {
@@ -241,7 +241,7 @@ ${t.sections.map((s) => {
   const recent = [...notes].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 7);
   const asked = notes.reduce((a, n) => a + n.r.questions.length, 0);
   const pics = notes.reduce((a, n) => a + (n.body.match(/!\[/g) || []).length, 0);
-  const dsa = tracks.find((t) => t.course); const dsaDone = dsa ? notes.filter((n) => n.track === dsa.id).length : 0;
+  const dsa = tracks.find((t) => t.course); const dsaDone = dsa ? notes.filter((n) => n.track === dsa.id).flatMap(answers).length : 0;
   const stat = (v, label, sub) => `<div><b>${v}</b><span>${label}</span><small>${sub}</small></div>`;
   files.set('index.html', page({
     title: config.title, desc: 'Notes for every learning track, with revision.', cls: 'home',
@@ -254,7 +254,9 @@ ${t.sections.map((s) => {
 <section class="card"><div class="card-head"><h2>Tracks</h2><p>How much of each track has notes</p></div><div class="track-rows">${tracks.map((t) => { const list = notes.filter((n) => n.track === t.id); const c = coverage(t, list); return `<a href="${t.id}/index.html" style="${tint(t)}"><span class="mark">${ic(t.icon)}</span><span class="name"><b>${esc(t.title)}</b><small>${list.length ? plural(list.length, 'note') : 'No notes yet'}</small></span>${bar(c.done, c.total, `${c.done} of ${c.total} ${c.unit}`)}<span class="of">${c.done} of ${c.total}<small>${c.unit}</small></span></a>`; }).join('')}</div></section>
 <section class="card"><div class="card-head"><h2>Added last</h2></div><div class="recent">${recent.map((n) => { const t = trackById(n.track); return `<a href="${n.track}/${n.slug}.html" style="${tint(t)}"><b>${esc(n.title)}</b><span><i></i>${esc(t.title)}</span><time datetime="${n.added}">${niceDate(n.added)}</time></a>`; }).join('')}</div></section>`,
   }));
-  files.set('404.html', page({ title: `Not found · ${config.title}`, cls: 'home', body: '<div class="head"><h1>This page is not here</h1><p>It may have been renamed. Search for it, or <a href="./index.html">go to the start</a>.</p></div>' }));
+  files.set('404.html', page({ title: `Not found · ${config.title}`, cls: 'home', body: '<div class="head"><h1>This page is not here</h1><p>It may have been renamed. Search for it, or <a href="./index.html">go to the start</a>.</p></div>' })
+    // Shown for any missing address, however deep, so its links need the site's start folder.
+    .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>document.write('<base href="' + (/\\.github\\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>`));
   files.set('.nojekyll', '');
   files.set('assets/search-index.js', `window.SEARCH=${JSON.stringify(index)};\n`);
   for (const f of fs.readdirSync(path.join(ROOT, 'theme'))) if (!f.startsWith('.')) files.set(`assets/${f}`, fs.readFileSync(path.join(ROOT, 'theme', f)));

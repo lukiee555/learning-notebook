@@ -64,10 +64,11 @@ export function loadNotes() {
       }
     }
   }
+  // `after: DSA-04-01-01` marks an extra question: it comes right behind that question in the study order.
   const pos = (n) => {
     const t = trackById(n.track);
     const s = t.sections.findIndex((x) => x.id === n.section);
-    const c = t.course ? t.course.items.findIndex((x) => x.id === n.meta.problem) : -1;
+    const c = t.course ? t.course.items.findIndex((x) => x.id === (n.meta.problem || n.meta.after)) + (n.meta.problem ? 0 : 0.5) : -1;
     return [tracks.indexOf(t), s < 0 ? 999 : s, c >= 0 ? c : Number(n.meta.order || 9999), n.title];
   };
   return out.map((n) => [pos(n), n]).sort(([a], [b]) => {
@@ -75,6 +76,9 @@ export function loadNotes() {
     return a[3].localeCompare(b[3]);
   }).map(([, n]) => n);
 }
+
+/** The questions of the course list that a note answers: its own and those in `also:`. */
+export const answers = (n) => [n.meta.problem, ...(n.meta.also || '').split(',')].map((s) => (s || '').trim()).filter(Boolean);
 
 const words = (s) => (s.match(/[\p{L}\p{N}]+/gu) || []).length;
 const HISTORY = path.join(NOTES, '.history.json');
@@ -133,12 +137,16 @@ export function problems(notes) {
     if (!/^## Quick Revision\s*$/m.test(n.body) && n.slug !== 'important-questions') bad('no "## Quick Revision" section (revision needs it)');
     if ((n.body.match(/^```/gm) || []).length % 2) bad('a code block is not closed');
     if (t.course) {
-      const item = t.course.items.find((x) => x.id === n.meta.problem);
-      if (!item) bad(`"problem: ${n.meta.problem || ''}" is not in the course list`);
+      const find = (id) => t.course.items.find((x) => x.id === id);
+      const item = find(n.meta.problem || n.meta.after);
+      if (!item) bad(`"problem: ${n.meta.problem || ''}" is not in the course list (an extra question needs "after: <id>")`);
       else {
         if (item.section !== n.section) bad(`this question belongs in the ${item.section} folder`);
-        if (asked.has(item.id)) bad(`${item.id} already has a note: ${asked.get(item.id)}`); else asked.set(item.id, at);
-        if (item.kind === 'problem') for (const l of t.languages || []) if (!new RegExp(`^\`\`\`${l}\\b`, 'm').test(n.body)) bad(`no ${l} code`);
+        for (const id of answers(n)) {
+          if (!find(id)) bad(`"${id}" is not in the course list`);
+          if (asked.has(id)) bad(`${id} already has a note: ${asked.get(id)}`); else asked.set(id, at);
+        }
+        if (n.meta.after || item.kind === 'problem') for (const l of t.languages || []) if (!new RegExp(`^\`\`\`${l}\\b`, 'm').test(n.body)) bad(`no ${l} code`);
       }
     }
     for (const l of links(n.body)) {
@@ -162,7 +170,7 @@ function points(n) {
   for (let i = 0; i < L.length; i++) {
     let l = L[i].trim();
     if (l.startsWith('```')) { code = !code; continue; }
-    if (code || !l || l.startsWith('![') || l.startsWith('|--') || l.startsWith('## ')) continue;
+    if (code || !l || l.startsWith('![') || l.startsWith('|--') || l.startsWith('## ') || /\bO\(.*\bO\(/.test(l)) continue; // lines with time and space look alike in every question
     if (l.startsWith('### Q:')) { let j = i + 1; while (j < L.length && !L[j].trim()) j++; l += ' ' + (L[j] || ''); i = j; }
     const t = tokens(l); if (t.size >= 6) out.push({ text: l.replace(/^(- |### Q: |\d+\. )/, ''), t });
   }

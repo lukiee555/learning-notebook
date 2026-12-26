@@ -1,0 +1,163 @@
+{
+ "title": "Implement a Min Stack",
+ "subtitle": "Every entry remembers the smallest value below it",
+ "aside": "Store the minimum with each item",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Value",
+       "Minimum so far"
+      ],
+      [
+       "7 (top)",
+       "3"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "5",
+       "5"
+      ]
+     ]
+    },
+    {
+     "code": "push 5, push 3, push 7\ngetMin gives 3, pop, pop, getMin gives 5"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "push: save the value and min(value, old minimum).",
+      "pop: remove the top item.",
+      "top: the value of the top item.",
+      "getMin: the saved minimum of the top item."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** taking an item off brings the old minimum back"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Call",
+       "Stack of (value, min)",
+       "Returns"
+      ],
+      [
+       "push 5",
+       "(5,5)",
+       "nothing"
+      ],
+      [
+       "push 3",
+       "(5,5) (3,3)",
+       "nothing"
+      ],
+      [
+       "push 7",
+       "(5,5) (3,3) (7,3)",
+       "nothing"
+      ],
+      [
+       "getMin",
+       "same",
+       "3"
+      ],
+      [
+       "pop, pop",
+       "(5,5)",
+       "nothing"
+      ],
+      [
+       "getMin",
+       "same",
+       "5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "class MinStack:\n    def __init__(self):\n        self.stack = []\n\n    def push(self, value):\n        low = min(value, self.stack[-1][1]) if self.stack else value\n        self.stack.append((value, low))\n\n    def pop(self):\n        self.stack.pop()\n\n    def top(self):\n        return self.stack[-1][0]\n\n    def getMin(self):\n        return self.stack[-1][1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Look through the stack for the minimum",
+       "getMin O(n)",
+       "O(1) extra"
+      ],
+      [
+       "Second stack, or pairs",
+       "O(1)",
+       "O(n) extra"
+      ],
+      [
+       "One stack with coded values",
+       "O(1)",
+       "O(1) extra"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "One variable for the minimum: it is lost when the minimum is taken off",
+      "Comparing two `Integer` objects with `==` in Java when using a second stack"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Minimum of a stack?",
+    "Save it with each item"
+   ],
+   [
+    "Minimum of a window?",
+    "Monotonic deque"
+   ],
+   [
+    "Remove any item?",
+    "Heap or tree"
+   ]
+  ]
+ },
+ "tall": true
+}

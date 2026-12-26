@@ -1,45 +1,49 @@
 ---
 title: Level Order Traversal
-summary: Visit a binary tree level by level with a queue. Sample note that shows how a DSA note looks.
-tags: Sample note, BFS, Queue
+summary: Visit a tree level by level with a queue
+tags: tree, bfs, queue
 problem: DSA-13-01-05
 added: 2026-12-27
 updated: 2026-12-27
 ---
 
-![Level order traversal: the tree split into levels, the queue steps, a dry run, the code, costs and mistakes](images/level-order-traversal-quick-revision.webp "Quick revision")
+![Level Order Traversal: Visit a tree level by level with a queue](images/level-order-traversal-quick-revision.webp "Quick revision")
 
 ## Quick Revision
 
-- **Pattern:** breadth-first search. The words "level by level", "row by row" or "nearest first" point to a queue.
-- **Remember:** store the queue's size before the inner loop. That number is exactly one level.
-- **Cost:** O(n) time, O(w) extra space, where w is the widest level (up to about n/2).
+- **Pattern:** A queue, one level per round.
+- **Remember:** read the queue's size before the inner loop.
+- **Cost:** O(n) time, O(w) space, where w is the widest level.
 
 ## Problem
 
-Given the root of a binary tree, return its values level by level, left to right.
+Return the values of a binary tree level by level, from left to right, with one list for each level.
 
-```
-        3
-       / \
-      9   20
-         /  \
-        15   7
-
-answer: [[3], [9, 20], [15, 7]]
+```text
+root = [3, 9, 20, null, null, 15, 7]
+output = [[3], [9, 20], [15, 7]]
 ```
 
 ## Approach
 
-1. If the root is empty, return an empty list.
+| Way | Time | Space |
+|---|---|---|
+| DFS that carries the depth and adds to list number depth | O(n) | O(h) |
+| BFS with a queue, one round for each level | O(n) | O(w) |
+
+Steps for the best way:
+
+1. Empty root: return an empty list.
 2. Put the root in a queue.
-3. While the queue has nodes, read its size. Those nodes are the current level.
-4. Take out that many nodes, save their values, and add their children to the back.
-5. Add the finished level to the answer.
+3. The queue's size now is exactly one level.
+4. Take out that many nodes and save their values.
+5. Add their children at the back, then save the level.
 
 ## Dry run
 
-| Queue at the start | Size | Level saved | Queue after |
+Tree: `[3, 9, 20, null, null, 15, 7]`
+
+| Queue | Size | Level saved | Queue after |
 |---|---|---|---|
 | 3 | 1 | [3] | 9, 20 |
 | 9, 20 | 2 | [9, 20] | 15, 7 |
@@ -50,23 +54,22 @@ answer: [[3], [9, 20], [15, 7]]
 ```java
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> levels = new ArrayList<>();
-        if (root == null) return levels;
-
+        List<List<Integer>> out = new ArrayList<>();
+        if (root == null) return out;
         Queue<TreeNode> queue = new ArrayDeque<>();
-        queue.offer(root);
+        queue.add(root);
         while (!queue.isEmpty()) {
-            int size = queue.size();            // nodes in this level
-            List<Integer> level = new ArrayList<>(size);
+            List<Integer> level = new ArrayList<>();
+            int size = queue.size();
             for (int i = 0; i < size; i++) {
                 TreeNode node = queue.poll();
                 level.add(node.val);
-                if (node.left != null) queue.offer(node.left);
-                if (node.right != null) queue.offer(node.right);
+                if (node.left != null) queue.add(node.left);
+                if (node.right != null) queue.add(node.right);
             }
-            levels.add(level);
+            out.add(level);
         }
-        return levels;
+        return out;
     }
 }
 ```
@@ -74,41 +77,36 @@ class Solution {
 ```python
 from collections import deque
 
+
 class Solution:
     def levelOrder(self, root):
         if not root:
             return []
-
-        levels, queue = [], deque([root])
+        out, queue = [], deque([root])
         while queue:
             level = []
-            for _ in range(len(queue)):         # nodes in this level
+            for _ in range(len(queue)):
                 node = queue.popleft()
                 level.append(node.val)
                 if node.left:
                     queue.append(node.left)
                 if node.right:
                     queue.append(node.right)
-            levels.append(level)
-        return levels
+            out.append(level)
+        return out
 ```
 
 ## Mistakes to avoid
 
-- **Reading `queue.size()` inside the Java loop condition:** it grows while you add children, so levels get mixed.
-- **Using a Python list with `pop(0)`:** each removal is O(n). Use `deque`.
-- **Forgetting the empty tree:** the first `poll` gives nothing to read.
+- Calling `queue.size()` in the Java loop condition: it changes while you add children.
+- Using a Python list with `pop(0)`, which costs O(n) each time.
 
 ## Test yourself
 
-### Q: Why is the space O(w) and not O(h)?
+### Q: Why does the size at the start of a round equal one level?
 
-The queue holds at most two neighbouring levels, so it depends on the width. Recursion depth, not a queue, depends on the height.
+The previous round removed the whole level above and added only its children, so nothing else is in the queue.
 
-### Q: How would you do it with recursion?
+### Q: How big can the queue get?
 
-Go depth-first and pass the depth. When the depth equals the number of lists so far, start a new list, then add the value to the list at that depth.
-
-### Q: Which questions need only a small change to this code?
-
-Zigzag order (reverse every second level), right side view (keep the last value of each level), and maximum width (store positions).
+Up to the widest level, about n/2 nodes in a perfect tree.

@@ -1,0 +1,161 @@
+{
+ "title": "4 Sum",
+ "subtitle": "Fix two numbers, then close in with two pointers",
+ "aside": "Each extra number adds one loop",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "sorted",
+      "cells": [
+       "-2",
+       "1",
+       "3",
+       "5",
+       "7",
+       "9"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "green",
+       "5": "orange"
+      },
+      "pointers": {
+       "0": "i",
+       "1": "j",
+       "2": "left",
+       "5": "right"
+      }
+     }
+    },
+    {
+     "code": "nums = [1, -2, 3, 5, 7, 9], target = 7\noutput = [[-2, 1, 3, 5]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Sort the numbers.",
+      "Fix i, then j. Skip equal values at both.",
+      "Put left after j and right at the end.",
+      "Move them by comparing the sum with the target.",
+      "On a match, save it, move both and skip equal left values."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** use long in Java, and skip equal numbers at every level"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "i at -2 and j at 1, target 7"
+    },
+    {
+     "table": [
+      [
+       "Left",
+       "Right",
+       "Sum",
+       "Action"
+      ],
+      [
+       "3",
+       "9",
+       "11",
+       "too large, right moves"
+      ],
+      [
+       "3",
+       "7",
+       "9",
+       "too large, right moves"
+      ],
+      [
+       "3",
+       "5",
+       "7",
+       "save [-2, 1, 3, 5]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "nums.sort()\nn, out = len(nums), []\nfor i in range(n - 3):\n    if i > 0 and nums[i] == nums[i - 1]:\n        continue\n    for j in range(i + 1, n - 2):\n        if j > i + 1 and nums[j] == nums[j - 1]:\n            continue\n        left, right = j + 1, n - 1\n        while left < right:\n            total = nums[i] + nums[j] + nums[left] + nums[right]\n            if total < target:\n                left += 1\n            elif total > target:\n                right -= 1\n            else:\n                out.append([nums[i], nums[j], nums[left], nums[right]])\n                left += 1\n                right -= 1\n                while left < right and nums[left] == nums[left - 1]:\n                    left += 1\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Four loops and a set",
+       "O(n⁴)",
+       "O(answers)"
+      ],
+      [
+       "Three loops and a hash set",
+       "O(n³)",
+       "O(n)"
+      ],
+      [
+       "Sort, two loops and two pointers",
+       "O(n³)",
+       "O(1) extra"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Adding four ints in Java without `long`: the sum can overflow and match by accident",
+      "Skipping j when j equals i + 1, which loses sets with equal numbers"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Same steps as 3 Sum?",
+    "Yes, one more loop"
+   ],
+   [
+    "Only count, four arrays?",
+    "Two maps of pair sums"
+   ],
+   [
+    "Large values?",
+    "Use long"
+   ]
+  ]
+ },
+ "tall": true
+}

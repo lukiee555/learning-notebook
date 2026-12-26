@@ -1,0 +1,249 @@
+{
+ "title": "Bottom View of a Binary Tree",
+ "subtitle": "The last node met in each column",
+ "aside": "BFS with a column number, always overwrite",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "5",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "green"
+       },
+       "n1": {
+        "t": "8",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "n9": {
+        "t": "10",
+        "at": [
+         3,
+         4
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "3",
+        "at": [
+         4,
+         3
+        ],
+        "tone": "green"
+       },
+       "n10": {
+        "t": "14",
+        "at": [
+         5,
+         4
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "20",
+        "at": [
+         6,
+         1
+        ]
+       },
+       "n2": {
+        "t": "22",
+        "at": [
+         7,
+         2
+        ]
+       },
+       "n6": {
+        "t": "25",
+        "at": [
+         8,
+         3
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n4",
+        "n9",
+        "",
+        "line"
+       ],
+       [
+        "n4",
+        "n10",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [20, 8, 22, 5, 3, null, 25, null, null, 10, 14]\noutput = [5, 10, 3, 14, 25]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Queue the root with column 0.",
+      "For each node write `last[column] = value`.",
+      "Queue the children with column - 1 and column + 1.",
+      "Read the columns in order."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** same walk as the top view, but the last one wins"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Column",
+       "Written over time",
+       "Final"
+      ],
+      [
+       "-2",
+       "5",
+       "5"
+      ],
+      [
+       "-1",
+       "8, 10",
+       "10"
+      ],
+      [
+       "0",
+       "20, 3",
+       "3"
+      ],
+      [
+       "1",
+       "22, 14",
+       "14"
+      ],
+      [
+       "2",
+       "25",
+       "25"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "if not root:\n    return []\nlast, queue = {}, deque([(root, 0)])\nwhile queue:\n    node, col = queue.popleft()\n    last[col] = node.val\n    if node.left:\n        queue.append((node.left, col - 1))\n    if node.right:\n        queue.append((node.right, col + 1))\nreturn [last[c] for c in sorted(last)]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "DFS that compares depth, later wins a tie",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "BFS, overwrite the column every time",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Thinking only leaves show: 3 shows here because nothing is below it in its column",
+      "Using DFS without comparing depths"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Last one wins?",
+    "Bottom view"
+   ],
+   [
+    "First one wins?",
+    "Top view"
+   ],
+   [
+    "Keep them all?",
+    "Vertical order"
+   ]
+  ]
+ }
+}

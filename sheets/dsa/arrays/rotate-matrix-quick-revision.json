@@ -1,0 +1,148 @@
+{
+ "title": "Rotate a Matrix by 90 Degrees",
+ "subtitle": "Flip over the diagonal, then reverse every row",
+ "aside": "Two easy flips make one turn",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Start",
+       "Transposed",
+       "Rows reversed"
+      ],
+      [
+       "1 2 3",
+       "1 4 7",
+       "7 4 1"
+      ],
+      [
+       "4 5 6",
+       "2 5 8",
+       "8 5 2"
+      ],
+      [
+       "7 8 9",
+       "3 6 9",
+       "9 6 3"
+      ]
+     ]
+    },
+    {
+     "code": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nresult = [[7, 4, 1], [8, 5, 2], [9, 6, 3]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Transpose: swap (i, j) with (j, i).",
+      "Do it only for j > i, or you swap everything back.",
+      "Reverse every row."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** clockwise = transpose, then reverse the rows"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "The value 2, which starts at row 0, column 1"
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "Where 2 is"
+      ],
+      [
+       "Start",
+       "row 0, column 1"
+      ],
+      [
+       "After the transpose",
+       "row 1, column 0"
+      ],
+      [
+       "After the reverse",
+       "row 1, column 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "n = len(matrix)\nfor i in range(n):\n    for j in range(i + 1, n):\n        matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]\nfor row in matrix:\n    row.reverse()"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "New matrix: (i, j) goes to (j, n - 1 - i)",
+       "O(n²)",
+       "O(n²)"
+      ],
+      [
+       "Transpose and reverse",
+       "O(n²)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Transposing with j from 0, which swaps each pair twice",
+      "Assigning a new matrix to the variable: the caller keeps the old one"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "90° clockwise?",
+    "Transpose, reverse rows"
+   ],
+   [
+    "90° the other way?",
+    "Transpose, reverse columns"
+   ],
+   [
+    "180°?",
+    "Reverse rows and columns"
+   ],
+   [
+    "Not square?",
+    "New matrix"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "title": "Kth Smallest and Largest in a BST",
+ "subtitle": "Count nodes in sorted order and stop at k",
+ "aside": "Inorder is sorted, so count while you walk",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n1": {
+        "t": "1",
+        "at": [
+         1,
+         2
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "2",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "n0": {
+        "t": "3",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "n2": {
+        "t": "4",
+        "at": [
+         4,
+         2
+        ],
+        "tone": "orange"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [3, 1, 4, null, 2], k = 1\noutput = [1, 4]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Walk inorder with a stack.",
+      "At each node taken out, reduce k by 1.",
+      "At 0, this node is the kth smallest.",
+      "Repeat with left and right swapped for the kth largest."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** left first for smallest, right first for largest"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "The tree is `[3, 1, 4, null, 2]`, now with k = 2."
+    },
+    {
+     "table": [
+      [
+       "Walk, k = 2",
+       "1st",
+       "2nd"
+      ],
+      [
+       "Smallest: left first",
+       "1",
+       "2"
+      ],
+      [
+       "Largest: right first",
+       "4",
+       "3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def kth(node, k, first, second):\n    stack = []\n    while True:\n        while node:\n            stack.append(node)\n            node = getattr(node, first)\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n        node = getattr(node, second)\nreturn [kth(root, k, \"left\", \"right\"), kth(root, k, \"right\", \"left\")]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Save the whole inorder list",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Walk with a counter and stop early",
+       "O(h + k)",
+       "O(h)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Counting on the way down, which is preorder and not sorted",
+      "Walking on after the answer is found"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One question?",
+    "Inorder with a counter"
+   ],
+   [
+    "Many questions?",
+    "Store the size of each side"
+   ],
+   [
+    "Not a BST?",
+    "Use a heap"
+   ]
+  ]
+ },
+ "tall": true
+}

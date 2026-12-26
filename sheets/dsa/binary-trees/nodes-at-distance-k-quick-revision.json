@@ -1,0 +1,247 @@
+{
+ "title": "All Nodes at Distance K",
+ "subtitle": "Add links to parents, then spread out from the target",
+ "aside": "Treat the tree as a graph",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "6",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "n1": {
+        "t": "5",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "blue"
+       },
+       "n9": {
+        "t": "7",
+        "at": [
+         3,
+         4
+        ],
+        "tone": "green"
+       },
+       "n4": {
+        "t": "2",
+        "at": [
+         4,
+         3
+        ]
+       },
+       "n10": {
+        "t": "4",
+        "at": [
+         5,
+         4
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "3",
+        "at": [
+         6,
+         1
+        ]
+       },
+       "n5": {
+        "t": "0",
+        "at": [
+         7,
+         3
+        ]
+       },
+       "n2": {
+        "t": "1",
+        "at": [
+         8,
+         2
+        ],
+        "tone": "green"
+       },
+       "n6": {
+        "t": "8",
+        "at": [
+         9,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n1",
+        "n4",
+        "",
+        "line"
+       ],
+       [
+        "n4",
+        "n9",
+        "",
+        "line"
+       ],
+       [
+        "n4",
+        "n10",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n6",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2\noutput = [7, 4, 1]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Walk the tree once and save every node's parent.",
+      "Start a BFS at the target and mark it as seen.",
+      "In each round move to unseen left, right and parent.",
+      "After k rounds, the queue holds the answer."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** a node has three neighbours: left, right and parent"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Round",
+       "Queue",
+       "Seen so far"
+      ],
+      [
+       "0",
+       "5",
+       "5"
+      ],
+      [
+       "1",
+       "6, 2, 3",
+       "5, 6, 2, 3"
+      ],
+      [
+       "2",
+       "7, 4, 1",
+       "the answer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "parent = {}\ndef link(node, up):\n    if node:\n        parent[node] = up\n        link(node.left, node)\n        link(node.right, node)\nlink(root, None)\nqueue, seen = [target], {target}\nfor _ in range(k):\n    following = []\n    for node in queue:\n        for n in (node.left, node.right, parent[node]):\n            if n and n not in seen:\n                seen.add(n)\n                following.append(n)\n    queue = following\nreturn [node.val for node in queue]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Parent map, then BFS from the target",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Recursion that returns the distance to the target",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Searching only below the target: the answer can be above it",
+      "No seen set, so the search walks back and forth between parent and child"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Only going down?",
+    "Plain DFS"
+   ],
+   [
+    "Up and down?",
+    "Parent map and BFS"
+   ],
+   [
+    "Time to reach every node?",
+    "Burn the tree"
+   ]
+  ]
+ },
+ "tall": true
+}

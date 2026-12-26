@@ -1,0 +1,160 @@
+{
+ "title": "Leaders in an Array",
+ "subtitle": "Read from the right and remember the largest",
+ "aside": "Scan from the side that decides",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "1",
+       "2",
+       "5",
+       "3",
+       "1",
+       "2"
+      ],
+      "marks": {
+       "2": "green",
+       "3": "green",
+       "5": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [1, 2, 5, 3, 1, 2]\noutput = [5, 3, 2]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start at the last number with `best` very small.",
+      "Larger than `best`: save it and make it the new `best`.",
+      "Go left until the start.",
+      "Reverse what you saved."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** larger than the best so far on the right means leader"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Number",
+       "Best before",
+       "Leader?"
+      ],
+      [
+       "2",
+       "none",
+       "yes"
+      ],
+      [
+       "1",
+       "2",
+       "no"
+      ],
+      [
+       "3",
+       "2",
+       "yes"
+      ],
+      [
+       "5",
+       "3",
+       "yes"
+      ],
+      [
+       "2",
+       "5",
+       "no"
+      ],
+      [
+       "1",
+       "5",
+       "no"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "out, best = [], float(\"-inf\")\nfor number in reversed(nums):\n    if number > best:\n        out.append(number)\n        best = number\nreturn out[::-1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Compare each number with all to its right",
+       "O(n²)",
+       "O(1) extra"
+      ],
+      [
+       "One scan from the right",
+       "O(n)",
+       "O(1) extra"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Using >= when the question says strictly larger",
+      "Forgetting to reverse the answer"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Compare with all on the right?",
+    "Scan from the right"
+   ],
+   [
+    "Next larger number?",
+    "Monotonic stack"
+   ],
+   [
+    "Both sides?",
+    "Two scans"
+   ]
+  ]
+ }
+}

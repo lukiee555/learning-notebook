@@ -1,0 +1,168 @@
+{
+ "title": "Longest Substring Without Repeating Characters",
+ "subtitle": "Jump the left side past the last copy of the letter",
+ "aside": "Longest valid window",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "s",
+      "cells": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "d",
+       "a",
+       "b",
+       "a",
+       "c"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green"
+      }
+     }
+    },
+    {
+     "code": "s = \"abcddabac\"\noutput = 4, from \"abcd\""
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Save the last place of every character.",
+      "Move `right` over the string.",
+      "The character was seen inside the window: left = its last place + 1.",
+      "Save the new place.",
+      "Update the best length."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** left never moves back"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "s = \"abba\""
+    },
+    {
+     "table": [
+      [
+       "Letter",
+       "Last place",
+       "Left",
+       "Window",
+       "Best"
+      ],
+      [
+       "a",
+       "none",
+       "0",
+       "a",
+       "1"
+      ],
+      [
+       "b",
+       "none",
+       "0",
+       "ab",
+       "2"
+      ],
+      [
+       "b",
+       "1",
+       "2",
+       "b",
+       "2"
+      ],
+      [
+       "a",
+       "0, before left",
+       "2",
+       "ba",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "last, left, best = {}, 0, 0\nfor right, c in enumerate(s):\n    left = max(left, last.get(c, -1) + 1)\n    last[c] = right\n    best = max(best, right - left + 1)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every start, stop at a repeat",
+       "O(n × alphabet)",
+       "O(alphabet)"
+      ],
+      [
+       "Window with the last place of each letter",
+       "O(n)",
+       "O(alphabet)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Setting left without `max`: in \"abba\" it would jump back to 1",
+      "Using 26 places when the text also has digits and spaces"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "No repeats?",
+    "Last place of each letter"
+   ],
+   [
+    "At most k different?",
+    "Count map"
+   ],
+   [
+    "Replace up to k?",
+    "Most frequent letter"
+   ]
+  ]
+ }
+}

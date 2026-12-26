@@ -1,0 +1,154 @@
+{
+ "title": "Frog Jump",
+ "subtitle": "Cheapest way to the last stone, one or two stones at a time",
+ "aside": "Best cost: take the cheaper choice",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "heights",
+      "cells": [
+       "2",
+       "1",
+       "3",
+       "5",
+       "4"
+      ],
+      "marks": {
+       "0": "green",
+       "2": "green",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "code": "heights = [2, 1, 3, 5, 4]\noutput = 2, by the stones 0, 2, 4: |3 - 2| + |4 - 3|"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "State: the lowest cost to reach stone i.",
+      "From i - 1: its cost + the height difference.",
+      "From i - 2: its cost + the height difference.",
+      "Keep the smaller one. Stone 0 costs 0."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** greedy fails, because a cheap jump now can cost more later"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Stone",
+       "From one back",
+       "From two back",
+       "Cost"
+      ],
+      [
+       "1",
+       "0 + 1",
+       "none",
+       "1"
+      ],
+      [
+       "2",
+       "1 + 2",
+       "0 + 1",
+       "1"
+      ],
+      [
+       "3",
+       "1 + 2",
+       "1 + 4",
+       "3"
+      ],
+      [
+       "4",
+       "3 + 1",
+       "1 + 1",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "two_back = one_back = 0\nfor i in range(1, len(heights)):\n    cost = one_back + abs(heights[i] - heights[i - 1])\n    if i > 1:\n        cost = min(cost, two_back + abs(heights[i] - heights[i - 2]))\n    two_back, one_back = one_back, cost\nreturn one_back"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Try every path",
+       "O(2ⁿ)",
+       "O(n)"
+      ],
+      [
+       "Table",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Keep the last two costs",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Always taking the cheaper next jump",
+      "Allowing a two-stone jump to stone 1"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One or two back?",
+    "Two variables"
+   ],
+   [
+    "Up to k back?",
+    "Table with an inner loop"
+   ],
+   [
+    "Path needed?",
+    "Save where you came from"
+   ]
+  ]
+ }
+}

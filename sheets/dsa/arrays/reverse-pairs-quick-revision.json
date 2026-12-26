@@ -1,0 +1,163 @@
+{
+ "title": "Reverse Pairs",
+ "subtitle": "Count across the two halves before merging them",
+ "aside": "Merge sort with a counting step",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "left half, sorted",
+      "cells": [
+       "1",
+       "4",
+       "6"
+      ],
+      "marks": {
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "right half, sorted",
+      "cells": [
+       "2",
+       "7"
+      ],
+      "marks": {
+       "0": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [6, 4, 1, 2, 7]\noutput = 3: (6, 1), (6, 2), (4, 1)"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Split the array and solve both halves.",
+      "Both halves are now sorted.",
+      "For each left number, move j on while `left > 2 × right[j]`.",
+      "Add how far j has come. It never moves back.",
+      "Merge the halves."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** count first, then merge"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [6, 4, 1, 2, 7]"
+    },
+    {
+     "table": [
+      [
+       "Left half",
+       "Right half",
+       "Pairs across",
+       "Total"
+      ],
+      [
+       "6",
+       "4",
+       "none, 6 > 8 is false",
+       "0"
+      ],
+      [
+       "4, 6",
+       "1",
+       "(4,1), (6,1)",
+       "2"
+      ],
+      [
+       "2",
+       "7",
+       "none",
+       "2"
+      ],
+      [
+       "1, 4, 6",
+       "2, 7",
+       "(6,2)",
+       "3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "def sort(a):\n    if len(a) <= 1:\n        return a, 0\n    mid = len(a) // 2\n    left, x = sort(a[:mid])\n    right, y = sort(a[mid:])\n    count, j = x + y, 0\n    for value in left:\n        while j < len(right) and value > 2 * right[j]:\n            j += 1\n        count += j\n    return list(merge(left, right)), count\nreturn sort(nums)[1]"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Check every pair",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Count inside merge sort",
+       "O(n log n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Counting inside the merge: the condition has a factor 2, so the pointers move differently",
+      "`2 * nums[j]` overflows an int in Java: write `2L * nums[j]`"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "left > right?",
+    "Count in the merge"
+   ],
+   [
+    "left > 2 × right?",
+    "Count before the merge"
+   ],
+   [
+    "Numbers arrive one by one?",
+    "Fenwick tree"
+   ]
+  ]
+ },
+ "tall": true
+}

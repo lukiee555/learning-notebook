@@ -1,0 +1,184 @@
+{
+ "title": "Rearrange Array Elements by Sign",
+ "subtitle": "Positives go to even places, negatives to odd places",
+ "aside": "Two write pointers, each jumping by 2",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "2",
+       "4",
+       "5",
+       "-1",
+       "-3",
+       "-4"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "orange",
+       "4": "orange",
+       "5": "orange"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "answer",
+      "cells": [
+       "2",
+       "-1",
+       "4",
+       "-3",
+       "5",
+       "-4"
+      ],
+      "marks": {
+       "0": "green",
+       "2": "green",
+       "4": "green",
+       "1": "orange",
+       "3": "orange",
+       "5": "orange"
+      }
+     }
+    },
+    {
+     "code": "nums = [2, 4, 5, -1, -3, -4]\noutput = [2, -1, 4, -3, 5, -4]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Make the answer array.",
+      "`positive = 0` and `negative = 1` are the next places.",
+      "Write each number at the place for its sign.",
+      "Move that place on by 2."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** positive starts at 0, negative starts at 1"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Number",
+       "Written at",
+       "Answer"
+      ],
+      [
+       "2",
+       "0",
+       "2 _ _ _ _ _"
+      ],
+      [
+       "4",
+       "2",
+       "2 _ 4 _ _ _"
+      ],
+      [
+       "5",
+       "4",
+       "2 _ 4 _ 5 _"
+      ],
+      [
+       "-1",
+       "1",
+       "2 -1 4 _ 5 _"
+      ],
+      [
+       "-3",
+       "3",
+       "2 -1 4 -3 5 _"
+      ],
+      [
+       "-4",
+       "5",
+       "2 -1 4 -3 5 -4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "out = [0] * len(nums)\npositive, negative = 0, 1\nfor number in nums:\n    if number > 0:\n        out[positive] = number\n        positive += 2\n    else:\n        out[negative] = number\n        negative += 2\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Two lists, then mix them",
+       "O(n) in 2 passes",
+       "O(n)"
+      ],
+      [
+       "Write straight to the right place",
+       "O(n) in 1 pass",
+       "O(n)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Swapping in place, which breaks the order inside each sign",
+      "Using this one-pass version when the counts are not equal"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Equal counts?",
+    "Two write pointers"
+   ],
+   [
+    "Different counts?",
+    "Two lists"
+   ],
+   [
+    "Order not important?",
+    "Partition, then swap"
+   ]
+  ]
+ }
+}

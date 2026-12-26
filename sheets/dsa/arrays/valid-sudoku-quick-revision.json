@@ -1,0 +1,155 @@
+{
+ "title": "Valid Sudoku",
+ "subtitle": "One look at each cell, three places to check",
+ "aside": "Remember what each row, column and box has seen",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Columns 0-2",
+       "Columns 3-5",
+       "Columns 6-8"
+      ],
+      [
+       "box 0",
+       "box 1",
+       "box 2"
+      ],
+      [
+       "box 3",
+       "box 4",
+       "box 5"
+      ],
+      [
+       "box 6",
+       "box 7",
+       "box 8"
+      ]
+     ]
+    },
+    {
+     "code": "two 8s in one column, one box or one row\noutput = false"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Skip a dot.",
+      "Turn the digit into one bit: `1 << digit`.",
+      "Find the row, the column and the box.",
+      "The bit is already set in one of them: return false.",
+      "Otherwise set it in all three."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** the box number is row / 3 × 3 + column / 3"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Cell at row 4, column 7"
+    },
+    {
+     "table": [
+      [
+       "Group",
+       "How",
+       "Number"
+      ],
+      [
+       "Row",
+       "given",
+       "4"
+      ],
+      [
+       "Column",
+       "given",
+       "7"
+      ],
+      [
+       "Box",
+       "4 / 3 × 3 + 7 / 3",
+       "3 + 2 = 5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "seen = set()\nfor r in range(9):\n    for c in range(9):\n        digit = board[r][c]\n        if digit == \".\":\n            continue\n        marks = {(\"row\", r, digit), (\"col\", c, digit), (\"box\", r // 3, c // 3, digit)}\n        if marks & seen:\n            return False\n        seen |= marks\nreturn True"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Check rows, columns and boxes one after another",
+       "O(3 × 81)",
+       "O(9)"
+      ],
+      [
+       "One pass with sets for all 27 groups",
+       "O(81)",
+       "O(243)"
+      ],
+      [
+       "One pass with one bit per digit",
+       "O(81)",
+       "O(27)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Treating the dot as a digit",
+      "Leaving out the brackets in the Java bit check: `!=` is done before `&`"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Only check?",
+    "Sets or bits"
+   ],
+   [
+    "Solve it?",
+    "Backtracking with the same sets"
+   ],
+   [
+    "Other box size?",
+    "Change the 3"
+   ]
+  ]
+ }
+}

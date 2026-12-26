@@ -1,0 +1,188 @@
+{
+ "title": "Find Mode in a BST",
+ "subtitle": "Equal values sit next to each other in inorder",
+ "aside": "Count runs while walking inorder",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n0": {
+        "t": "1",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "n3": {
+        "t": "2",
+        "at": [
+         2,
+         3
+        ],
+        "tone": "green"
+       },
+       "n2": {
+        "t": "2",
+        "at": [
+         3,
+         2
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n3",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "array": {
+      "label": "inorder",
+      "cells": [
+       "1",
+       "2",
+       "2"
+      ],
+      "marks": {
+       "1": "green",
+       "2": "green"
+      }
+     }
+    },
+    {
+     "code": "root = [1, null, 2, 2]\noutput = [2]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Walk inorder and keep the previous value.",
+      "Same as before: count + 1. Otherwise count = 1.",
+      "Larger than the best: start a new answer list.",
+      "Equal to the best: add this value."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** compare each value only with the one before it"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "For the tree in the picture"
+    },
+    {
+     "table": [
+      [
+       "Value",
+       "Count",
+       "Best",
+       "Answer"
+      ],
+      [
+       "1",
+       "1",
+       "1",
+       "[1]"
+      ],
+      [
+       "2",
+       "1",
+       "1",
+       "[1, 2]"
+      ],
+      [
+       "2",
+       "2",
+       "2",
+       "[2]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "prev, count, best, modes = None, 0, 0, []\ndef walk(node):\n    nonlocal prev, count, best, modes\n    if not node:\n        return\n    walk(node.left)\n    count = count + 1 if node.val == prev else 1\n    prev = node.val\n    if count > best:\n        best, modes = count, []\n    if count == best:\n        modes.append(node.val)\n    walk(node.right)\nwalk(root)\nreturn modes"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Count every value in a hash map",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Inorder with a run counter",
+       "O(n)",
+       "O(h)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Forgetting to clear the old answers when a larger count appears",
+      "Updating `prev` before comparing with it"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "BST?",
+    "Count runs in inorder"
+   ],
+   [
+    "Plain tree?",
+    "Hash map"
+   ],
+   [
+    "No recursion allowed?",
+    "Morris inorder"
+   ]
+  ]
+ },
+ "tall": true
+}

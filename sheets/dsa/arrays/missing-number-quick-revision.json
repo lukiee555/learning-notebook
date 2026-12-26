@@ -1,0 +1,173 @@
+{
+ "title": "Find the Missing Number",
+ "subtitle": "Pair every index with its number and see what is left",
+ "aside": "Equal things cancel out",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "0",
+       "2",
+       "3",
+       "1",
+       "4"
+      ]
+     }
+    },
+    {
+     "array": {
+      "label": "0 to n",
+      "cells": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "marks": {
+       "5": "red"
+      }
+     }
+    },
+    {
+     "code": "nums = [0, 2, 3, 1, 4]\noutput = 5"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Start with `answer = n`.",
+      "For each index, XOR the index and the number into it.",
+      "Each number that is present meets its own index and cancels.",
+      "What stays is the missing number."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** x ^ x = 0, so pairs disappear"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [3, 0, 1], so n = 3"
+    },
+    {
+     "table": [
+      [
+       "Index",
+       "Number",
+       "Answer after"
+      ],
+      [
+       "start",
+       "none",
+       "3"
+      ],
+      [
+       "0",
+       "3",
+       "3 ^ 0 ^ 3 = 0"
+      ],
+      [
+       "1",
+       "0",
+       "0 ^ 1 ^ 0 = 1"
+      ],
+      [
+       "2",
+       "1",
+       "1 ^ 2 ^ 1 = 2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "answer = len(nums)\nfor i, number in enumerate(nums):\n    answer ^= i ^ number\nreturn answer"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Sort and look for the gap",
+       "O(n log n)",
+       "O(1) extra"
+      ],
+      [
+       "Mark seen numbers",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Sum of 0 to n minus the sum of the array",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "XOR of both",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Leaving `n` itself out of the XOR or the sum",
+      "Overflow in Java with the sum way for a large n: use `long`"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One missing?",
+    "XOR or sum"
+   ],
+   [
+    "One missing and one twice?",
+    "Two equations"
+   ],
+   [
+    "Already sorted?",
+    "Binary search for the first gap"
+   ]
+  ]
+ }
+}

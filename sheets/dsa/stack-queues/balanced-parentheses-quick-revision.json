@@ -1,0 +1,152 @@
+{
+ "title": "Balanced Parentheses",
+ "subtitle": "The last bracket opened must be the first one closed",
+ "aside": "Stack of open brackets",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "stack for \"([{\"",
+      "cells": [
+       ")",
+       "]",
+       "}"
+      ],
+      "marks": {
+       "2": "green"
+      },
+      "pointers": {
+       "2": "top"
+      }
+     }
+    },
+    {
+     "code": "\"()[{}()]\"   gives true\n\"[()\"        gives false"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "An opening bracket: push the closing one that fits.",
+      "A closing bracket: it must equal the top. Take it off.",
+      "Stack empty too early or wrong kind: false.",
+      "At the end the stack must be empty."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** push the closing bracket you expect"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "s = \"[{}](\""
+    },
+    {
+     "table": [
+      [
+       "Bracket",
+       "Stack after",
+       "Fine?"
+      ],
+      [
+       "[",
+       "]",
+       "yes"
+      ],
+      [
+       "{",
+       "], }",
+       "yes"
+      ],
+      [
+       "}",
+       "]",
+       "matches"
+      ],
+      [
+       "]",
+       "empty",
+       "matches"
+      ],
+      [
+       "(",
+       ")",
+       "end: not empty, false"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "closing, stack = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}, []\nfor c in str:\n    if c in closing:\n        stack.append(closing[c])\n    elif not stack or stack.pop() != c:\n        return False\nreturn not stack"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Remove \"()\", \"[]\" and \"{}\" until nothing changes",
+       "O(n²)",
+       "O(n)"
+      ],
+      [
+       "Stack",
+       "O(n)",
+       "O(n)"
+      ]
+     ]
+    },
+    {
+     "title": "Mistakes",
+     "crosses": [
+      "Returning true without checking that the stack is empty",
+      "Taking from an empty stack when the string starts with a closing bracket",
+      "Only counting brackets: \"([)]\" has equal counts but is wrong"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "One kind of bracket?",
+    "Counter"
+   ],
+   [
+    "Several kinds?",
+    "Stack"
+   ],
+   [
+    "Longest valid part?",
+    "Stack of positions"
+   ]
+  ]
+ }
+}

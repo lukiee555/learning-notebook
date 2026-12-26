@@ -1,0 +1,182 @@
+{
+ "title": "Group Anagrams",
+ "subtitle": "Give all anagrams the same key",
+ "aside": "Group by a key that ignores order",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "eat, tea, ate"
+      },
+      {
+       "t": "key aet",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "t": "tan, nat"
+      },
+      {
+       "t": "key ant",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "t": "bat"
+      },
+      {
+       "t": "key abt",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "code": "words = [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]\noutput = [[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Make a map from key to a list of words.",
+      "Count the letters of a word.",
+      "Turn the counts into a key.",
+      "Add the word to the list for that key.",
+      "Return all lists."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** sorted letters, or letter counts, make a good key"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Word",
+       "Key, shown as sorted letters",
+       "Group"
+      ],
+      [
+       "eat",
+       "aet",
+       "eat"
+      ],
+      [
+       "tea",
+       "aet",
+       "eat, tea"
+      ],
+      [
+       "tan",
+       "ant",
+       "tan"
+      ],
+      [
+       "ate",
+       "aet",
+       "eat, tea, ate"
+      ],
+      [
+       "nat",
+       "ant",
+       "tan, nat"
+      ],
+      [
+       "bat",
+       "abt",
+       "bat"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "groups = defaultdict(list)\nfor word in words:\n    count = [0] * 26\n    for c in word:\n        count[ord(c) - ord(\"a\")] += 1\n    groups[tuple(count)].append(word)\nreturn list(groups.values())"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Compare every word with every group",
+       "O(n² × k)",
+       "O(n × k)"
+      ],
+      [
+       "Sorted letters as the key",
+       "O(n × k log k)",
+       "O(n × k)"
+      ],
+      [
+       "26 letter counts as the key",
+       "O(n × k)",
+       "O(n × k)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Using a Java array as the map key: arrays are compared by identity, not by content",
+      "Using a Python list as a key: make it a tuple first",
+      "Joining counts without a separator: 1 and 11 look like 11 and 1"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Same letters?",
+    "Counts as key"
+   ],
+   [
+    "Same pattern, like abb?",
+    "First position of each letter"
+   ],
+   [
+    "Same sum or remainder?",
+    "That number as key"
+   ]
+  ]
+ }
+}

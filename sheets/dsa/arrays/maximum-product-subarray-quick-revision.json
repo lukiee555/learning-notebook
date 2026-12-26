@@ -1,0 +1,165 @@
+{
+ "title": "Maximum Product Subarray",
+ "subtitle": "Multiply from both ends and start again after a zero",
+ "aside": "Best product starts at one end of a zero-free part",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "nums",
+      "cells": [
+       "2",
+       "3",
+       "-2",
+       "4",
+       "-1"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green",
+       "4": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [4, 5, 3, 7, 1, 2]     gives 840\nnums = [-5, 0, -2]            gives 0"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Keep `left = 1` and `right = 1`.",
+      "A product became 0: set it back to 1.",
+      "Multiply `left` by the next number from the front.",
+      "Multiply `right` by the next number from the back.",
+      "Keep the largest of all products."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** an even number of minus signs gives a positive product"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "nums = [2, 3, -2, 4]"
+    },
+    {
+     "table": [
+      [
+       "i",
+       "Left product",
+       "Right product",
+       "Best"
+      ],
+      [
+       "0",
+       "2",
+       "4",
+       "4"
+      ],
+      [
+       "1",
+       "6",
+       "-8",
+       "6"
+      ],
+      [
+       "2",
+       "-12",
+       "-24",
+       "6"
+      ],
+      [
+       "3",
+       "-48",
+       "-48",
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "best, left, right = float(\"-inf\"), 1, 1\nfor a, b in zip(nums, reversed(nums)):\n    left = (left or 1) * a\n    right = (right or 1) * b\n    best = max(best, left, right)\nreturn best"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Every run",
+       "O(n²)",
+       "O(1)"
+      ],
+      [
+       "Keep the largest and smallest product so far",
+       "O(n)",
+       "O(1)"
+      ],
+      [
+       "Products from the left and from the right",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Using Kadane as it is: a negative product can become the best after one more negative number",
+      "Resetting to 1 before the zero itself was counted"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Largest sum?",
+    "Kadane"
+   ],
+   [
+    "Largest product?",
+    "From both ends"
+   ],
+   [
+    "Product below K?",
+    "Sliding window"
+   ]
+  ]
+ }
+}

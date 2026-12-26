@@ -1,0 +1,174 @@
+{
+ "title": "Remove Duplicates from a Sorted Array",
+ "subtitle": "Keep one of each value at the front",
+ "aside": "Write only when the value is new",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "array": {
+      "label": "before",
+      "cells": [
+       "0",
+       "0",
+       "3",
+       "3",
+       "5",
+       "6"
+      ],
+      "marks": {
+       "1": "red",
+       "3": "red"
+      }
+     }
+    },
+    {
+     "array": {
+      "label": "after",
+      "cells": [
+       "0",
+       "3",
+       "5",
+       "6",
+       "_",
+       "_"
+      ],
+      "marks": {
+       "0": "green",
+       "1": "green",
+       "2": "green",
+       "3": "green"
+      }
+     }
+    },
+    {
+     "code": "nums = [0, 0, 3, 3, 5, 6]\nreturns 4, and nums starts with [0, 3, 5, 6]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Empty array: return 0.",
+      "The first value stays, so `last = 0`.",
+      "Read on from the second value.",
+      "Different from `nums[last]`: write it at `last + 1`.",
+      "Return `last + 1`."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** sorted means equal values are neighbours"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Read",
+       "nums[last]",
+       "Action"
+      ],
+      [
+       "0",
+       "0",
+       "same, skip"
+      ],
+      [
+       "3",
+       "0",
+       "write at 1"
+      ],
+      [
+       "3",
+       "3",
+       "same, skip"
+      ],
+      [
+       "5",
+       "3",
+       "write at 2"
+      ],
+      [
+       "6",
+       "5",
+       "write at 3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "if not nums:\n    return 0\nlast = 0\nfor number in nums[1:]:\n    if number != nums[last]:\n        last += 1\n        nums[last] = number\nreturn last + 1"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Put the values in a set, then write them back",
+       "O(n)",
+       "O(n)"
+      ],
+      [
+       "Two pointers",
+       "O(n)",
+       "O(1)"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Returning `last` instead of `last + 1`",
+      "Using this on an unsorted array"
+     ]
+    }
+   ],
+   "span": 4
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Sorted input?",
+    "Two pointers"
+   ],
+   [
+    "Not sorted?",
+    "Hash set"
+   ],
+   [
+    "Up to k copies?",
+    "Compare k places back"
+   ]
+  ]
+ }
+}

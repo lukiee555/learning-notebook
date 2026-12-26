@@ -1,0 +1,219 @@
+{
+ "title": "Generate Parentheses",
+ "subtitle": "Only add a bracket that can still end well",
+ "aside": "Build step by step under a rule",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "round": true,
+      "nodes": {
+       "n3": {
+        "t": "(()",
+        "at": [
+         1,
+         3
+        ],
+        "tone": "orange"
+       },
+       "n1": {
+        "t": "((",
+        "at": [
+         2,
+         2
+        ],
+        "tone": "green"
+       },
+       "n0": {
+        "t": "(",
+        "at": [
+         3,
+         1
+        ],
+        "tone": "blue"
+       },
+       "n5": {
+        "t": "()(",
+        "at": [
+         4,
+         3
+        ],
+        "tone": "orange"
+       },
+       "n2": {
+        "t": "()",
+        "at": [
+         5,
+         2
+        ],
+        "tone": "green"
+       }
+      },
+      "edges": [
+       [
+        "n1",
+        "n3",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n1",
+        "",
+        "line"
+       ],
+       [
+        "n0",
+        "n2",
+        "",
+        "line"
+       ],
+       [
+        "n2",
+        "n5",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "n = 3\noutput = [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]"
+    }
+   ]
+  },
+  {
+   "title": "Steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Keep the text and two counts: opened and closed.",
+      "Fewer than n opened: add `(` and go on.",
+      "Fewer closed than opened: add `)` and go on.",
+      "Length 2n: save the string."
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "**Remember:** open while open < n, close while close < open"
+    }
+   ]
+  },
+  {
+   "title": "Dry run",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "n = 2"
+    },
+    {
+     "table": [
+      [
+       "Text",
+       "Opened",
+       "Closed",
+       "Next"
+      ],
+      [
+       "(",
+       "1",
+       "0",
+       "( or )"
+      ],
+      [
+       "((",
+       "2",
+       "0",
+       "only )"
+      ],
+      [
+       "(())",
+       "2",
+       "2",
+       "save"
+      ],
+      [
+       "()",
+       "1",
+       "1",
+       "only ("
+      ],
+      [
+       "()()",
+       "2",
+       "2",
+       "save"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "out = []\ndef build(text, opened, closed):\n    if len(text) == 2 * n:\n        out.append(text)\n        return\n    if opened < n:\n        build(text + \"(\", opened + 1, closed)\n    if closed < opened:\n        build(text + \")\", opened, closed + 1)\nbuild(\"\", 0, 0)\nreturn out"
+    }
+   ]
+  },
+  {
+   "title": "Ways to solve it",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Time",
+       "Space"
+      ],
+      [
+       "Make all strings of 2n brackets and check each",
+       "O(4ⁿ × n)",
+       "O(n)"
+      ],
+      [
+       "Build only valid starts",
+       "O(4ⁿ / √n)",
+       "O(n) extra"
+      ]
+     ]
+    }
+   ],
+   "span": 4
+  },
+  {
+   "title": "Mistakes",
+   "blocks": [
+    {
+     "crosses": [
+      "Closing while closed < n: that allows \")(\"",
+      "Checking the whole string only at the end, which wastes most of the work"
+     ]
+    }
+   ],
+   "span": 3
+  }
+ ],
+ "rule": {
+  "title": "Which way?",
+  "steps": [
+   [
+    "Can it still end well?",
+    "If not, stop early"
+   ],
+   [
+    "Shared list or builder?",
+    "Undo after each call"
+   ],
+   [
+    "Only the number?",
+    "Catalan formula"
+   ]
+  ]
+ }
+}
