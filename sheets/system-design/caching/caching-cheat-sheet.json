@@ -1,0 +1,279 @@
+{
+ "title": "Caching Basics",
+ "subtitle": "Keep often-used data somewhere faster",
+ "aside": "Works because recently and frequently used data is likely to be used again.",
+ "icon": "bolt",
+ "panels": [
+  {
+   "title": "Hit and miss",
+   "span": 5,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Client",
+       "App",
+       "Cache",
+       "DB"
+      ],
+      "messages": [
+       [
+        "Client",
+        "App",
+        "GET product/123"
+       ],
+       [
+        "App",
+        "Cache",
+        "look up"
+       ],
+       [
+        "Cache",
+        "App",
+        "hit: return it",
+        "dashed"
+       ],
+       [
+        "App",
+        "DB",
+        "miss: read"
+       ],
+       [
+        "App",
+        "Cache",
+        "store with TTL"
+       ],
+       [
+        "App",
+        "Client",
+        "response",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "bars": [
+      [
+       "Database",
+       100,
+       "about 100 ms",
+       "red"
+      ],
+      [
+       "Cache",
+       4,
+       "1 to 5 ms",
+       "green"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where it can live",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Layer",
+       "Holds",
+       "Notes"
+      ],
+      [
+       "Browser",
+       "HTML, CSS, JS, images",
+       "Controlled by Cache-Control headers"
+      ],
+      [
+       "CDN",
+       "Static files, public pages",
+       "Close to users around the world"
+      ],
+      [
+       "In the app",
+       "Small, hot data",
+       "Caffeine or Guava. Fastest, not shared"
+      ],
+      [
+       "Distributed",
+       "Data shared by all servers",
+       "Redis or Memcached"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write strategies",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Strategy",
+       "How it works",
+       "Best for",
+       "Cost"
+      ],
+      [
+       "Cache-aside",
+       "App loads it on a miss",
+       "Read-heavy",
+       "First read is slow"
+      ],
+      [
+       "Write-through",
+       "Cache and DB together",
+       "Data read right after writing",
+       "Slower writes"
+      ],
+      [
+       "Write-behind",
+       "Cache now, DB later",
+       "Heavy writes",
+       "Can lose data"
+      ],
+      [
+       "Refresh-ahead",
+       "Reload before it expires",
+       "Predictable hot data",
+       "More moving parts"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keep it fresh",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Method",
+       "Idea"
+      ],
+      [
+       "TTL",
+       "Expires after a set time"
+      ],
+      [
+       "Invalidate",
+       "Delete it when the data changes"
+      ],
+      [
+       "Version in key",
+       "product:123:v2"
+      ],
+      [
+       "Events",
+       "A message updates or deletes it"
+      ],
+      [
+       "Refresh",
+       "Reload in the background"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tools",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Tool",
+       "Pick it for"
+      ],
+      [
+       "Redis",
+       "Rich data types, TTL, persistence, clusters"
+      ],
+      [
+       "Memcached",
+       "Simple, fast strings"
+      ],
+      [
+       "Caffeine",
+       "Cache inside a Java app"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Words to know",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Term",
+       "Meaning"
+      ],
+      [
+       "Eviction",
+       "Removing data when full: LRU, LFU, FIFO"
+      ],
+      [
+       "Stampede",
+       "A hot key expires, all hit the DB"
+      ],
+      [
+       "Penetration",
+       "Asking for keys that do not exist"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Good and bad",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Faster replies, less database load",
+      "Handles traffic spikes"
+     ]
+    },
+    {
+     "crosses": [
+      "Data can be old, invalidation is hard",
+      "Extra memory, extra things to fail"
+     ]
+    },
+    {
+     "title": "Common uses",
+     "tone": "blue",
+     "text": "Sessions, product pages, feeds, rate limits, leaderboards"
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Before you add one",
+  "steps": [
+   [
+    "Read often?",
+    "Good sign"
+   ],
+   [
+    "Changes rarely?",
+    "Good sign"
+   ],
+   [
+    "Slightly old is OK?",
+    "Good sign"
+   ],
+   [
+    "Changes constantly?",
+    "Probably not"
+   ]
+  ]
+ }
+}

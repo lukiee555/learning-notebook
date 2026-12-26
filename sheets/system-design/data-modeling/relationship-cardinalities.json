@@ -1,0 +1,202 @@
+{
+ "title": "Table Relationships",
+ "subtitle": "Turn product words into foreign keys and link tables",
+ "aside": "One to many: key in the child. Many to many: link table. One to one: ask why.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "One to many",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "users",
+        "s": "id",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "o": {
+        "t": "posts",
+        "s": "user_id FK",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "o",
+        "one user, many posts"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The child keeps the parent: **posts.user_id**."
+    }
+   ]
+  },
+  {
+   "title": "Many to many",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "users",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "o": {
+        "t": "posts",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "l": {
+        "t": "likes",
+        "s": "user_id + post_id, created_at",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ],
+        "w": 3
+       }
+      },
+      "edges": [
+       [
+        "l",
+        "u"
+       ],
+       [
+        "l",
+        "o"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "**PRIMARY KEY (user_id, post_id)**. Add an index on (post_id, user_id) to search the other way."
+    }
+   ]
+  },
+  {
+   "title": "One to one",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "users",
+        "s": "id",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "o": {
+        "t": "profile",
+        "s": "user_id PK and FK",
+        "tone": "orange",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "o",
+        "one, one"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Usually one table. Split for security, a different life span, or another owner."
+    }
+   ]
+  },
+  {
+   "title": "Examples",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Product words",
+       "Relation",
+       "Tables"
+      ],
+      [
+       "A user writes many comments",
+       "One to many",
+       "comments.user_id"
+      ],
+      [
+       "Students take many courses",
+       "Many to many",
+       "enrollments(student_id, course_id, grade)"
+      ],
+      [
+       "An order has several products",
+       "Many to many",
+       "order_items(order_id, product_id, quantity, price)"
+      ],
+      [
+       "A user has one set of payment details",
+       "One to one",
+       "payment_profile(user_id), with tighter access"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Ask",
+  "steps": [
+   [
+    "How many children?",
+    "One, some, millions"
+   ],
+   [
+    "Does it keep growing?",
+    "Paginate, do not nest"
+   ],
+   [
+    "Deleted together?",
+    "Cascade or keep"
+   ],
+   [
+    "Data about the link itself?",
+    "Link table"
+   ]
+  ]
+ }
+}

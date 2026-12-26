@@ -1,0 +1,308 @@
+{
+ "title": "Design a Distributed Cache",
+ "subtitle": "Consistent hashing decides which node holds each key",
+ "aside": "Example: user sessions, millions of keys, many cache nodes.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "Architecture",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "w": {
+        "t": "Web",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "m": {
+        "t": "Mobile",
+        "icon": "phone",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "b": {
+        "t": "Services",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "l": {
+        "t": "Client library",
+        "s": "hashes the key, picks the node",
+        "tone": "orange",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Node 1",
+        "tone": "red",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "c": {
+        "t": "Node 2",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "e": {
+        "t": "Node 3",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "w",
+        "l"
+       ],
+       [
+        "m",
+        "l"
+       ],
+       [
+        "b",
+        "l"
+       ],
+       [
+        "l",
+        "a"
+       ],
+       [
+        "l",
+        "c"
+       ],
+       [
+        "l",
+        "e"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "The ring",
+   "span": 3,
+   "blocks": [
+    {
+     "ring": {
+      "text": "0 to 2³² − 1",
+      "nodes": [
+       {
+        "t": "N1",
+        "deg": 25,
+        "tone": "red"
+       },
+       {
+        "t": "N2",
+        "deg": 120,
+        "tone": "blue"
+       },
+       {
+        "t": "N3",
+        "deg": 215,
+        "tone": "green"
+       },
+       {
+        "t": "N4",
+        "deg": 305,
+        "tone": "yellow"
+       }
+      ],
+      "keys": [
+       {
+        "t": "K2",
+        "deg": 80
+       },
+       {
+        "t": "K3",
+        "deg": 175
+       },
+       {
+        "t": "K4",
+        "deg": 345
+       }
+      ]
+     }
+    },
+    {
+     "text": "Go clockwise: **K2 → N2, K3 → N3, K4 → N1** (it wraps round)."
+    }
+   ]
+  },
+  {
+   "title": "A request",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Client calls get or set with a key",
+      "Library hashes the key",
+      "It finds the first node clockwise",
+      "It calls that node directly",
+      "The node returns or stores the value"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Adding Node 5",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "N1",
+        "deg": 25,
+        "tone": "red"
+       },
+       {
+        "t": "N5",
+        "deg": 75,
+        "tone": "purple"
+       },
+       {
+        "t": "N2",
+        "deg": 120,
+        "tone": "blue"
+       },
+       {
+        "t": "N3",
+        "deg": 215,
+        "tone": "green"
+       },
+       {
+        "t": "N4",
+        "deg": 305,
+        "tone": "yellow"
+       }
+      ],
+      "keys": []
+     }
+    },
+    {
+     "text": "Only keys between **N1 and N5** move, from N2 to N5. All others stay."
+    }
+   ]
+  },
+  {
+   "title": "Where hashing is used",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Use",
+       "Example"
+      ],
+      [
+       "Cache",
+       "Memcached clients"
+      ],
+      [
+       "Database",
+       "Cassandra, DynamoDB"
+      ],
+      [
+       "Load balancing",
+       "Same user, same server"
+      ],
+      [
+       "Sharding",
+       "Users or products by hash"
+      ],
+      [
+       "Finding duplicates",
+       "Same content, same hash"
+      ]
+     ]
+    },
+    {
+     "text": "Redis Cluster uses 16,384 fixed slots, a close cousin of the ring."
+    }
+   ]
+  },
+  {
+   "title": "Pick a hash function",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Function",
+       "Bits",
+       "Use"
+      ],
+      [
+       "MurmurHash",
+       "32, 128",
+       "Rings, caches: fast, even"
+      ],
+      [
+       "CRC32",
+       "32",
+       "Checksums"
+      ],
+      [
+       "SHA-256",
+       "256",
+       "Security"
+      ],
+      [
+       "MD5, SHA-1",
+       "128, 160",
+       "Broken for security, old systems only"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Remember",
+  "steps": [
+   [
+    "Why hash?",
+    "Any client finds the node"
+   ],
+   [
+    "Why a ring?",
+    "Few keys move on change"
+   ],
+   [
+    "Why virtual nodes?",
+    "Even load"
+   ],
+   [
+    "Why copies?",
+    "Survive a failure"
+   ]
+  ]
+ }
+}

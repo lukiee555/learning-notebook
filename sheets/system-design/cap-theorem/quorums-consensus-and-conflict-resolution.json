@@ -1,0 +1,390 @@
+{
+ "title": "Quorums, Consensus and Conflicts",
+ "subtitle": "How copies agree, and what to do when they do not",
+ "aside": "Quorum maths helps, but alone it does not prove linearizability.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "N, W, R",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "Coordinator",
+        "s": "W = 2",
+        "tone": "orange",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "Copy A",
+        "s": "OK",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Copy B",
+        "s": "OK",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "d": {
+        "t": "Copy C",
+        "s": "later",
+        "tone": "yellow",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "a"
+       ],
+       [
+        "c",
+        "b"
+       ],
+       [
+        "c",
+        "d",
+        "",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "**N** copies, **W** must confirm a write, **R** answer a read",
+      "N = 3, W = 2, R = 2 survives one failure"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Overlap",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "R + W > N   a read meets the latest write\n2W > N      two writes meet each other"
+    },
+    {
+     "svg": "<svg viewBox=\"0 0 260 92\"><circle cx=\"100\" cy=\"46\" r=\"42\" fill=\"#eaf0f9\" stroke=\"#3b6db3\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"46\" r=\"42\" fill=\"#e9f2e6\" stroke=\"#4a8445\" stroke-width=\"2\" fill-opacity=\".7\"/><text x=\"80\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#3b6db3\">Read</text><text x=\"182\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#4a8445\">Write</text><text x=\"130\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b04a40\">shared</text></svg>"
+    },
+    {
+     "text": "Still needed: versions, fixed members, one valid leader."
+    }
+   ]
+  },
+  {
+   "title": "Latency = the slowest one you wait for",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Write with W = 2",
+     "bars": [
+      [
+       "Copy A",
+       17,
+       "20 ms",
+       "green"
+      ],
+      [
+       "Copy B",
+       42,
+       "50 ms: done",
+       "green"
+      ],
+      [
+       "Copy C",
+       100,
+       "120 ms",
+       "yellow"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Setting",
+       "Result"
+      ],
+      [
+       "R=1, W=3",
+       "Fast reads, slow writes"
+      ],
+      [
+       "R=3, W=1",
+       "Fast writes, slow reads"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Leader and majority (Raft)",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "l": {
+        "t": "Leader",
+        "s": "term 5",
+        "tone": "orange",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "Follower",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Follower",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Follower",
+        "tone": "green",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "l",
+        "a"
+       ],
+       [
+        "l",
+        "b"
+       ],
+       [
+        "l",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "One leader per term takes all writes",
+      "Committed once a majority has it",
+      "No majority, no writes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Split brain",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "o": {
+        "t": "Old leader",
+        "s": "term 5",
+        "tone": "red",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "s": {
+        "t": "Storage",
+        "s": "needs term 6",
+        "tone": "yellow",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "w": {
+        "t": "New leader",
+        "s": "term 6",
+        "tone": "green",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "o",
+        "s",
+        "no"
+       ],
+       [
+        "w",
+        "s",
+        "yes"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "**Fencing:** storage refuses the older term, so the old leader can do no harm."
+    }
+   ]
+  },
+  {
+   "title": "Strict or sloppy?",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Strict",
+       "Sloppy"
+      ],
+      [
+       "Only the key's own copies count",
+       "Any healthy nodes can help"
+      ],
+      [
+       "Fails if they are down",
+       "Stays available"
+      ],
+      [
+       "Stronger",
+       "Needs **hinted handoff** later"
+      ]
+     ]
+    },
+    {
+     "text": "A helper keeps a hint and passes the write on when the right node is back."
+    }
+   ]
+  },
+  {
+   "title": "Two writes at once",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Method",
+       "Idea",
+       "Risk"
+      ],
+      [
+       "Last write wins",
+       "Keep the newest time",
+       "Clocks differ, a write is lost"
+      ],
+      [
+       "Version vectors",
+       "Keep both, show the conflict",
+       "Someone must merge"
+      ],
+      [
+       "CRDT",
+       "Types that always merge",
+       "Not for stock or balances"
+      ],
+      [
+       "App merge",
+       "Your own rule",
+       "More code"
+      ],
+      [
+       "Saga",
+       "Undo with a new action",
+       "Retries, manual cases"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "Retry writes twice",
+       "Idempotency key"
+      ],
+      [
+       "Timeout, result unknown",
+       "Read back, then decide"
+      ],
+      [
+       "Hints lost",
+       "Save them, run repair"
+      ],
+      [
+       "Deleted data returns",
+       "Keep tombstones longer than repair takes"
+      ],
+      [
+       "Average hides one slow copy",
+       "Watch lag per copy"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Put it together",
+  "steps": [
+   [
+    "The rule",
+    "what must never break"
+   ],
+   [
+    "Consistency",
+    "strong, session, eventual"
+   ],
+   [
+    "Mechanism",
+    "leader, quorum, merge"
+   ],
+   [
+    "Client",
+    "retries, idempotency"
+   ],
+   [
+    "Repair",
+    "lag, conflicts, backlog"
+   ]
+  ],
+  "inOrder": true
+ }
+}

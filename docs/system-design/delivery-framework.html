@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>READ → HD Framework · System Design</title>
+<meta name="description" content="A fixed interview sequence that manages time and delivers a working end-to-end system before any optimization.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details open><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html" aria-current="page">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / Interview Method</p><h1>READ → HD Framework</h1><p>A fixed interview sequence that manages time and delivers a working end-to-end system before any optimization.</p><p class="chips"><span>Requirements</span><span>Entities</span><span>API</span><span>Data flow</span><span>HLD</span><span>Deep dives</span><span>SAFE SCALE</span></p><p class="meta">Added 8 Oct 2026</p></div><section class="s-cheat-sheet"><h2 id="cheat-sheet">Cheat sheet</h2><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/interview-method/delivery-framework-quick-revision.webp" aria-label="Open image full size"><img src="../media/system-design/interview-method/delivery-framework-quick-revision.webp" alt="Six steps of a 45-minute system design interview with times, what to do in each step, SAFE SCALE questions for quality goals, a first design, and where common systems break first." loading="lazy" decoding="async"></button><figcaption>READ, then design in HD</figcaption></figure></div><p>Worked examples with REST, GraphQL and gRPC: <a href="api-protocols.html">API protocols</a>.</p>
+</section><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li><strong>READ → HD:</strong> Requirements (~5m) → Entities (~2m) → API (~5m) → Data flow* (~5m) → High-level design (~10-15m) → Deep dives (~10m). <em>*optional</em></li>
+<li>Agree the top <strong>3 functional</strong> and only the <strong>3-5 non-functional</strong> requirements that matter; quantify them.</li>
+<li><strong>SAFE SCALE</strong> for NFRs: Scope, Availability, Fault tolerance, Endurance/durability, Scalability, Consistency/CAP, Access/compliance, Latency, Environment.</li>
+<li>Estimate only when the number changes a design decision.</li>
+<li>HLD: simplest complete system first, one requirement/endpoint at a time; narrate every state change.</li>
+<li>Deep dives: harden for bottlenecks, contention, consistency, recovery, scale, latency, security, cost.</li>
+</ul>
+</section><section class="s-step-by-step-questions"><h2 id="step-by-step-questions">Step-by-step questions</h2><ul>
+<li><strong>Requirements:</strong> primary actors, top three user journeys, scale, consistency, latency targets, durability, security, acceptable failure behavior.</li>
+<li><strong>Estimation:</strong> which number could invalidate the simple design?</li>
+<li><strong>Entities and API:</strong> the resources exchanged and persisted; derive APIs directly from the functional requirements.</li>
+<li><strong>High-level design:</strong> can every core request be traced through <code>Client → Gateway → Service → Cache/DB/Queue → Response</code>? Add only what each flow needs.</li>
+<li><strong>Deep dives:</strong> where will it break first? Pick 2-3 system-specific risks: inventory contention, GraphQL fan-out, courier matching, cache failure, DB hotspots, retry storms.</li>
+</ul>
+<p>Protocol choice: see <a href="api-protocols.html">REST vs GraphQL vs gRPC</a>.</p>
+<p>Formulas for the numbers: <a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a>.</p>
+</section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Estimate only when needed</td>
+<td>Saves time; calculations stay decision-oriented</td>
+<td>Capacity constraints missed if skipped blindly</td>
+</tr>
+<tr>
+<td>Simple HLD before optimization</td>
+<td>Complete answer; exposes real bottlenecks</td>
+<td>First design may be intentionally inefficient</td>
+</tr>
+<tr>
+<td>Strong consistency for inventory/payment</td>
+<td>No overselling, double booking, or conflicting money state</td>
+<td>Higher latency, lower availability during failures</td>
+</tr>
+<tr>
+<td>Queues for multi-step workflows</td>
+<td>Decoupling, spike absorption, retries</td>
+<td>Eventual consistency, duplicates, operational complexity</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Scope keeps expanding:</strong> freeze the top three functional requirements; move extras below the line.</li>
+<li><strong>Too many generic NFRs:</strong> scan SAFE SCALE, pick the relevant 3-5, attach measurable targets.</li>
+<li><strong>Time lost to arithmetic:</strong> state assumptions; estimate only where it changes partitioning, storage, or capacity.</li>
+<li><strong>Incomplete design from early complexity:</strong> finish one request path before queues, caches, replicas, sharding.</li>
+<li><strong>Duplicate order/payment on retry:</strong> idempotency key, unique constraint, atomic state transition, transactional outbox.</li>
+<li><strong>Partial failure in a workflow:</strong> persisted state machine or saga, retryable steps, compensating actions.</li>
+<li><strong>Two couriers get the same delivery:</strong> atomic conditional assignment, short lease, fencing token, idempotent acceptance.</li>
+<li><strong>Stale driver location:</strong> version every update, reject older writes, expire inactive locations, split current location from history.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Moody&#39;s (2026): inventory and pricing service - read-heavy, consistency vs availability, authorization, simultaneous purchases.</span></summary><div class="a"><p>GraphQL/REST for reads, authenticated mutations for price/stock, SQL transactions or conditional writes for inventory, Redis for hot reads, outbox/event stream to search and analytics. Consistency first for stock mutations.</p>
+</div></details><details class="q"><summary><span>Moody&#39;s (2026): the whole Redis cluster fails, or hundreds buy the same product at once?</span></summary><div class="a"><p>Fall back via a small bounded L1 cache to the DB with rate limiting and circuit breaking. Prevent overselling with an atomic conditional decrement or transaction, reservation expiry, and idempotent order creation.</p>
+</div></details><details class="q"><summary><span>Microsoft SDE2 (2026): Teams messaging - WebSockets vs long polling, 10K+ groups, partitioned history, ordering.</span></summary><div class="a"><p>WebSockets via connection gateways, partition by <code>conversation_id</code>, append-oriented store, per-conversation sequence numbers, reconnect from last acknowledged sequence.</p>
+</div></details><details class="q"><summary><span>Meta / Amazon: food delivery like Uber Eats at 100M DAU.</span></summary><div class="a"><p>REST for customer/restaurant APIs, event-driven order state machine, SQL for orders/payments, outbox + queue for notifications and dispatch, geo index for nearby couriers, WebSocket/SSE tracking.</p>
+</div></details><details class="q"><summary><span>Salesforce (2025): marketplace/property platform - no double booking, search &lt; 500 ms, global photos, bulk updates.</span></summary><div class="a"><p>Reserve with a short TTL, confirm after payment with an atomic condition, feed Elasticsearch via CDC/outbox, photos in object storage + CDN, bulk updates as idempotent async jobs.</p>
+</div></details><details class="q"><summary><span>Uber: driver location every 3 s for 100K trips + 30 days of history.</span></summary><div class="a"><p>Client-streaming gRPC or batched HTTP writes; append-heavy time-series/wide-column store partitioned by driver/trip + time bucket; TTL/tiering; separate geo index for latest locations only.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><span></span><a class="next" href="back-of-the-envelope-estimation.html"><small>Next</small>Back-of-the-Envelope Estimation</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#cheat-sheet">Cheat sheet</a><a href="#quick-revision">Quick Revision</a><a href="#step-by-step-questions">Step-by-step questions</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

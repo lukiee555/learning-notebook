@@ -1,0 +1,302 @@
+{
+ "title": "Consistency Models, ACID and PACELC",
+ "subtitle": "Similar words, different questions",
+ "aside": "Choose for each operation, not for the whole system.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "Four words people mix up",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Word",
+       "The question it answers"
+      ],
+      [
+       "CAP consistency",
+       "Does every read see the latest write?"
+      ],
+      [
+       "ACID consistency",
+       "Do transactions keep the data valid?"
+      ],
+      [
+       "Isolation",
+       "What can transactions running together see?"
+      ],
+      [
+       "Durability",
+       "Does committed data survive a crash?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "From strong to weak",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Model",
+       "Promise"
+      ],
+      [
+       "Linearizable",
+       "Reads see the latest finished write, in real time"
+      ],
+      [
+       "Sequential",
+       "One order for all, not tied to real time"
+      ],
+      [
+       "Causal",
+       "Cause is always seen before effect"
+      ],
+      [
+       "Session",
+       "You see your own writes and never go back"
+      ],
+      [
+       "Bounded staleness",
+       "Behind by at most a set time or version count"
+      ],
+      [
+       "Eventual",
+       "Copies agree at some point, no limit"
+      ]
+     ]
+    },
+    {
+     "text": "Stronger costs latency and availability."
+    }
+   ]
+  },
+  {
+   "title": "Session guarantees",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Name",
+       "Example"
+      ],
+      [
+       "Read your writes",
+       "You change your photo and see it at once"
+      ],
+      [
+       "Monotonic reads",
+       "A comment never disappears again"
+      ],
+      [
+       "Monotonic writes",
+       "Your edits apply in order"
+      ],
+      [
+       "Writes follow reads",
+       "Your reply comes after the post"
+      ]
+     ]
+    },
+    {
+     "text": "Done with a session or version token, or by staying on one replica."
+    }
+   ]
+  },
+  {
+   "title": "Linearizable or serializable?",
+   "span": 4,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Linearizable",
+        "tone": "blue",
+        "text": "One object, real-time order"
+       }
+      ],
+      [
+       {
+        "title": "Serializable",
+        "tone": "orange",
+        "text": "Whole transactions, some order"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "Both together = **strict serializable**."
+    },
+    {
+     "code": "write(x = 1) finishes\nread(x) → 1   valid\nread(x) → 0   not linearizable"
+    }
+   ]
+  },
+  {
+   "title": "PACELC",
+   "span": 3,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "Network split?",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "A or C",
+        "s": "available or consistent",
+        "tone": "red",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "L or C",
+        "s": "fast or consistent",
+        "tone": "blue",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "a",
+        "yes"
+       ],
+       [
+        "p",
+        "b",
+        "no"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "CAP covers only the first case."
+    }
+   ]
+  },
+  {
+   "title": "During a split",
+   "span": 4,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "CP",
+        "tone": "blue",
+        "points": [
+         "Reject what is unsafe",
+         "Minority side stops",
+         "Seats, balances"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "AP",
+        "tone": "green",
+        "points": [
+         "Keep serving",
+         "May be old, merge later",
+         "Likes, reviews"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What helps",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Tool",
+       "Gives"
+      ],
+      [
+       "Raft, Paxos",
+       "Linearizable writes"
+      ],
+      [
+       "R + W > N",
+       "Read and write sets overlap"
+      ],
+      [
+       "Version vectors",
+       "Finds conflicts"
+      ],
+      [
+       "CRDTs",
+       "Merges without conflict"
+      ],
+      [
+       "Session token",
+       "Read your writes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Common mistakes",
+   "span": 4,
+   "blocks": [
+    {
+     "crosses": [
+      "\"CAP consistency is the C in ACID\"",
+      "\"Pick any two, always\"",
+      "\"CAP availability means 99.99% uptime\"",
+      "\"This database is simply AP or CP\": it depends on settings and operation"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "How to decide",
+  "steps": [
+   [
+    "Replicated?",
+    "If not, CAP does not apply"
+   ],
+   [
+    "Name the rule",
+    "what must never break"
+   ],
+   [
+    "Weakest model that is safe",
+    "causal, session, eventual"
+   ],
+   [
+    "During a split",
+    "reject or continue"
+   ],
+   [
+    "No split",
+    "speed or consistency"
+   ]
+  ],
+  "inOrder": true
+ }
+}

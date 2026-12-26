@@ -1,0 +1,319 @@
+{
+ "title": "Load Balancer",
+ "subtitle": "One address in front, many healthy servers behind",
+ "aside": "Spreads traffic, skips broken servers, lets you add more.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "How it works",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "Clients",
+        "icon": "user",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "l": {
+        "t": "Load balancer",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Server 1",
+        "s": "OK",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "b": {
+        "t": "Server 2",
+        "s": "OK",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "d": {
+        "t": "Server 3",
+        "s": "down",
+        "tone": "red",
+        "icon": "server",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "l"
+       ],
+       [
+        "l",
+        "a"
+       ],
+       [
+        "l",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Health checks run all the time. Server 3 gets nothing until it is back."
+    }
+   ]
+  },
+  {
+   "title": "How it picks a server",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Method",
+       "How",
+       "Best for"
+      ],
+      [
+       "Round robin",
+       "One after another",
+       "Equal servers, short requests"
+      ],
+      [
+       "Weighted",
+       "Bigger servers get more",
+       "Mixed hardware"
+      ],
+      [
+       "Least connections",
+       "The least busy one",
+       "Long requests, WebSocket"
+      ],
+      [
+       "IP hash",
+       "Same client, same server",
+       "Sticky sessions without cookies"
+      ],
+      [
+       "Lowest latency",
+       "The fastest to answer",
+       "Several regions"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Layer 4 or 7",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Layer 4",
+       "Layer 7"
+      ],
+      [
+       "Sees",
+       "IP and port",
+       "URL, headers, cookies"
+      ],
+      [
+       "Speed",
+       "Faster",
+       "A little slower"
+      ],
+      [
+       "Can do",
+       "Forward TCP and UDP",
+       "Route by path, TLS, auth, rate limits"
+      ],
+      [
+       "Use for",
+       "Databases, games, huge traffic",
+       "Websites, APIs, microservices"
+      ],
+      [
+       "Examples",
+       "AWS NLB, HAProxy",
+       "AWS ALB, Nginx, Envoy"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Do not let it be the weak point",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "d": {
+        "t": "DNS",
+        "tone": "teal",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "Balancer 1",
+        "s": "active",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Balancer 2",
+        "s": "standby",
+        "tone": "yellow",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "s": {
+        "t": "Servers",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         3
+        ],
+        "w": 2
+       }
+      },
+      "edges": [
+       [
+        "d",
+        "a"
+       ],
+       [
+        "d",
+        "b",
+        "",
+        "dashed"
+       ],
+       [
+        "a",
+        "s"
+       ],
+       [
+        "b",
+        "s",
+        "",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Two or more. The second takes the address if the first fails."
+    }
+   ]
+  },
+  {
+   "title": "Kinds",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Kind",
+       "Example"
+      ],
+      [
+       "Cloud, managed",
+       "AWS ALB and NLB, Google, Azure"
+      ],
+      [
+       "Software",
+       "Nginx, HAProxy, Envoy, Traefik"
+      ],
+      [
+       "Hardware",
+       "F5, Citrix: big companies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Also useful for",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "TLS in one place",
+         "Deploy without downtime",
+         "Send a few users to a new version"
+        ]
+       }
+      ],
+      [
+       {
+        "checks": [
+         "Rate limits and DDoS defence",
+         "Sticky sessions, only if you must",
+         "Metrics: load, errors, latency"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which one?",
+  "steps": [
+   [
+    "HTTP, routing by path?",
+    "Layer 7"
+   ],
+   [
+    "Raw TCP, top speed?",
+    "Layer 4"
+   ],
+   [
+    "Long connections?",
+    "Least connections"
+   ],
+   [
+    "Mixed servers?",
+    "Weighted"
+   ],
+   [
+    "Many regions?",
+    "GeoDNS or global"
+   ]
+  ]
+ }
+}

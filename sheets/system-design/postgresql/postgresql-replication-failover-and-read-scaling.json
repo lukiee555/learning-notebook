@@ -1,0 +1,406 @@
+{
+ "title": "PostgreSQL Replication and Failover",
+ "subtitle": "More reads, and a copy ready to take over",
+ "aside": "Replicas are not backups. A bad DELETE is copied too.",
+ "icon": "db",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Who reads where",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "p": {
+        "t": "Primary",
+        "s": "writes",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "r": {
+        "t": "Replica 1",
+        "s": "reads",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "s": {
+        "t": "Replica 2",
+        "s": "reads",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "p",
+        "writes, fresh reads"
+       ],
+       [
+        "a",
+        "r",
+        "",
+        "dashed"
+       ],
+       [
+        "a",
+        "s",
+        "",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Feeds, search and reports can go to replicas."
+    }
+   ]
+  },
+  {
+   "title": "How a copy stays up to date",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Commit on primary",
+       "tone": "green"
+      },
+      {
+       "t": "WAL sent",
+       "s": "network",
+       "tone": "yellow"
+      },
+      {
+       "t": "WAL saved",
+       "s": "on the replica",
+       "tone": "orange"
+      },
+      {
+       "t": "WAL applied",
+       "s": "visible to reads",
+       "tone": "blue"
+      }
+     ]
+    },
+    {
+     "text": "The time from first to last is the **replication lag**."
+    },
+    {
+     "title": "Replication slots",
+     "tone": "red",
+     "text": "They keep WAL until a replica has read it. A stuck replica can fill the primary's disk: set max_slot_wal_keep_size."
+    }
+   ]
+  },
+  {
+   "title": "Async or sync",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Async (default)",
+       "Sync"
+      ],
+      [
+       "Commit waits for",
+       "Own disk only",
+       "A replica too"
+      ],
+      [
+       "Write speed",
+       "Fast",
+       "Slower: adds the network"
+      ],
+      [
+       "If the primary dies",
+       "Last commits may be lost",
+       "Committed data is on a replica"
+      ],
+      [
+       "If the replica dies",
+       "Writes continue",
+       "Writes wait, unless another can confirm"
+      ],
+      [
+       "Use for",
+       "Most apps",
+       "Money and critical data"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "synchronous_commit",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Value",
+       "Waits until the replica"
+      ],
+      [
+       "remote_write",
+       "Has received it"
+      ],
+      [
+       "on",
+       "Has saved it to disk"
+      ],
+      [
+       "remote_apply",
+       "Shows it to reads"
+      ]
+     ]
+    },
+    {
+     "text": "Only matters if synchronous_standby_names is set."
+    }
+   ]
+  },
+  {
+   "title": "Read your own write",
+   "span": 5,
+   "blocks": [
+    {
+     "numbered": [
+      "Read from the primary for a few seconds",
+      "Remember the commit position (LSN), pick a replica that has reached it",
+      "Wait for the replica",
+      "Always use the primary for critical reads"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Failover",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Detect",
+       "tone": "red"
+      },
+      {
+       "t": "Pick",
+       "s": "most up to date",
+       "tone": "yellow"
+      },
+      {
+       "t": "Fence",
+       "s": "stop the old one",
+       "tone": "orange"
+      },
+      {
+       "t": "Promote",
+       "tone": "green"
+      },
+      {
+       "t": "Reroute",
+       "tone": "blue"
+      },
+      {
+       "t": "Rebuild",
+       "s": "pg_rewind",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "text": "Without **fencing**, the old primary may return and accept writes: two primaries, different data. Tools such as Patroni do these steps."
+    }
+   ]
+  },
+  {
+   "title": "Backups and going back in time",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Base backup",
+       "tone": "blue",
+       "icon": "db"
+      },
+      {
+       "t": "+ WAL archive",
+       "tone": "yellow",
+       "icon": "doc"
+      },
+      {
+       "t": "Any moment",
+       "s": "restore",
+       "tone": "green",
+       "icon": "clock"
+      }
+     ]
+    },
+    {
+     "table": [
+      [
+       "Term",
+       "Question"
+      ],
+      [
+       "RPO",
+       "How much data may we lose?"
+      ],
+      [
+       "RTO",
+       "How long may it take?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connections",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App servers",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "PgBouncer",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "p": {
+        "t": "Primary",
+        "s": "write pool",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "r": {
+        "t": "Replicas",
+        "s": "read pool",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "p"
+       ],
+       [
+        "b",
+        "r"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Each PostgreSQL connection costs memory. A pool lets thousands of clients share a few."
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "You see",
+       "Do"
+      ],
+      [
+       "High lag",
+       "Old data on replicas",
+       "Check network, disk, long queries. Route critical reads to the primary"
+      ],
+      [
+       "Slot grows",
+       "Disk fills on the primary",
+       "Fix or drop the slot, limit its size"
+      ],
+      [
+       "Query cancelled on replica",
+       "Conflict with recovery",
+       "Retry, or use hot_standby_feedback with care"
+      ],
+      [
+       "Failover again and again",
+       "Roles keep changing",
+       "Longer health check, find the cause"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Decide",
+  "steps": [
+   [
+    "Many reads, old is OK?",
+    "Async replicas"
+   ],
+   [
+    "Must see own write?",
+    "Read the primary"
+   ],
+   [
+    "May not lose a commit?",
+    "Sync replica"
+   ],
+   [
+    "Someone deleted data?",
+    "Restore from backup"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "title": "Geospatial Indexes",
+ "subtitle": "Find restaurants within 5 km without checking every row",
+ "aside": "An index gives candidates. Always finish with the exact distance.",
+ "icon": "search",
+ "panels": [
+  {
+   "title": "Why two normal indexes fail",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "WHERE lat BETWEEN a AND b\n  AND lng BETWEEN c AND d"
+    },
+    {
+     "points": [
+      "Each index alone returns a long strip around the whole Earth",
+      "Joining two huge strips is slow",
+      "Close in latitude does not mean close on the map"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Find within 5 km",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Your place",
+       "s": "12.97, 77.59",
+       "tone": "blue",
+       "icon": "user"
+      },
+      {
+       "t": "Candidates",
+       "s": "cells or boxes",
+       "tone": "green",
+       "icon": "search"
+      },
+      {
+       "t": "Exact distance",
+       "s": "ST_DWithin, Haversine",
+       "tone": "yellow"
+      },
+      {
+       "t": "Filter and sort",
+       "s": "open now, nearest",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Millions of rows shrink to a few hundred",
+      "A square cell is not a circle, so the exact check matters"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Geohash",
+   "span": 4,
+   "blocks": [
+    {
+     "svg": "<svg viewBox=\"0 0 300 140\"><path d=\"M10 10v120M10 10h180\" stroke=\"#b9cfb4\"/><path d=\"M40 10v120M10 30h180\" stroke=\"#b9cfb4\"/><path d=\"M70 10v120M10 50h180\" stroke=\"#b9cfb4\"/><path d=\"M100 10v120M10 70h180\" stroke=\"#b9cfb4\"/><path d=\"M130 10v120M10 90h180\" stroke=\"#b9cfb4\"/><path d=\"M160 10v120M10 110h180\" stroke=\"#b9cfb4\"/><path d=\"M190 10v120M10 130h180\" stroke=\"#b9cfb4\"/><path d=\"M70 50h90v60h-90z\" fill=\"#4a8445\" fill-opacity=\".14\" stroke=\"#4a8445\" stroke-dasharray=\"4 3\"/><path d=\"M100 70h30v20h-30z\" fill=\"#4a8445\" fill-opacity=\".4\"/><circle cx=\"124\" cy=\"75\" r=\"4.5\" fill=\"#b04a40\"/><text x=\"205\" y=\"60\" font-size=\"13\" font-family=\"Menlo\" fill=\"#2a2520\">dr5ru6j</text><text x=\"205\" y=\"80\" font-size=\"13\" font-family=\"Menlo\" fill=\"#2a2520\">dr5ru6k</text></svg>"
+    },
+    {
+     "text": "A place becomes a short text. Longer text means a smaller cell."
+    },
+    {
+     "checks": [
+      "One normal index, easy to cache and shard"
+     ]
+    },
+    {
+     "crosses": [
+      "Close points can have different prefixes: read the neighbour cells too"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quadtree",
+   "span": 4,
+   "blocks": [
+    {
+     "svg": "<svg viewBox=\"0 0 300 140\"><path d=\"M70 8h160v124h-160zM150 8v124M70 70h160M190 8v62M150 39h80M190 70v62M150 101h80\" fill=\"none\" stroke=\"#3b6db3\" stroke-width=\"1.6\"/><g fill=\"#b04a40\"><circle cx=\"92\" cy=\"30\" r=\"4\"/><circle cx=\"112\" cy=\"54\" r=\"4\"/><circle cx=\"165\" cy=\"24\" r=\"4\"/><circle cx=\"205\" cy=\"28\" r=\"4\"/><circle cx=\"172\" cy=\"90\" r=\"4\"/><circle cx=\"182\" cy=\"112\" r=\"4\"/><circle cx=\"208\" cy=\"88\" r=\"4\"/><circle cx=\"120\" cy=\"112\" r=\"4\"/></g></svg>"
+    },
+    {
+     "text": "A busy square splits into four, again and again."
+    },
+    {
+     "checks": [
+      "Fits crowded cities and empty land"
+     ]
+    },
+    {
+     "crosses": [
+      "Deep in hot areas, moving points cause splits"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "R-tree",
+   "span": 4,
+   "blocks": [
+    {
+     "svg": "<svg viewBox=\"0 0 300 140\"><path d=\"M60 8h180v124h-180z\" fill=\"none\" stroke=\"#6b55a3\" stroke-width=\"1.6\"/><path d=\"M70 18h84v52h-84z\" fill=\"#b04a40\" fill-opacity=\".08\" stroke=\"#b04a40\" stroke-width=\"1.6\"/><path d=\"M126 54h104v66h-104z\" fill=\"#4a8445\" fill-opacity=\".08\" stroke=\"#4a8445\" stroke-width=\"1.6\"/><path d=\"M78 82h42v42h-42z\" fill=\"#3b6db3\" fill-opacity=\".08\" stroke=\"#3b6db3\" stroke-width=\"1.6\"/><g fill=\"#2a2520\"><circle cx=\"88\" cy=\"36\" r=\"4\"/><circle cx=\"118\" cy=\"46\" r=\"4\"/><circle cx=\"150\" cy=\"80\" r=\"4\"/><circle cx=\"206\" cy=\"98\" r=\"4\"/><circle cx=\"98\" cy=\"102\" r=\"4\"/></g></svg>"
+    },
+    {
+     "text": "Boxes inside boxes. Skip any box that does not touch the search area."
+    },
+    {
+     "checks": [
+      "Points, routes, areas. PostGIS uses it through GiST"
+     ]
+    },
+    {
+     "crosses": [
+      "Overlapping boxes mean more branches to read"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Choose",
+  "steps": [
+   [
+    "Simple, easy to shard?",
+    "Geohash or H3"
+   ],
+   [
+    "Very uneven crowds?",
+    "Quadtree"
+   ],
+   [
+    "Shapes and routes?",
+    "R-tree, PostGIS"
+   ],
+   [
+    "Always",
+    "Check neighbours and exact distance"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "title": "Index Patterns",
+ "subtitle": "Start from the query, keep indexes few, prove it with the plan",
+ "aside": "Every index speeds up some reads and slows down every write.",
+ "icon": "search",
+ "panels": [
+  {
+   "title": "From query to index",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Filter",
+       "s": "tenant_id = ?",
+       "tone": "green"
+      },
+      {
+       "t": "Range",
+       "s": "created_at < ?",
+       "tone": "yellow"
+      },
+      {
+       "t": "Order",
+       "s": "created_at DESC",
+       "tone": "purple"
+      },
+      {
+       "t": "Output",
+       "s": "post_id, status, total",
+       "tone": "teal"
+      }
+     ]
+    },
+    {
+     "code": "CREATE INDEX idx_feed ON posts (tenant_id, created_at DESC) INCLUDE (post_id, status, total);"
+    }
+   ]
+  },
+  {
+   "title": "Column order matters",
+   "span": 7,
+   "blocks": [
+    {
+     "code": "index on posts (user_id, created_at DESC)"
+    },
+    {
+     "table": [
+      [
+       "Query",
+       "Uses it?"
+      ],
+      [
+       "WHERE user_id = 7 ORDER BY created_at DESC",
+       "Yes, no sort needed"
+      ],
+      [
+       "WHERE user_id = 7 AND created_at < ?",
+       "Yes"
+      ],
+      [
+       "WHERE created_at = ?",
+       "Usually not: the first column is missing"
+      ]
+     ]
+    },
+    {
+     "text": "The other order, (created_at, user_id), is bad for one user's feed."
+    }
+   ]
+  },
+  {
+   "title": "Sorted like a phone book",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "user_id",
+       "created_at"
+      ],
+      [
+       "7",
+       "2026-10-11"
+      ],
+      [
+       "7",
+       "2026-10-10"
+      ],
+      [
+       "7",
+       "2026-10-08"
+      ],
+      [
+       "9",
+       "2026-10-11"
+      ]
+     ]
+    },
+    {
+     "text": "All rows of user 7 sit together, newest first."
+    }
+   ]
+  },
+  {
+   "title": "Two indexes, one, or covering?",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Kind",
+       "Good",
+       "Cost"
+      ],
+      [
+       "Separate (A), (B)",
+       "Works for A or B alone",
+       "Reads two indexes, order is lost"
+      ],
+      [
+       "Composite (A, B)",
+       "Best for A and B together",
+       "Little help for B alone"
+      ],
+      [
+       "Covering + INCLUDE",
+       "Answers from the index alone",
+       "Bigger index, slower writes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keep it small",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Trick",
+       "Example"
+      ],
+      [
+       "Partial",
+       "WHERE status = 'OPEN'"
+      ],
+      [
+       "Expression",
+       "lower(email)"
+      ],
+      [
+       "Short keys",
+       "bigint, not long text"
+      ],
+      [
+       "Clean up",
+       "ANALYZE, VACUUM, drop unused"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "EXPLAIN checklist",
+  "steps": [
+   [
+    "Scan type?",
+    "Index or full scan"
+   ],
+   [
+    "Estimate against real rows?",
+    "Update statistics"
+   ],
+   [
+    "Is there a sort?",
+    "Fix column order"
+   ],
+   [
+    "Many heap fetches?",
+    "Covering index"
+   ],
+   [
+    "Index never used?",
+    "Drop it"
+   ]
+  ]
+ }
+}

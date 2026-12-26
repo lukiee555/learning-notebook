@@ -1,0 +1,284 @@
+{
+ "title": "Shard Key and Strategy",
+ "subtitle": "Which field splits the data, and how it is assigned",
+ "aside": "The key decides almost everything. Changing it later means moving all data.",
+ "icon": "db",
+ "tall": true,
+ "steps": [
+  "Common reads and writes",
+  "Pick the key",
+  "Check for skew",
+  "Pick the strategy",
+  "Plan hot keys and growth"
+ ],
+ "panels": [
+  {
+   "title": "A good key",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Many different values",
+      "Data and traffic are even",
+      "Common reads need one shard",
+      "Things saved together stay together",
+      "Never changes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Good or bad?",
+   "span": 4,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Good",
+        "tone": "green",
+        "points": [
+         "user_id",
+         "tenant_id",
+         "order_id",
+         "user_id + month"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Bad",
+        "tone": "red",
+        "points": [
+         "is_premium",
+         "country",
+         "created_at",
+         "status"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "text": "Bad: too few values, uneven, or all new rows on one shard."
+    }
+   ]
+  },
+  {
+   "title": "Even data, uneven traffic",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Requests",
+     "bars": [
+      [
+       "Shard 1",
+       100,
+       "10,000",
+       "red"
+      ],
+      [
+       "Shard 2",
+       2,
+       "10"
+      ],
+      [
+       "Shard 3",
+       2,
+       "10"
+      ],
+      [
+       "Shard 4",
+       2,
+       "10"
+      ]
+     ]
+    },
+    {
+     "text": "All four store 25M rows. One famous user lives on shard 1. Use a cache or a shard of its own."
+    }
+   ]
+  },
+  {
+   "title": "Range",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "1 to 1M",
+       "s": "shard 1"
+      },
+      {
+       "t": "1M to 2M",
+       "s": "shard 2",
+       "tone": "green"
+      },
+      {
+       "t": "2M to 3M",
+       "s": "shard 3",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Ranges are fast"
+     ]
+    },
+    {
+     "crosses": [
+      "New IDs all go to the last shard"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hash + buckets",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "user_id",
+      {
+       "t": "hash % 1024",
+       "tone": "yellow"
+      },
+      {
+       "t": "bucket",
+       "tone": "orange"
+      },
+      {
+       "t": "shard",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Even, simple"
+     ]
+    },
+    {
+     "crosses": [
+      "Ranges must ask all shards"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Directory",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "tenant 7",
+       "tone": "blue"
+      },
+      {
+       "t": "Map",
+       "s": "lookup",
+       "tone": "yellow"
+      },
+      {
+       "t": "shard 3",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Put any customer anywhere"
+     ]
+    },
+    {
+     "crosses": [
+      "The map must always be up"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why buckets?",
+   "span": 7,
+   "blocks": [
+    {
+     "title": "Keys that move when you go from 4 to 5 shards",
+     "bars": [
+      [
+       "hash % shards",
+       80,
+       "80%",
+       "red"
+      ],
+      [
+       "Buckets",
+       20,
+       "20%",
+       "green"
+      ]
+     ]
+    },
+    {
+     "text": "Keys always stay in the same bucket. Only some buckets get a new shard."
+    }
+   ]
+  },
+  {
+   "title": "Special cases",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Split by",
+       "Watch out"
+      ],
+      [
+       "Customer",
+       "One can outgrow a shard"
+      ],
+      [
+       "Region",
+       "Uneven, travel and cross-region reads"
+      ],
+      [
+       "Time",
+       "The newest part is hot"
+      ],
+      [
+       "Two fields",
+       "tenant_id + hash(user_id): harder routing"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Match",
+  "steps": [
+   [
+    "Find by ID, even load?",
+    "Hash with buckets"
+   ],
+   [
+    "Ranges?",
+    "Range"
+   ],
+   [
+    "Big customers?",
+    "Directory"
+   ],
+   [
+    "Data must stay in a country?",
+    "Region"
+   ],
+   [
+    "Logs?",
+    "Time plus hash"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "title": "gRPC Example: Ride Dispatch",
+ "subtitle": "Fast typed calls and streams between your own services",
+ "aside": "Best inside your system. Apps outside usually talk to an edge service.",
+ "icon": "bolt",
+ "tall": true,
+ "steps": [
+  {
+   "t": "Requirements",
+   "s": "5 min"
+  },
+  {
+   "t": "Entities",
+   "s": "2 min"
+  },
+  {
+   "t": "API",
+   "s": "5 min"
+  },
+  {
+   "t": "Data flow",
+   "s": "optional"
+  },
+  {
+   "t": "High-level design",
+   "s": "10 to 15 min"
+  },
+  {
+   "t": "Deep dives",
+   "s": "10 min"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Must do",
+     "numbered": [
+      "Receive driver locations all the time",
+      "Match a rider with a nearby driver",
+      "Offer, accept, and stream the trip"
+     ]
+    },
+    {
+     "title": "Must be",
+     "points": [
+      "Millions of drivers online, busy city centers",
+      "Match p99 under 1 s, events within 2 s",
+      "A driver has only one trip at a time",
+      "A location may be a little old"
+     ]
+    },
+    {
+     "title": "Out of scope",
+     "tone": "yellow",
+     "text": "Pricing, maps, payments"
+    }
+   ]
+  },
+  {
+   "title": "Service",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "service DispatchService {\n  rpc RequestRide(RideRequest)\n      returns (RideAssignment);\n  rpc UpdateLocation(stream Location)\n      returns (UpdateAck);\n  rpc WatchRide(WatchRequest)\n      returns (stream RideEvent);\n  rpc AcceptRide(AcceptRequest)\n      returns (AcceptResponse);\n}"
+    },
+    {
+     "title": "Every call",
+     "tone": "red",
+     "text": "Needs a deadline and mTLS. Retry only if it is safe to repeat, or has a request_id."
+    }
+   ]
+  },
+  {
+   "title": "Matching flow",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Driver streams location",
+      {
+       "t": "Update the map cell",
+       "tone": "teal"
+      },
+      {
+       "t": "Rider asks for a ride",
+       "tone": "blue"
+      },
+      {
+       "t": "Rank nearby drivers",
+       "tone": "yellow"
+      },
+      {
+       "t": "Short lease on one driver",
+       "tone": "orange"
+      },
+      {
+       "t": "Accept: save. Timeout: release",
+       "tone": "green"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "High-level design",
+   "span": 12,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "Rider, driver apps",
+        "s": "REST or WebSocket",
+        "icon": "phone",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "e": {
+        "t": "Edge service",
+        "s": "auth, routing",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "Dispatch API",
+        "s": "gRPC, deadlines",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "l": {
+        "t": "Location service",
+        "s": "client stream",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "m": {
+        "t": "Matching",
+        "s": "nearest, ranked",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "t": {
+        "t": "Trip service",
+        "s": "trip state",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         4,
+         2
+        ]
+       },
+       "w": {
+        "t": "Event gateway",
+        "s": "server stream",
+        "tone": "green",
+        "icon": "bolt",
+        "at": [
+         5,
+         2
+        ]
+       },
+       "g": {
+        "t": "Map index",
+        "s": "in memory, by cell",
+        "tone": "orange",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "s": {
+        "t": "Driver leases",
+        "s": "one winner",
+        "tone": "orange",
+        "icon": "lock",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "d": {
+        "t": "Trip DB",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         3
+        ]
+       },
+       "k": {
+        "t": "Event bus",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         5,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "e"
+       ],
+       [
+        "e",
+        "a"
+       ],
+       [
+        "a",
+        "l"
+       ],
+       [
+        "a",
+        "m"
+       ],
+       [
+        "a",
+        "t"
+       ],
+       [
+        "a",
+        "w"
+       ],
+       [
+        "l",
+        "g"
+       ],
+       [
+        "m",
+        "g"
+       ],
+       [
+        "m",
+        "s"
+       ],
+       [
+        "t",
+        "d"
+       ],
+       [
+        "t",
+        "k"
+       ],
+       [
+        "k",
+        "w"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Deep dives",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Topic",
+       "Answer"
+      ],
+      [
+       "Busy areas",
+       "Cells (H3 or geohash), look at neighbours, split hot cells"
+      ],
+      [
+       "Two riders, one driver",
+       "Conditional write, lease, fencing token"
+      ],
+      [
+       "Streams",
+       "Flow control, heartbeat, resume after a break"
+      ],
+      [
+       "Slow service",
+       "Deadlines, retry budget, circuit breaker"
+      ],
+      [
+       "Changing messages",
+       "Never reuse a field number, only add fields"
+      ],
+      [
+       "Region fails",
+       "Match locally, copy trips, accept older locations"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Say out loud",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Keep matching inside one region",
+      "Assignment is strict, location is not",
+      "Every call has a deadline and a retry plan",
+      "Plan for slow readers before you promise streams"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "gRPC fits when",
+  "steps": [
+   [
+    "Service to service?",
+    "Yes"
+   ],
+   [
+    "High volume or streams?",
+    "Yes"
+   ],
+   [
+    "Browser client?",
+    "REST or gRPC-Web at the edge"
+   ],
+   [
+    "Public API?",
+    "REST is easier to use"
+   ]
+  ]
+ }
+}

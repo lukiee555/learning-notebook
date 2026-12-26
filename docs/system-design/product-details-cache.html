@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Details Cache · System Design</title>
+<meta name="description" content="Applying everything to a 50K read-QPS product page: requirements, estimation, per-field policy, and read/write/outage flows.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details open><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html" aria-current="page">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / Design Questions</p><h1>Product Details Cache</h1><p>Applying everything to a 50K read-QPS product page: requirements, estimation, per-field policy, and read/write/outage flows.</p><p class="chips"><span>Requirements</span><span>Estimation</span><span>Per-field TTL</span><span>Single-flight</span><span>Outbox invalidation</span></p><p class="meta">Added 13 Oct 2026</p></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li>Different fields, different freshness: metadata 10 min, price 30-60 s, browse stock 2-5 s, checkout = source.</li>
+<li>50K QPS, 80% cacheable, 95% hits → origin still sees <strong>12K QPS</strong>; size the DB for that plus failure headroom.</li>
+<li>10M keys × 2.2 KB × RF 2 ÷ 70% ≈ 63 GB → provision ~80 GB.</li>
+<li>Read: L1 → L2 → single-flight → DB → CAS fill with version + jittered TTL.</li>
+<li>Write: DB + outbox in one transaction → versioned invalidation → return version token.</li>
+</ul>
+</section><section class="s-requirements-decisions"><h2 id="requirements-decisions">Requirements → decisions</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Answer</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Peak reads / writes?</td>
+<td>50K / 500 QPS (100:1)</td>
+<td>Shared L2, optional L1; cache-aside</td>
+</tr>
+<tr>
+<td>Latency?</td>
+<td>Page p99 &lt; 50 ms; cache &lt; 5 ms</td>
+<td>In-region L2, compact values</td>
+</tr>
+<tr>
+<td>One TTL for all fields?</td>
+<td>No</td>
+<td>Separate metadata, price, stock, recs keys</td>
+</tr>
+<tr>
+<td>Seller read-after-write?</td>
+<td>Yes</td>
+<td>Session bypass or min-version token</td>
+</tr>
+<tr>
+<td>Traffic skew?</td>
+<td>Flash sale 1,000×</td>
+<td>L1, hot-key replication, single-flight, CDN</td>
+</tr>
+<tr>
+<td>Cache loss?</td>
+<td>Degrade OK, DB overload not</td>
+<td>Bounded fallback, stale, shedding</td>
+</tr>
+<tr>
+<td>Multi-region?</td>
+<td>Local reads, home-region writes</td>
+<td>Regional caches, versioned async invalidation</td>
+</tr>
+<tr>
+<td>Personalized fields?</td>
+<td>Some</td>
+<td>Scope in key or don&#39;t share</td>
+</tr>
+<tr>
+<td>Invalid IDs common?</td>
+<td>Yes</td>
+<td>Short negative cache + Bloom filter</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-estimation"><h2 id="estimation">Estimation</h2><pre tabindex="0"><code>cacheable = 50,000 × 0.80        = 40,000 QPS
+hits      = 40,000 × 0.95        = 38,000 QPS
+misses    = 40,000 × 0.05        =  2,000 QPS
+origin    = 10,000 + 2,000       = 12,000 QPS  (76% offload)
+
+latency (cacheable) = 0.95×2 + 0.05×(2+40+3) ≈ 4.15 ms
+latency (overall)   = 0.80×4.15 + 0.20×40    ≈ 11.3 ms  (average, not p99)
+
+memory  = 10M × 2.2 KB ≈ 22 GB → ×2 RF ≈ 44 GB → ÷0.70 ≈ 63 GB → ~80 GB
+egress  = 38,000 × 2 KB ≈ 76 MB/s
+expiry  = 10M ÷ 3,600 s ≈ 2,778/s (1 h TTL) → jitter + bounded refresh</code></pre></section><section class="s-design-and-flows"><h2 id="design-and-flows">Design and flows</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Strategy</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Metadata</td>
+<td>Cache-aside, invalidate on edit</td>
+<td>10 min + jitter</td>
+</tr>
+<tr>
+<td>Regional price</td>
+<td>Cache-aside/SWR, versioned CDC</td>
+<td>30-60 s</td>
+</tr>
+<tr>
+<td>Browse inventory</td>
+<td>Cache-aside</td>
+<td>2-5 s</td>
+</tr>
+<tr>
+<td>Checkout inventory</td>
+<td>Bypass / validate at source</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Recommendations</td>
+<td>SWR / refresh-ahead, cache IDs</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>Not found</td>
+<td>Negative cache, invalidate on create</td>
+<td>15-60 s</td>
+</tr>
+</tbody></table>
+</div><pre tabindex="0"><code>getProduct(key, minVersion):
+  v = L1.get(key); if usable(v, minVersion): return v
+  v = L2.get(key); if usable(v, minVersion): L1.put(v); return v
+  return singleFlight(key, () =&gt;
+    v = L2.get(key)                       // double-check
+    if usable(v, minVersion): return v
+    row = db.read(key)
+    L2.compareAndSetIfNewer(key, envelope(row, row.version), jitteredTTL)
+    L1.put(key, ..., shortTTL)
+    return row)</code></pre><ul>
+<li><strong>Write:</strong> validate + idempotency key → one transaction: row + outbox with new version → commit → return version → publisher sends at least once → consumers invalidate L2 and broadcast L1 → dedupe by event ID/version → retry, DLQ, alert. TTL is the final safety net.</li>
+<li><strong>APIs:</strong> <code>GET /v1/products/{id}?region&amp;storeId&amp;locale</code>, <code>PATCH /v1/products/{id}</code>; cache API: <code>get</code>, <code>multiGet</code>, <code>set(value, ttl, version)</code>, <code>delete</code>, CAS.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Microsoft Senior SE (Mar 2026): LRU with TTL, made concurrent.</span></summary><div class="a"><p>HashMap + doubly linked list for O(1) LRU; min-heap/timing wheel or lazy expiry for TTL; sharded/striped locks with atomic list moves.</p>
+</div></details><details class="q"><summary><span>Walmart (Dec 2024): LLD a modular, scalable cache.</span></summary><div class="a"><p><code>Cache&lt;K,V&gt;</code>, <code>Storage</code>, <code>EvictionPolicy</code>, <code>Clock</code>, optional <code>Loader</code>; inject LRU/LFU/FIFO. HashMap + DLL for O(1) LRU; sync, TTL, size limits, tests.</p>
+</div></details><details class="q"><summary><span>Amazon: cache latest value per key with timestamped history; nearest-timestamp lookup.</span></summary><div class="a"><p>Per key, an ordered map by timestamp; O(log n) out-of-order insert; floor/ceiling lookup and choose nearest; define ties, retention, memory bounds, locking.</p>
+</div></details><details class="q"><summary><span>How do you guarantee fresh inventory at checkout?</span></summary><div class="a"><p>Don&#39;t use the browse cache; validate/reserve against the authoritative inventory with idempotency and concurrency control.</p>
+</div></details><details class="q"><summary><span>Should the cache be a REST service?</span></summary><div class="a"><p>Usually a native client or thin library; a proxy can centralize routing, but a REST wrapper adds hops and serialization. Namespaces prevent collisions.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="ticket-booking.html"><small>Previous</small>Ticket Booking: CAP per Feature</a><a class="next" href="sharding-a-social-platform.html"><small>Next</small>Sharding a Social Platform</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#requirements-decisions">Requirements → decisions</a><a href="#estimation">Estimation</a><a href="#design-and-flows">Design and flows</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

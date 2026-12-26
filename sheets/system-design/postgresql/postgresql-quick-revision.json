@@ -1,0 +1,333 @@
+{
+ "title": "PostgreSQL",
+ "subtitle": "The default database for most system designs",
+ "aside": "A strong first choice until a requirement proves otherwise.",
+ "icon": "db",
+ "tall": true,
+ "steps": [
+  {
+   "t": "Relations?",
+   "s": "is it a fit"
+  },
+  "Tables and rules",
+  "Speed up queries",
+  "Choose isolation",
+  "Scale reads",
+  {
+   "t": "Beyond one node",
+   "s": "only if measured"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Why choose it",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Joins and foreign keys",
+      "Transactions over many rows",
+      "SQL plus JSONB, arrays, text search"
+     ]
+    },
+    {
+     "title": "Example",
+     "tone": "blue",
+     "text": "Create a chat and add both people: both happen, or neither."
+    }
+   ]
+  },
+  {
+   "title": "A write, step by step",
+   "span": 8,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "App",
+       "icon": "server"
+      },
+      {
+       "t": "PgBouncer",
+       "s": "shares connections",
+       "tone": "yellow"
+      },
+      {
+       "t": "Primary",
+       "s": "new row version",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "WAL",
+       "s": "log on disk",
+       "tone": "orange",
+       "icon": "doc"
+      },
+      {
+       "t": "Replicas",
+       "s": "read only",
+       "tone": "purple",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "points": [
+      "**WAL:** the log is saved first, so a commit survives a crash",
+      "**MVCC:** a write makes a new row version, so readers never wait for writers",
+      "**VACUUM** removes old versions later"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Indexes",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Type",
+       "For"
+      ],
+      [
+       "B-tree",
+       "Equal, range, sort"
+      ],
+      [
+       "GIN",
+       "Text, JSONB"
+      ],
+      [
+       "GiST",
+       "Places"
+      ],
+      [
+       "BRIN",
+       "Huge, time-ordered"
+      ],
+      [
+       "Partial",
+       "Some rows only"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Isolation",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Level",
+       "You get"
+      ],
+      [
+       "Read Committed",
+       "Each statement sees fresh data. Default"
+      ],
+      [
+       "Repeatable Read",
+       "One snapshot for the whole transaction"
+      ],
+      [
+       "Serializable",
+       "As if one after another. Retry on error 40001"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Locks",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "**SELECT ... FOR UPDATE:** lock the row, others wait",
+      "**Version column:** update only if unchanged",
+      "**ON CONFLICT:** safe insert when two arrive",
+      "Keep transactions short"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Replication",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "Primary",
+        "s": "all writes, fresh reads",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "Replica",
+        "s": "reads",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Replica",
+        "s": "reads",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "a"
+       ],
+       [
+        "p",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "table": [
+      [
+       "Async (default)",
+       "Sync"
+      ],
+      [
+       "Fast, may lose the last writes",
+       "Safer, slower, needs the copy up"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grow in this order",
+   "span": 7,
+   "blocks": [
+    {
+     "numbered": [
+      "Good tables and rules",
+      "Find slow queries, add the right index",
+      "Bigger machine, connection pool",
+      "Replicas for reads, Redis for hot data",
+      "Partition very large tables",
+      "Shard, only when one primary cannot take the writes"
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "Replicas scale reads, never writes."
+    }
+   ]
+  },
+  {
+   "title": "When something else fits better",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Need",
+       "Use"
+      ],
+      [
+       "Simple keys at huge scale",
+       "DynamoDB, Cassandra"
+      ],
+      [
+       "Writes in many regions",
+       "Spanner, CockroachDB"
+      ],
+      [
+       "Ranked text search",
+       "Elasticsearch"
+      ],
+      [
+       "Large analytics",
+       "BigQuery, Snowflake"
+      ],
+      [
+       "Images and video",
+       "S3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Failures",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "Too many connections",
+       "PgBouncer"
+      ],
+      [
+       "Old reads after a write",
+       "Read from the primary"
+      ],
+      [
+       "Deadlock",
+       "Lock rows in the same order"
+      ],
+      [
+       "Primary dies",
+       "Promote a replica, fence the old one"
+      ],
+      [
+       "Backup never tested",
+       "Restore it regularly"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Say this",
+  "steps": [
+   [
+    "Related data, transactions?",
+    "PostgreSQL"
+   ],
+   [
+    "Slow?",
+    "Index, then cache, then replicas"
+   ],
+   [
+    "Too many writes?",
+    "Shard, after measuring"
+   ],
+   [
+    "Search, analytics, files?",
+    "Add a system for that"
+   ]
+  ]
+ }
+}

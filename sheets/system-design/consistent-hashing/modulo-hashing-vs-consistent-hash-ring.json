@@ -1,0 +1,241 @@
+{
+ "title": "hash % N or a Ring?",
+ "subtitle": "What happens when a cluster grows from 10 to 11 nodes",
+ "aside": "About 91% of keys move with modulo, about 9% with a ring.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "Modulo",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "owner = hash(key) % nodes"
+    },
+    {
+     "table": [
+      [
+       "Key",
+       "% 10",
+       "% 11",
+       "Same?"
+      ],
+      [
+       "K1 (57)",
+       "7",
+       "2",
+       "No"
+      ],
+      [
+       "K2 (3)",
+       "3",
+       "3",
+       "Yes"
+      ],
+      [
+       "K3 (59)",
+       "9",
+       "4",
+       "No"
+      ],
+      [
+       "K4 (60)",
+       "0",
+       "5",
+       "No"
+      ],
+      [
+       "K5 (95)",
+       "5",
+       "7",
+       "No"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keys that move, 10 to 11 nodes",
+   "span": 4,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Modulo",
+       91,
+       "91%",
+       "red"
+      ],
+      [
+       "Ring",
+       9,
+       "9%",
+       "green"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "1 billion keys, 1 KB each",
+       "Moves"
+      ],
+      [
+       "Modulo",
+       "909M keys, 909 GB"
+      ],
+      [
+       "Ring",
+       "91M keys, 91 GB"
+      ]
+     ]
+    },
+    {
+     "text": "Modulo: N/(N+1) move. Ring: 1/(N+1)."
+    }
+   ]
+  },
+  {
+   "title": "Ring lookup",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 15,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 110,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 195,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 255,
+        "tone": "purple"
+       },
+       {
+        "t": "E",
+        "deg": 320,
+        "tone": "red"
+       }
+      ],
+      "keys": [
+       {
+        "t": "K2",
+        "deg": 150
+       }
+      ]
+     }
+    },
+    {
+     "text": "**K2** is after B, so **C** owns it. Past the last node, wrap to the first."
+    }
+   ]
+  },
+  {
+   "title": "Damage when nodes change",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Modulo",
+       "Ring"
+      ],
+      [
+       "Cache hits",
+       "Collapse everywhere",
+       "Drop only for moved ranges"
+      ],
+      [
+       "Database load",
+       "Huge jump",
+       "Small, limited jump"
+      ],
+      [
+       "Network",
+       "Most data moves",
+       "A fair share moves"
+      ],
+      [
+       "Going back",
+       "Hard",
+       "Publish the old map"
+      ],
+      [
+       "Clients",
+       "Every mapping differs",
+       "Few differ"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Other options",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Method",
+       "Best for",
+       "Cost"
+      ],
+      [
+       "Hash slots",
+       "Clear control, as in Redis Cluster",
+       "A slot map to manage"
+      ],
+      [
+       "Rendezvous",
+       "Few nodes, easy top-K copies",
+       "Scores every node"
+      ],
+      [
+       "Jump hash",
+       "Fast and tiny",
+       "Nodes can only be added or removed at the end"
+      ],
+      [
+       "Directory",
+       "Special rules per customer",
+       "A critical extra service"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Choose",
+  "steps": [
+   [
+    "Node count never changes?",
+    "Modulo is fine"
+   ],
+   [
+    "Nodes change?",
+    "Ring, slots or rendezvous"
+   ],
+   [
+    "Related data together?",
+    "Choose the key first"
+   ],
+   [
+    "Must stay up?",
+    "Copies are a separate job"
+   ]
+  ]
+ }
+}

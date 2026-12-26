@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" style="--track:#4f8a3a;--track-dark:#64a04f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimisation · Frontend System Design</title>
+<meta name="description" content="The ten optimisations behind a fast, smooth photo-sharing feed - the &quot;O&quot; in RADIO, worked through on an Instagram-like app.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">Frontend System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>4</b></a><details><summary>Interview Method<b>3</b></summary><a href="radio-framework.html">RADIO Framework</a><a href="frontend-hld-approach.html">Approach to Front-End High-Level Design</a><a href="important-questions.html">Important Questions</a></details><details open><summary>Performance<b>1</b></summary><a href="optimisation.html" aria-current="page">Optimisation</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../frontend/index.html">Frontend System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">Frontend System Design</a> / Performance</p><h1>Optimisation</h1><p>The ten optimisations behind a fast, smooth photo-sharing feed - the &quot;O&quot; in RADIO, worked through on an Instagram-like app.</p><p class="chips"><span>Trigger: Observer</span><span>Data: Cursor</span><span>DOM: Virtualization</span><span>UX: Optimistic UI</span></p><p class="meta">Added 9 Oct 2026</p></div><section class="s-visual"><h2 id="visual">Visual</h2><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/frontend/performance/optimisation-cheat-sheet.webp" aria-label="Open image full size"><img src="../media/frontend/performance/optimisation-cheat-sheet.webp" alt="Front-end optimisation cheat sheet for an Instagram-like photo feed. Nine panels, each with benefits, trade-offs and a code snippet: 1 SSR, 2 lazy loading, 3 infinite scroll with Intersection Observer, 4 virtualization, 5 code splitting, 6 loading shimmers, 7 preserve feed state, 8 Web Workers, 9 optimistic updates. Footer shows the combined feed flow, key metrics (LCP, INP, CLS, bundle size, API latency, memory, dropped frames) and quick interview reminders." loading="lazy" decoding="async"></button><figcaption>Nine optimisations with benefits, trade-offs, code, the combined feed flow and key metrics.</figcaption></figure></div></section><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><p><strong>Core idea:</strong> measure first (LCP, INP, CLS), then pick the optimisation that fixes the bottleneck. Observer decides <em>when</em> to fetch, cursor decides <em>which</em> posts, virtualization decides <em>how many</em> are mounted.</p>
+<ul>
+<li><strong>SSR</strong> — initial HTML from the server for faster first paint and public-page SEO; costs server time and hydration.</li>
+<li><strong>Lazy loading + code splitting</strong> — defer offscreen media and rarely used JS; never lazy-load the LCP image.</li>
+<li><strong>Infinite scroll + Intersection Observer</strong> — a bottom sentinel entering the viewport triggers the next page.</li>
+<li><strong>Cursor pagination</strong> — seek after a stable <code>(createdAt, id)</code> instead of shifting offsets.</li>
+<li><strong>Virtualization</strong> — mount only visible posts plus overscan; fetched data ≠ mounted DOM.</li>
+<li><strong>Skeletons + preserved state</strong> — reserve media dimensions; restore cached pages and scroll anchor on back.</li>
+<li><strong>Web Workers + optimistic UI</strong> — move heavy CPU work off the main thread; show likes instantly, then reconcile or roll back.</li>
+</ul>
+</section><section class="s-key-ideas"><h2 id="key-ideas">Key ideas</h2><h3>Context: feed requirements and metrics</h3>
+<ul>
+<li><strong>Functional:</strong> feed listing, pagination, images/videos, likes/comments, post creation, back navigation.</li>
+<li><strong>Non-functional:</strong> smooth scrolling, low bandwidth, responsive interaction, accessibility, security, public-page SEO, offline tolerance.</li>
+<li><strong>Measure:</strong> LCP (initial content), INP (interaction), CLS (layout stability), long tasks, memory, API latency, dropped frames.</li>
+</ul>
+<h3>Where each optimisation lives</h3>
+<pre tabindex="0"><code>FeedPage
+├── FeedHeader / Stories
+├── FeedList (virtualizer)
+│   ├── PostCard
+│   │   ├── UserDetails
+│   │   ├── PostMedia (responsive, lazy)
+│   │   ├── Reactions (optimistic)
+│   │   └── Comments
+│   ├── PostSkeleton
+│   └── LoadMoreSentinel (Intersection Observer)
+└── Feed hooks / Query cache
+    ├── Pages + cursors + dedup
+    └── Visible post ID + scroll offset</code></pre><div class="table"><table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Post</code></td>
+<td><code>id, userId, caption, createdAt, mediaIds[]</code></td>
+</tr>
+<tr>
+<td><code>Media</code></td>
+<td><code>id, type, url, width, height</code> (dimensions reserve layout)</td>
+</tr>
+<tr>
+<td><code>FeedPage</code></td>
+<td><code>posts[], nextCursor, hasNextPage</code></td>
+</tr>
+<tr>
+<td><code>FeedState</code></td>
+<td>cached pages, filters, visible post ID, offset within post</td>
+</tr>
+</tbody></table>
+</div><pre tabindex="0"><code>GET    /feed?limit=10&amp;cursor=opaque-token
+PUT    /posts/100/like
+DELETE /posts/100/like
+POST   /posts/100/comments
+
+{ &quot;posts&quot;: [...], &quot;nextCursor&quot;: &quot;opaque-token&quot;, &quot;hasNextPage&quot;: true }</code></pre><h3>1. Infinite scroll + Intersection Observer — when to fetch</h3>
+<div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/frontend/performance/infinite-scroll-cursor-pagination.webp" aria-label="Open image full size"><img src="../media/frontend/performance/infinite-scroll-cursor-pagination.webp" alt="Flow: feed viewport scrolls near bottom, Intersection Observer fires, GET /feed?cursor=abc&amp;limit=10, backend runs a keyset query, client appends posts and saves nextCursor. Observer decides when to fetch; cursor decides which posts come next." loading="lazy" decoding="async"></button><figcaption>Observer decides WHEN, cursor decides WHICH.</figcaption></figure></div><ul>
+<li><strong>Target:</strong> an invisible sentinel after the last loaded post; <strong>root</strong> is the viewport (<code>null</code>) or the scroll container.</li>
+<li><strong><code>rootMargin: &quot;300px&quot;</code>:</strong> grows the observed area so the next page is prefetched before the user hits the bottom.</li>
+<li><strong><code>threshold: 0</code>:</strong> fires on crossing into view; check <code>entry.isIntersecting</code>.</li>
+<li><strong>Guard:</strong> skip if already fetching or <code>!hasNextPage</code>; disconnect on cleanup. Cheaper than polling scroll position.</li>
+<li><strong>Fallback:</strong> keep a Load More button for accessibility and error retry.</li>
+</ul>
+<pre tabindex="0"><code>const sentinelRef = useRef(null);
+useEffect(() =&gt; {
+  const observer = new IntersectionObserver(([entry]) =&gt; {
+    if (entry.isIntersecting &amp;&amp; hasNextPage &amp;&amp; !isFetchingNextPage) fetchNextPage();
+  }, { root: null, rootMargin: &quot;300px&quot;, threshold: 0 });
+  const node = sentinelRef.current;
+  if (node) observer.observe(node);
+  return () =&gt; observer.disconnect();
+}, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+// &lt;div ref={sentinelRef} /&gt;</code></pre><h3>2. Cursor pagination — which posts to fetch</h3>
+<div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/frontend/performance/cursor-vs-offset.webp" aria-label="Open image full size"><img src="../media/frontend/performance/cursor-vs-offset.webp" alt="Cursor vs offset: after page 1 (100 to 96), a new post 101 is inserted. Offset page 2 returns 96 to 92, duplicating 96. Cursor page 2 after post 96 returns 95 to 91. Production cursors use created_at plus id with a deterministic ORDER BY and matching index; re-ranking may still need a feed snapshot." loading="lazy" decoding="async"></button><figcaption>A top insert shifts offsets and duplicates post 96; a cursor continues cleanly.</figcaption></figure></div><pre tabindex="0"><code>SELECT id, caption, created_at
+FROM posts
+WHERE created_at &lt; :cursorTime
+   OR (created_at = :cursorTime AND id &lt; :cursorId)
+ORDER BY created_at DESC, id DESC
+LIMIT 11; -- 10 posts + 1 to know hasNextPage</code></pre><ul>
+<li><strong>Tie-breaker:</strong> <code>id</code> makes the order unique when timestamps collide.</li>
+<li><strong>Index:</strong> <code>(created_at DESC, id DESC)</code>; encode the cursor as an opaque token and validate it server-side.</li>
+<li><strong>Limit:</strong> cursors aren&#39;t snapshots; re-ranking or deletes can still shift results. Use a feed-session/snapshot cursor when consistency matters.</li>
+</ul>
+<h3>3. Virtualization + lazy loading — how much to render and download</h3>
+<ul>
+<li><strong>Virtualization:</strong> render the visible window plus overscan. It shrinks the DOM, not the data fetched; infinite scroll alone can leave 10,000 posts mounted.</li>
+<li><strong>Dynamic heights:</strong> reserve aspect ratios and measure rows; keep focus and scroll anchors stable.</li>
+<li><strong>Lazy media:</strong> download offscreen images only near the viewport; load the above-the-fold (LCP) image eagerly with high priority.</li>
+</ul>
+<h3>4. Rendering and loading</h3>
+<ul>
+<li><strong>SSR:</strong> server renders the initial feed, then hydrates controls. Best for SEO-sensitive public profiles; personalized feeds may justify CSR or hybrid.</li>
+<li><strong>Code splitting:</strong> <code>React.lazy(() =&gt; import(&quot;./ImageEditor&quot;))</code> + <code>Suspense</code> for heavy, rarely used features. Over-splitting creates request waterfalls.</li>
+<li><strong>Skeletons:</strong> stable dimensions, accessible loading status, reduced-motion support. They improve <em>perceived</em> speed, not network speed.</li>
+</ul>
+<h3>5. State and interaction</h3>
+<ul>
+<li><strong>Preserve feed state:</strong> cache pages and cursors; save visible post ID + offset; restore after layout. Scope caches per user.</li>
+<li><strong>Web Workers:</strong> run image filters off the main thread via <code>postMessage</code>; no DOM access; use transferables/OffscreenCanvas.</li>
+<li><strong>Optimistic updates:</strong> flip the like immediately, send the request, roll back on failure. Handle rapid taps, request ordering and idempotency.</li>
+</ul>
+<pre tabindex="0"><code>async function handleLike(postId) {
+  const previous = isLiked;
+  setIsLiked(!previous);
+  try {
+    await updateLikeOnServer(postId, !previous);
+  } catch {
+    setIsLiked(previous);
+    showError(&quot;Could not update like&quot;);
+  }
+}</code></pre><h3>Cross-cutting checklist</h3>
+<ul>
+<li><strong>Network:</strong> responsive <code>srcset</code>, WebP/AVIF, CDN + cache headers, request dedup, prefetch margin, image priority.</li>
+<li><strong>Accessibility:</strong> semantic feed, alt text, keyboard-accessible Like/Load More, focus management under virtualization, status announcements.</li>
+<li><strong>Security:</strong> authorize every feed/media request, rate-limit pagination, validate cursor/limit, protect private media, sanitize captions.</li>
+</ul>
+</section><section class="s-active-recall"><h2 id="active-recall">Active recall</h2><details class="q"><summary><span>Why combine timestamp and ID in a cursor?</span></summary><div class="a"><p>Timestamps can tie; the ID makes the sort order unique and deterministic so no post is skipped or repeated.</p>
+</div></details><details class="q"><summary><span>Does virtualization reduce the number of posts fetched?</span></summary><div class="a"><p>No. It limits mounted DOM nodes. Fetching is controlled by infinite scroll and pagination.</p>
+</div></details><details class="q"><summary><span>What do <code>rootMargin</code> and <code>threshold</code> do for the sentinel?</span></summary><div class="a"><p><code>rootMargin: 300px</code> prefetches before the bottom is reached; <code>threshold: 0</code> fires as soon as the sentinel crosses into the observed area.</p>
+</div></details><details class="q"><summary><span>When should you NOT lazy-load an image?</span></summary><div class="a"><p>When it is above the fold / the likely LCP element - load it eagerly with high priority.</p>
+</div></details><details class="q"><summary><span>When is a Web Worker the right tool?</span></summary><div class="a"><p>CPU-heavy work like image filters that would block input. Not for ordinary fetch calls.</p>
+</div></details></section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SSR vs CSR</td>
+<td>Early HTML, public SEO</td>
+<td>Server cost, hydration</td>
+</tr>
+<tr>
+<td>Lazy vs eager media</td>
+<td>Less bandwidth</td>
+<td>Late media; LCP risk</td>
+</tr>
+<tr>
+<td>Infinite scroll vs Load More</td>
+<td>Continuous browsing</td>
+<td>Accessibility/navigation complexity</td>
+</tr>
+<tr>
+<td>Cursor vs offset</td>
+<td>Stable continuation on inserts; efficient seek</td>
+<td>No page jumps; complex cursors</td>
+</tr>
+<tr>
+<td>Virtualization vs full DOM</td>
+<td>Less DOM and memory</td>
+<td>Dynamic height/focus complexity</td>
+</tr>
+<tr>
+<td>Code splitting vs one bundle</td>
+<td>Smaller startup JS</td>
+<td>Loading waterfalls</td>
+</tr>
+<tr>
+<td>Skeleton vs spinner</td>
+<td>Perceived progress, reserved layout</td>
+<td>More UI work</td>
+</tr>
+<tr>
+<td>Preserve vs reset feed</td>
+<td>Fast back navigation</td>
+<td>Memory, stale cache</td>
+</tr>
+<tr>
+<td>Worker vs main thread</td>
+<td>Responsive UI under CPU load</td>
+<td>Startup/message overhead</td>
+</tr>
+<tr>
+<td>Optimistic vs confirmed update</td>
+<td>Instant response</td>
+<td>Rollback and race conditions</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Duplicate next-page calls:</strong> in-flight guard, query dedup, observer cleanup.</li>
+<li><strong>Duplicate/skipped posts after inserts:</strong> stable composite cursor, not offsets.</li>
+<li><strong>Missing posts after re-ranking:</strong> feed session/snapshot or refresh.</li>
+<li><strong>Endless fetching:</strong> respect <code>hasNextPage</code>; handle empty/error states with a retry button.</li>
+<li><strong>Scroll jank from thousands of nodes:</strong> virtualization with overscan.</li>
+<li><strong>Images jump while loading:</strong> reserve aspect ratios/dimensions.</li>
+<li><strong>Feed resets on back:</strong> cache pages; restore anchor + offset after layout.</li>
+<li><strong>Focus lost in a virtualized list:</strong> keep the focused item mounted or restore focus.</li>
+<li><strong>Private posts visible after account switch:</strong> user-scoped cache + server authorization.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><p>Representative questions; answer aloud, then reveal. For the full feed design, see <a href="radio-framework.html#interview-practice">RADIO</a>.</p>
+<details class="q"><summary><span>Design infinite scrolling without duplicate requests.</span></summary><div class="a"><p>Bottom sentinel + Intersection Observer with <code>rootMargin</code>; guard on in-flight and <code>hasNextPage</code>; dedup in the query cache; disconnect on cleanup; Load More/retry fallback.</p>
+</div></details><details class="q"><summary><span>Offset or cursor pagination for a changing feed?</span></summary><div class="a"><p>Cursor/keyset: stable continuation and indexed range scans. Offset only when users need direct page jumps.</p>
+</div></details><details class="q"><summary><span>How do you render 10,000 posts smoothly?</span></summary><div class="a"><p>Virtualize the visible window with overscan, measure dynamic heights, reserve media dimensions, keep focus stable.</p>
+</div></details><details class="q"><summary><span>How do you restore the feed after back navigation?</span></summary><div class="a"><p>Keep pages and cursors in cache; save visible post ID + offset; restore after layout settles.</p>
+</div></details><details class="q"><summary><span>SSR or CSR for a social app?</span></summary><div class="a"><p>SSR for public, SEO-sensitive pages; personalized feeds weigh hydration and caching cost, often hybrid.</p>
+</div></details><details class="q"><summary><span>How do you implement optimistic likes?</span></summary><div class="a"><p>Update locally, send the mutation, roll back/reconcile on error; handle rapid taps, ordering and idempotent endpoints (<code>PUT</code>/<code>DELETE</code>).</p>
+</div></details><details class="q"><summary><span>How do you improve LCP, CLS and INP?</span></summary><div class="a"><p>LCP: prioritize the hero image, SSR. CLS: reserve dimensions, skeletons. INP: less main-thread work - code splitting, workers.</p>
+</div></details><details class="q"><summary><span>What are the accessibility risks of virtualization?</span></summary><div class="a"><p>Focused elements get unmounted and reading order breaks; keep focus mounted, use proper feed semantics, offer Load More.</p>
+</div></details><h3>Remember</h3>
+<p>Trigger: Observer · Data: Cursor · DOM: Virtualization · UX: Optimistic UI. Measure before optimising.</p>
+</section><nav class="pager" aria-label="More notes"><a class="prev" href="important-questions.html"><small>Previous</small>Important Questions</a><span></span></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#visual">Visual</a><a href="#quick-revision">Quick Revision</a><a href="#key-ideas">Key ideas</a><a href="#active-recall">Active recall</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

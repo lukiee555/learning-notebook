@@ -1,0 +1,81 @@
+{
+ "title": "From Query to Index",
+ "subtitle": "Write the API, then its query, then the index it needs",
+ "aside": "Column order matters. Every index makes writes slower and takes space.",
+ "icon": "search",
+ "panels": [
+  {
+   "title": "Latest posts of a user",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "GET /users/{id}/posts?sort=recent\n\nWHERE user_id = ?\nORDER BY created_at DESC, id DESC"
+    },
+    {
+     "title": "Index",
+     "tone": "green",
+     "text": "`posts(user_id, created_at DESC, id DESC)`"
+    }
+   ]
+  },
+  {
+   "title": "Comments on a post",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "GET /posts/{id}/comments\n\nWHERE post_id = ?\nORDER BY created_at ASC, id ASC"
+    },
+    {
+     "title": "Index",
+     "tone": "green",
+     "text": "`comments(post_id, created_at, id)`"
+    }
+   ]
+  },
+  {
+   "title": "No double likes",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "POST /posts/{id}/likes\n\none row per (user, post),\neven with two requests at once"
+    },
+    {
+     "title": "Primary key",
+     "tone": "green",
+     "text": "`likes(user_id, post_id)`"
+    }
+   ]
+  },
+  {
+   "title": "Who liked this post?",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "GET /posts/{id}/likes\n\nWHERE post_id = ?"
+    },
+    {
+     "title": "Index",
+     "tone": "green",
+     "text": "`likes(post_id, user_id)`: the same pair, other way round"
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Order of columns",
+  "steps": [
+   [
+    "First",
+    "Columns with ="
+   ],
+   [
+    "Then",
+    "Range or ORDER BY"
+   ],
+   [
+    "Last",
+    "id, to break ties"
+   ]
+  ]
+ }
+}

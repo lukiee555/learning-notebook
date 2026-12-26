@@ -1,0 +1,169 @@
+{
+ "title": "What Sharding Makes Harder",
+ "subtitle": "Six things that were easy on one database",
+ "aside": "Choose the key as if it could never change.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "Reads over all shards",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Global feed",
+      {
+       "t": "S1, S2, S3, S4...",
+       "s": "all of them",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Prepare the result with events, or use a search index."
+    }
+   ]
+  },
+  {
+   "title": "Hot shard",
+   "span": 4,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Shard 1",
+       90,
+       "half of all reads",
+       "red"
+      ],
+      [
+       "Shard 2",
+       22,
+       ""
+      ],
+      [
+       "Shard 3",
+       18,
+       ""
+      ]
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Cache, replicas, a separate shard, or split that key."
+    }
+   ]
+  },
+  {
+   "title": "Transactions",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Pay",
+       "s": "shard 1"
+      },
+      {
+       "t": "Ship",
+       "s": "shard 2",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Keep related data together, or use a saga with undo steps."
+    }
+   ]
+  },
+  {
+   "title": "Foreign keys",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Order",
+       "s": "shard 1"
+      },
+      {
+       "t": "User",
+       "s": "shard 2: gone?",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Check in the app and clean up orphans with a regular job."
+    }
+   ]
+  },
+  {
+   "title": "Moving data",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Old owner",
+      {
+       "t": "Millions of rows",
+       "tone": "yellow"
+      },
+      {
+       "t": "New owner",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Buckets, a versioned map, copy, catch up, verify, switch."
+    }
+   ]
+  },
+  {
+   "title": "Global sort and totals",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "SUM, ORDER BY",
+      {
+       "t": "Every shard",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "tone": "green",
+     "text": "Send changes to a warehouse or keep running totals."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Before you shard",
+  "steps": [
+   [
+    "Tried index, cache, replicas?",
+    "Yes, first"
+   ],
+   [
+    "Key fits the common reads?",
+    "One shard each"
+   ],
+   [
+    "Routing and moving planned?",
+    "Before day one"
+   ]
+  ]
+ }
+}

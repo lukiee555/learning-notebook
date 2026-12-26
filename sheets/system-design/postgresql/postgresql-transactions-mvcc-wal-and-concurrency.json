@@ -1,0 +1,265 @@
+{
+ "title": "PostgreSQL Transactions and Isolation",
+ "subtitle": "What two transactions can see of each other",
+ "aside": "Higher isolation means fewer surprises, and more retries.",
+ "icon": "lock",
+ "tall": true,
+ "panels": [
+  {
+   "title": "ACID",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Letter",
+       "Promise"
+      ],
+      [
+       "**A**tomic",
+       "All or nothing"
+      ],
+      [
+       "**C**onsistent",
+       "Rules still hold after"
+      ],
+      [
+       "**I**solated",
+       "Others do not disturb you"
+      ],
+      [
+       "**D**urable",
+       "Saved, even after a crash"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What happens inside",
+   "span": 8,
+   "blocks": [
+    {
+     "flow": [
+      "BEGIN",
+      {
+       "t": "UPDATE",
+       "s": "makes a new row version",
+       "tone": "yellow"
+      },
+      {
+       "t": "WAL",
+       "s": "change is logged",
+       "tone": "orange",
+       "icon": "doc"
+      },
+      {
+       "t": "COMMIT",
+       "s": "log is on disk",
+       "tone": "green"
+      },
+      {
+       "t": "VACUUM",
+       "s": "old version removed",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "points": [
+      "**MVCC:** readers see the old version until the commit, so reads and writes do not block each other",
+      "Two writers of the **same row** do wait"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What each level prevents",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Level",
+       "Dirty read",
+       "Value changes",
+       "New rows appear",
+       "Write skew",
+       "Note"
+      ],
+      [
+       "Read Committed (default)",
+       "Prevented",
+       "Possible",
+       "Possible",
+       "Possible",
+       "Each statement gets a fresh snapshot"
+      ],
+      [
+       "Repeatable Read",
+       "Prevented",
+       "Prevented",
+       "Prevented",
+       "**Possible**",
+       "One snapshot for the whole transaction"
+      ],
+      [
+       "Serializable",
+       "Prevented",
+       "Prevented",
+       "Prevented",
+       "Prevented",
+       "May fail with 40001: retry"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write skew: two doctors on call",
+   "span": 7,
+   "blocks": [
+    {
+     "text": "Rule: at least **one** doctor stays on call."
+    },
+    {
+     "sequence": {
+      "actors": [
+       "Alice",
+       "Database",
+       "Bob"
+      ],
+      "messages": [
+       [
+        "Alice",
+        "Database",
+        "is Bob on call? yes"
+       ],
+       [
+        "Bob",
+        "Database",
+        "is Alice on call? yes"
+       ],
+       [
+        "Alice",
+        "Database",
+        "set Alice off, commit"
+       ],
+       [
+        "Bob",
+        "Database",
+        "set Bob off, commit"
+       ],
+       [
+        "Database",
+        "Alice",
+        "nobody is on call!",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Each changed a different row, so Repeatable Read sees no conflict."
+    }
+   ]
+  },
+  {
+   "title": "Three ways to stop it",
+   "span": 5,
+   "blocks": [
+    {
+     "numbered": [
+      "**Serializable:** one of them fails and retries",
+      "**Lock:** SELECT ... FOR UPDATE on both rows",
+      "**Constraint** that the database can check"
+     ]
+    },
+    {
+     "code": "BEGIN ISOLATION LEVEL SERIALIZABLE;\n...\nCOMMIT;  -- may fail: 40001"
+    }
+   ]
+  },
+  {
+   "title": "The other surprises",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Name",
+       "What you see"
+      ],
+      [
+       "Dirty read",
+       "Data that was never committed. Not possible in PostgreSQL"
+      ],
+      [
+       "Non-repeatable read",
+       "The same row has another value the second time"
+      ],
+      [
+       "Phantom",
+       "A second search returns extra rows"
+      ],
+      [
+       "Lost update",
+       "Two people save, the first change is gone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Retry properly",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Error 40001 or deadlock",
+       "tone": "red"
+      },
+      {
+       "t": "Roll back",
+       "tone": "yellow"
+      },
+      {
+       "t": "Wait a little, random",
+       "tone": "blue"
+      },
+      {
+       "t": "Run the whole transaction again",
+       "tone": "green"
+      }
+     ],
+     "down": true
+    },
+    {
+     "text": "Not only the last statement: what you read may have changed."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which level?",
+  "steps": [
+   [
+    "Most work?",
+    "Read Committed"
+   ],
+   [
+    "One steady report?",
+    "Repeatable Read"
+   ],
+   [
+    "A rule over several rows?",
+    "Serializable"
+   ],
+   [
+    "Error 40001?",
+    "Retry the whole transaction"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "title": "A Network Split, Step by Step",
+ "subtitle": "Same write, two choices: refuse, or carry on and differ",
+ "aside": "The choice only appears while the network is split.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "Timeline",
+   "span": 7,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Writer",
+       "Replica A",
+       "Replica B",
+       "Reader"
+      ],
+      "messages": [
+       [
+        "Replica A",
+        "Replica B",
+        "before: both have x = 10",
+        "dashed"
+       ],
+       [
+        "Writer",
+        "Replica A",
+        "write x = 11"
+       ],
+       [
+        "Replica A",
+        "Replica B",
+        "network split: update is lost",
+        "dashed"
+       ],
+       [
+        "Reader",
+        "Replica B",
+        "read x?"
+       ],
+       [
+        "Replica B",
+        "Reader",
+        "CP: error 503 | AP: 10 (old)",
+        "dashed"
+       ],
+       [
+        "Replica A",
+        "Replica B",
+        "healed: send x = 11"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "In a real CP system, A may accept the write only if it can reach a **majority**. With just two copies, neither side can."
+    }
+   ]
+  },
+  {
+   "title": "CP: refuse",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Only the side with a majority works",
+      "The other side answers \"try again later\""
+     ]
+    },
+    {
+     "checks": [
+      "No old data, no conflicts"
+     ]
+    },
+    {
+     "crosses": [
+      "Some requests fail"
+     ]
+    },
+    {
+     "title": "Use for",
+     "tone": "blue",
+     "text": "Seats, payments, stock, unique usernames"
+    }
+   ]
+  },
+  {
+   "title": "AP: carry on",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Every copy keeps reading and writing",
+      "Copies differ until the network heals"
+     ]
+    },
+    {
+     "checks": [
+      "Always an answer"
+     ]
+    },
+    {
+     "crosses": [
+      "Old reads and conflicting writes"
+     ]
+    },
+    {
+     "title": "Use for",
+     "tone": "green",
+     "text": "Profiles, likes, reviews, analytics"
+    }
+   ]
+  },
+  {
+   "title": "After it heals",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "CP",
+        "flow": [
+         "A has the agreed log",
+         "B copies what it missed",
+         {
+          "t": "Both: x = 11",
+          "tone": "green"
+         }
+        ],
+        "down": true
+       }
+      ],
+      [
+       {
+        "title": "AP",
+        "flow": [
+         {
+          "t": "A: x = 11, B: x = 12",
+          "s": "conflict",
+          "tone": "red"
+         },
+         {
+          "t": "Compare versions",
+          "tone": "yellow"
+         },
+         {
+          "t": "Merge, or keep one",
+          "s": "by your rule",
+          "tone": "green"
+         }
+        ],
+        "down": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Splits come in many shapes",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Case",
+       "What happens"
+      ],
+      [
+       "One-way",
+       "A reaches B, B cannot reach A"
+      ],
+      [
+       "Very slow network",
+       "Looks the same as a dead node"
+      ],
+      [
+       "Region cut off",
+       "A whole data center is alone"
+      ],
+      [
+       "Old leader",
+       "Still accepts writes: split brain"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What clients should do",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "Send an idempotency key with every write",
+      "\"Rejected\" is safe to retry. \"Timed out\" may have worked, so check first",
+      "Back off between retries, show a clear error",
+      "Use a session token to see your own writes"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "How to choose",
+  "steps": [
+   [
+    "What must never break?",
+    "double booking, lost money"
+   ],
+   [
+    "Can it be old or conflict?",
+    "yes: AP, no: CP"
+   ],
+   [
+    "Pick the mechanism",
+    "quorum, or versions and merge"
+   ],
+   [
+    "Plan the healing",
+    "repair, metrics, tests"
+   ]
+  ],
+  "inOrder": true
+ }
+}

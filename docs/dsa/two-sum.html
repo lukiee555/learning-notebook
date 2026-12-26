@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" style="--track:#c4632f;--track-dark:#d97a48">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Sum · DSA</title>
+<meta name="description" content="Find two numbers that add up to a target by remembering what was already seen. Sample note that shows how a DSA note looks.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">DSA</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All questions</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>2</b></a><details><summary>Binary Trees<b>1</b></summary><a href="level-order-traversal.html">Level Order Traversal</a></details><details open><summary>Arrays<b>1</b></summary><a href="two-sum.html" aria-current="page">Two Sum</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../dsa/index.html">DSA</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">DSA</a> / Arrays</p><h1>Two Sum</h1><p>Find two numbers that add up to a target by remembering what was already seen. Sample note that shows how a DSA note looks.</p><p class="chips"><span>Basic</span><span>Sample note</span><span>Hash map</span></p><p class="meta">Added 27 Dec 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/dsa/arrays/two-sum-quick-revision.webp" aria-label="Open image full size"><img src="../media/dsa/arrays/two-sum-quick-revision.webp" alt="Two sum: the array with the two matching cells, the hash map idea, a dry run, the code, ways to solve it and mistakes" loading="lazy" decoding="async"></button><figcaption>Quick revision</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li><strong>Pattern:</strong> one pass with a hash map. For each number, ask &quot;have I already seen what is missing?&quot;</li>
+<li><strong>Remember:</strong> look up <code>target - number</code> first, store the number after. Then an element never pairs with itself.</li>
+<li><strong>Cost:</strong> O(n) time on average, O(n) extra space.</li>
+</ul>
+</section><section class="s-problem"><h2 id="problem">Problem</h2><p>Given an array and a target, return the positions of two different elements that add up to the target. There is exactly one answer.</p>
+<pre tabindex="0"><code>nums = [2, 7, 11, 15], target = 9
+answer: [0, 1]   because 2 + 7 = 9</code></pre></section><section class="s-approach"><h2 id="approach">Approach</h2><ol>
+<li><strong>Brute force:</strong> try every pair. O(n²) time, O(1) space.</li>
+<li><strong>Better:</strong> walk once and keep a map of <code>value → position</code>.</li>
+<li>At each number, look for <code>target - number</code> in the map.</li>
+<li>Found: return both positions. Not found: store this number and go on.</li>
+</ol>
+</section><section class="s-dry-run"><h2 id="dry-run">Dry run</h2><p><code>nums = [3, 2, 4], target = 6</code></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Number</th>
+<th>Missing</th>
+<th>Map before</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>empty</td>
+<td>store 3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>store 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>3, 2</td>
+<td>found, return [1, 2]</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-code"><h2 id="code">Code</h2><div class="code tabs"><div class="code-bar" role="tablist"><button type="button" role="tab" data-lang="java" aria-selected="true">Java</button><button type="button" role="tab" data-lang="python" aria-selected="false">Python</button><button class="copy" type="button">Copy</button></div><div role="tabpanel" data-lang="java"><pre tabindex="0"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">twoSum</span><span class="hljs-params">(<span class="hljs-type">int</span>[] nums, <span class="hljs-type">int</span> target)</span> {
+        <span class="hljs-type">Map</span>&lt;Integer, Integer&gt; <span class="hljs-variable">seen</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();   <span class="hljs-comment">// value -&gt; position</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; nums.length; i++) {
+            <span class="hljs-type">Integer</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> seen.get(target - nums[i]);
+            <span class="hljs-keyword">if</span> (j != <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {j, i};
+            seen.put(nums[i], i);
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {-<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>};
+    }
+}</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre tabindex="0"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">twoSum</span>(<span class="hljs-params">self, nums, target</span>):
+        seen = {}                                       <span class="hljs-comment"># value -&gt; position</span>
+        <span class="hljs-keyword">for</span> i, number <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+            missing = target - number
+            <span class="hljs-keyword">if</span> missing <span class="hljs-keyword">in</span> seen:
+                <span class="hljs-keyword">return</span> [seen[missing], i]
+            seen[number] = i
+        <span class="hljs-keyword">return</span> [-<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>]</code></pre></div></div></section><section class="s-mistakes-to-avoid"><h2 id="mistakes-to-avoid">Mistakes to avoid</h2><ul>
+<li><strong>Storing before looking:</strong> with target 6, the first 3 would pair with itself.</li>
+<li><strong>Sorting and then returning positions:</strong> sorting changes them. Two pointers work only if you keep the original positions or need just the values.</li>
+<li><strong>Overflow in Java:</strong> <code>target - nums[i]</code> can overflow for extreme inputs. Use <code>long</code> if the limits allow such values.</li>
+</ul>
+</section><section class="s-test-yourself"><h2 id="test-yourself">Test yourself</h2><details class="q"><summary><span>When are two pointers better than the map?</span></summary><div class="a"><p>When the array is already sorted, or only the values are needed. It uses O(1) extra space, plus the sort if you do it yourself.</p>
+</div></details><details class="q"><summary><span>How does the code handle duplicates such as [3, 3] with target 6?</span></summary><div class="a"><p>The first 3 is stored. The second 3 looks for 3, finds the earlier position, and returns [0, 1].</p>
+</div></details><details class="q"><summary><span>How does this lead to 3 Sum?</span></summary><div class="a"><p>Sort, fix one number, and solve two sum with two pointers on the rest. Skip equal neighbours to avoid repeated answers. O(n²) time.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="level-order-traversal.html"><small>Previous</small>Level Order Traversal</a><span></span></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#dry-run">Dry run</a><a href="#code">Code</a><a href="#mistakes-to-avoid">Mistakes to avoid</a><a href="#test-yourself">Test yourself</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

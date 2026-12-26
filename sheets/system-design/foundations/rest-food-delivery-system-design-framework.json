@@ -1,0 +1,346 @@
+{
+ "title": "REST Example: Food Delivery",
+ "subtitle": "A full design where the API is built around resources",
+ "aside": "Finish one working order first. Then harden it.",
+ "icon": "browser",
+ "tall": true,
+ "steps": [
+  {
+   "t": "Requirements",
+   "s": "5 min"
+  },
+  {
+   "t": "Entities",
+   "s": "2 min"
+  },
+  {
+   "t": "API",
+   "s": "5 min"
+  },
+  {
+   "t": "Data flow",
+   "s": "optional"
+  },
+  {
+   "t": "High-level design",
+   "s": "10 to 15 min"
+  },
+  {
+   "t": "Deep dives",
+   "s": "10 min"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Must do",
+     "numbered": [
+      "Search nearby restaurants and see menus",
+      "Order and pay once",
+      "Track the order and courier live"
+     ]
+    },
+    {
+     "title": "Must be",
+     "points": [
+      "10M daily users, dinner peak about 10x",
+      "Browse p95 under 300 ms, order under 1 s",
+      "Order and payment exact, menus can lag a little"
+     ]
+    },
+    {
+     "title": "Out of scope",
+     "tone": "yellow",
+     "text": "Recommendations, refunds, onboarding restaurants"
+    }
+   ]
+  },
+  {
+   "title": "Entities and API",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Customer, Restaurant, MenuItem, Cart, Order, Payment, Courier, DeliveryEvent"
+    },
+    {
+     "code": "GET  /v1/restaurants?lat=&lng=&cursor=\nGET  /v1/restaurants/{id}/menu\nPOST /v1/orders\n     { items, address,\n       payment_method_id,\n       idempotency_key }\nGET  /v1/orders/{id}\nGET  /v1/orders/{id}/events   (SSE)"
+    },
+    {
+     "title": "Security",
+     "tone": "red",
+     "text": "Take the user from the token, never from the body."
+    }
+   ]
+  },
+  {
+   "title": "Order flow",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Check menu, price, address",
+      {
+       "t": "Authorize payment, order PENDING",
+       "tone": "yellow"
+      },
+      {
+       "t": "Publish OrderCreated",
+       "s": "outbox",
+       "tone": "orange"
+      },
+      {
+       "t": "Restaurant accepts",
+       "tone": "green"
+      },
+      {
+       "t": "Reserve a courier",
+       "tone": "purple"
+      },
+      {
+       "t": "Stream status to the app",
+       "tone": "teal"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "High-level design",
+   "span": 12,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "Web, mobile",
+        "icon": "phone",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "c": {
+        "t": "CDN, WAF",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "g": {
+        "t": "API gateway",
+        "s": "auth, limits",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "r": {
+        "t": "Restaurant service",
+        "s": "search, menus",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "o": {
+        "t": "Order service",
+        "s": "safe to repeat",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "l": {
+        "t": "Realtime gateway",
+        "s": "SSE, WebSocket",
+        "tone": "green",
+        "icon": "bolt",
+        "at": [
+         5,
+         2
+        ]
+       },
+       "s": {
+        "t": "Redis + search",
+        "s": "menus, places",
+        "tone": "orange",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "p": {
+        "t": "Payment service",
+        "tone": "blue",
+        "icon": "lock",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "d": {
+        "t": "Orders DB",
+        "s": "orders + outbox",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "k": {
+        "t": "Event bus",
+        "s": "Kafka",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         4,
+         3
+        ]
+       },
+       "x": {
+        "t": "Dispatch",
+        "s": "courier matching",
+        "tone": "blue",
+        "icon": "gear",
+        "at": [
+         5,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "c"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "r"
+       ],
+       [
+        "g",
+        "o"
+       ],
+       [
+        "g",
+        "l"
+       ],
+       [
+        "r",
+        "s"
+       ],
+       [
+        "o",
+        "d"
+       ],
+       [
+        "o",
+        "p"
+       ],
+       [
+        "d",
+        "k"
+       ],
+       [
+        "k",
+        "x"
+       ],
+       [
+        "x",
+        "l",
+        "location"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Deep dives",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Topic",
+       "Answer"
+      ],
+      [
+       "Never charge twice",
+       "Idempotency key, unique constraint, outbox, undo steps"
+      ],
+      [
+       "Fast search",
+       "Places index, cached menus, fall back to older data"
+      ],
+      [
+       "Live tracking",
+       "Fewer location updates, split by order, reconnect"
+      ],
+      [
+       "Dinner peak",
+       "Auto-scaling, queues, protect popular restaurants"
+      ],
+      [
+       "Things fail",
+       "Payment timeout, restaurant says no, courier leaves"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Say out loud",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Only the top three features",
+      "A plain order first, then cache and Kafka",
+      "Each improvement answers one requirement",
+      "Only fields that matter: status, version, payment_state, courier_id"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "REST fits when",
+  "steps": [
+   [
+    "Clear resources?",
+    "Orders, menus, users"
+   ],
+   [
+    "Outside clients?",
+    "Everyone knows HTTP"
+   ],
+   [
+    "Cacheable reads?",
+    "GET works with CDNs"
+   ],
+   [
+    "Live updates?",
+    "Add SSE or WebSocket"
+   ]
+  ]
+ }
+}

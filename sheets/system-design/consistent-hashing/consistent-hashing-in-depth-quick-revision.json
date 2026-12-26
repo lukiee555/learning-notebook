@@ -1,0 +1,293 @@
+{
+ "title": "Consistent Hashing",
+ "subtitle": "Spread keys over nodes, and move few of them when nodes change",
+ "aside": "Adding a node to N moves about 1/(N+1) of the keys, not nearly all of them.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "How it works",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "first node\nclockwise",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 20,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 100,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 185,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 275,
+        "tone": "purple"
+       }
+      ],
+      "keys": [
+       {
+        "t": "k1",
+        "deg": 325
+       },
+       {
+        "t": "k2",
+        "deg": 145
+       }
+      ]
+     }
+    },
+    {
+     "text": "**k1 → A**, **k2 → C**. Nodes and keys use the same hash."
+    }
+   ]
+  },
+  {
+   "title": "Add a node",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 20,
+        "tone": "blue"
+       },
+       {
+        "t": "E",
+        "deg": 60,
+        "tone": "red"
+       },
+       {
+        "t": "B",
+        "deg": 100,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 185,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 275,
+        "tone": "purple"
+       }
+      ],
+      "keys": []
+     }
+    },
+    {
+     "text": "Only keys between **A and E** move, from B to E."
+    }
+   ]
+  },
+  {
+   "title": "Remove a node",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 20,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 100,
+        "tone": "green",
+        "gone": true
+       },
+       {
+        "t": "C",
+        "deg": 185,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 275,
+        "tone": "purple"
+       }
+      ],
+      "keys": []
+     }
+    },
+    {
+     "text": "Only keys between **A and B** move, to C."
+    }
+   ]
+  },
+  {
+   "title": "Against hash % N",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "hash % N",
+       "Ring"
+      ],
+      [
+       "Add or remove a node",
+       "Most keys move",
+       "About 1/N move"
+      ],
+      [
+       "Code",
+       "One line",
+       "Sorted map"
+      ],
+      [
+       "Even load",
+       "Yes",
+       "Needs virtual nodes"
+      ],
+      [
+       "Good for",
+       "Fixed number of nodes",
+       "Changing clusters"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lookup",
+   "span": 3,
+   "blocks": [
+    {
+     "code": "h = hash(key)\nnode = ring.ceiling(h)\nif none:\n  node = ring.first()"
+    },
+    {
+     "text": "A sorted map such as Java TreeMap: **O(log n)**."
+    }
+   ]
+  },
+  {
+   "title": "Virtual nodes",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Each machine gets many places on the ring",
+      "Load evens out, and a lost node's keys spread over all others",
+      "A bigger machine gets more places"
+     ]
+    },
+    {
+     "crosses": [
+      "Larger ring data to keep and share"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Copies",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "k",
+       "s": "key",
+       "tone": "red"
+      },
+      {
+       "t": "B",
+       "s": "primary",
+       "tone": "green"
+      },
+      {
+       "t": "C",
+       "s": "copy",
+       "tone": "orange"
+      },
+      {
+       "t": "D",
+       "s": "copy",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "text": "Next **different machines** clockwise, best in different zones."
+    }
+   ]
+  },
+  {
+   "title": "When a node fails",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Health checks notice it",
+      "Send its keys to the next healthy node",
+      "Rebuild the missing copies",
+      "When it returns, move back only its range"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Costs",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Choice",
+       "Price"
+      ],
+      [
+       "Virtual nodes",
+       "More metadata"
+      ],
+      [
+       "More copies",
+       "More storage and writes"
+      ],
+      [
+       "Rendezvous",
+       "Scores every node per lookup"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "When to use it",
+  "steps": [
+   [
+    "Nodes come and go?",
+    "Consistent hashing"
+   ],
+   [
+    "Few nodes, simple code?",
+    "Rendezvous hashing"
+   ],
+   [
+    "Need fixed, movable units?",
+    "Hash slots"
+   ],
+   [
+    "Need joins or ranges?",
+    "Database sharding"
+   ]
+  ]
+ }
+}

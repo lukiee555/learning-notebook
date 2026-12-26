@@ -1,0 +1,263 @@
+{
+ "title": "Cache Consistency",
+ "subtitle": "Race conditions, versions and invalidation",
+ "aside": "Version the data, invalidate on write, and let a TTL clean up what you miss.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "The race",
+   "span": 7,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Reader",
+       "Cache",
+       "Database",
+       "Writer"
+      ],
+      "messages": [
+       [
+        "Reader",
+        "Cache",
+        "get x: miss"
+       ],
+       [
+        "Reader",
+        "Database",
+        "read x"
+       ],
+       [
+        "Database",
+        "Reader",
+        "x = 42 (v1), arrives late",
+        "dashed"
+       ],
+       [
+        "Writer",
+        "Database",
+        "write x = 43 (v2)"
+       ],
+       [
+        "Writer",
+        "Cache",
+        "delete x"
+       ],
+       [
+        "Reader",
+        "Cache",
+        "fill x = 42 (v1): stale!"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The slow read finishes **after** the write, so the old value goes back into the cache."
+    }
+   ]
+  },
+  {
+   "title": "Fix: compare versions",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "if (incoming.version >= cached.version) {\n  cache.set(key, value, version);\n} else {\n  // older than what we have: skip\n}"
+    },
+    {
+     "checks": [
+      "Rejects v1 after v2 is stored",
+      "Works when replies arrive out of order"
+     ]
+    },
+    {
+     "title": "Edge case",
+     "tone": "yellow",
+     "text": "If v2 is evicted, a late v1 can still get in. Keep the version or a tombstone longer than the race can last."
+    }
+   ]
+  },
+  {
+   "title": "Ways to update a cache",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Strategy",
+       "How",
+       "Good",
+       "Watch out"
+      ],
+      [
+       "Invalidate",
+       "Delete the key after the DB write",
+       "Simple, the default",
+       "A lost message leaves old data"
+      ],
+      [
+       "Write-through",
+       "Write cache and DB together",
+       "Fresh reads",
+       "Slower writes, partial failures"
+      ],
+      [
+       "Write-behind",
+       "Write cache, save to DB later",
+       "Very fast writes",
+       "Data loss if the cache dies"
+      ],
+      [
+       "TTL",
+       "Let entries expire",
+       "Simplest",
+       "Stale until it expires"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "See your own write",
+   "span": 5,
+   "blocks": [
+    {
+     "numbered": [
+      "**Primary:** read from the primary for a short time",
+      "**Version token:** read only a copy at least this new",
+      "**Bypass:** skip the cache after a write",
+      "**Wait:** answer once invalidation is done"
+     ]
+    },
+    {
+     "title": "Regions lag differently",
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "US West",
+        "s": "after 200 ms",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "w": {
+        "t": "Write v2",
+        "s": "US East",
+        "tone": "green",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "b": {
+        "t": "EU",
+        "s": "after 500 ms",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "w",
+        "a"
+       ],
+       [
+        "w",
+        "b"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find it in production",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Sample",
+       "s": "1% of writes"
+      },
+      {
+       "t": "Recheck",
+       "s": "1, 5, 10 min",
+       "tone": "yellow"
+      },
+      {
+       "t": "Still stale?",
+       "s": "compare with DB",
+       "tone": "orange"
+      },
+      {
+       "t": "Alert",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "text": "Meta runs this idea as **Polaris**. Watch invalidation lag, stale read rate and lag per region."
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Failure",
+       "Cause",
+       "Fix"
+      ],
+      [
+       "Stale after a write",
+       "Read and write race",
+       "Versions, invalidation"
+      ],
+      [
+       "Invalidation lost",
+       "Network or queue failure",
+       "Retry, dead-letter queue, safe to repeat"
+      ],
+      [
+       "Version evicted",
+       "v2 gone, v1 arrives",
+       "Keep versions and tombstones longer"
+      ],
+      [
+       "Replica lag",
+       "Cross-region delay",
+       "Read primary, or wait for the version"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which one?",
+  "steps": [
+   [
+    "Correctness matters?",
+    "Versions and invalidation"
+   ],
+   [
+    "User must see own write?",
+    "Read from primary"
+   ],
+   [
+    "Stale is fine?",
+    "TTL only"
+   ],
+   [
+    "Many regions?",
+    "Check versions, expect lag"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "title": "Resharding Without Downtime",
+ "subtitle": "Move data between shards while people keep using it",
+ "aside": "Copy, catch up, check, switch with a new version, keep a way back.",
+ "icon": "gear",
+ "tall": true,
+ "steps": [
+  "New shards",
+  "Copy old data",
+  "Replay new writes",
+  "Compare",
+  "Switch",
+  "Watch",
+  "Clean up"
+ ],
+ "panels": [
+  {
+   "title": "Before, during, after",
+   "span": 12,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "S1",
+        "s": "buckets 256 to 511",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Snapshot",
+        "s": "old rows",
+        "tone": "yellow",
+        "icon": "doc",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Change log",
+        "s": "new writes",
+        "tone": "orange",
+        "icon": "queue",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "d": {
+        "t": "S1A",
+        "s": "256 to 383",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "e": {
+        "t": "S1B",
+        "s": "384 to 511",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "m": {
+        "t": "Shard map",
+        "s": "version 42 → 43",
+        "tone": "purple",
+        "icon": "gear",
+        "at": [
+         4,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "b",
+        "e"
+       ],
+       [
+        "c",
+        "d"
+       ],
+       [
+        "c",
+        "e"
+       ],
+       [
+        "m",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Users write to **S1** until the switch. Then the new map sends each bucket to S1A or S1B."
+    }
+   ]
+  },
+  {
+   "title": "Why move?",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Shard is full or too busy",
+      "One customer is much larger",
+      "Old machines go away"
+     ]
+    },
+    {
+     "title": "Not the same",
+     "tone": "blue",
+     "text": "Replication copies the same data for safety. Resharding moves it to spread the load."
+    }
+   ]
+  },
+  {
+   "title": "You need",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "A shard key that never changes",
+      "Many small buckets",
+      "A versioned map",
+      "Writes that can be repeated safely",
+      "Room on the new shards",
+      "A tested way back"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Copy and catch up",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "snapshot at log position 100\n120  INSERT user 300\n150  UPDATE user 301\n200  DELETE user 302\n250  INSERT user 400\nreplay 101 onwards, in order"
+    },
+    {
+     "text": "A delete must be replayed too."
+    }
+   ]
+  },
+  {
+   "title": "Switch",
+   "span": 6,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "S1 (old)",
+       "S1A (new)"
+      ],
+      "messages": [
+       [
+        "App",
+        "S1 (old)",
+        "get user 300, map v42"
+       ],
+       [
+        "S1 (old)",
+        "App",
+        "moved, use map v43",
+        "dashed"
+       ],
+       [
+        "App",
+        "S1A (new)",
+        "get user 300, map v43"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Pause writes to the moving bucket for a moment, let the log finish, publish v43. Start with a few buckets."
+    }
+   ]
+  },
+  {
+   "title": "Check before the switch",
+   "span": 6,
+   "blocks": [
+    {
+     "checks": [
+      "Rows per bucket",
+      "Checksums per range",
+      "Log position: nothing left to replay",
+      "Same reads on both sides",
+      "Business totals, such as orders per customer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ways to move",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Good",
+       "Bad"
+      ],
+      [
+       "Stop, copy, start",
+       "Simple",
+       "Downtime"
+      ],
+      [
+       "**Snapshot + change log**",
+       "No downtime, usual choice",
+       "More parts"
+      ],
+      [
+       "Write to both",
+       "No log needed",
+       "The two can differ"
+      ],
+      [
+       "Split one range",
+       "Moves only the hot part",
+       "Range keys only"
+      ],
+      [
+       "Move one customer",
+       "Isolates them",
+       "One by one"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "If it goes wrong",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Do"
+      ],
+      [
+       "Cannot catch up",
+       "Slow the copy, smaller buckets"
+      ],
+      [
+       "App uses an old map",
+       "Redirect it"
+      ],
+      [
+       "New shard overloaded",
+       "Stop, limit"
+      ],
+      [
+       "Errors after the switch",
+       "Publish the old map again"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Never",
+  "steps": [
+   [
+    "Switch before it caught up?",
+    "No"
+   ],
+   [
+    "Trust only total counts?",
+    "Check each range"
+   ],
+   [
+    "Delete the old shard at once?",
+    "Wait"
+   ],
+   [
+    "Copy at full speed?",
+    "Limit it"
+   ]
+  ]
+ }
+}

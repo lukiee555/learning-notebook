@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Database Indexes Work · System Design</title>
+<meta name="description" content="An index is a separate access path from search values to rows. Its real win is fewer page reads - paid for with storage and slower writes.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details open><summary>Indexing<b>5</b></summary><a href="db-indexing.html" aria-current="page">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / Indexing</p><h1>How Database Indexes Work</h1><p>An index is a separate access path from search values to rows. Its real win is fewer page reads - paid for with storage and slower writes.</p><p class="chips"><span>Pages &amp; scans</span><span>Optimizer &amp; EXPLAIN</span><span>Clustered vs secondary</span><span>Hash index</span></p><p class="meta">Added 11 Oct 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/indexing/database-indexing-quick-revision.webp" aria-label="Open image full size"><img src="../media/system-design/indexing/database-indexing-quick-revision.webp" alt="Database indexing quick revision: how indexes work, planner decisions, B+ trees, LSM trees, hash, geospatial, inverted indexes, and optimization patterns." loading="lazy" decoding="async"></button><figcaption>Database Indexing Quick Revision Cheat Sheet</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li>An index maps searchable values → row locators; the benefit is fewer <strong>page reads</strong>, not fewer comparisons.</li>
+<li><strong>B+ tree</strong> is the default: equality, ranges, prefix, ordering; high fan-out keeps it shallow.</li>
+<li><strong>Hash index</strong>: fast exact equality only - no ranges, prefix, or <code>ORDER BY</code>.</li>
+<li>The optimizer may still pick a sequential scan - prove it with <code>EXPLAIN (ANALYZE, BUFFERS)</code>.</li>
+<li>Every index costs storage, write work, WAL, cache pressure, and maintenance.</li>
+</ul>
+</section><section class="s-how-a-lookup-works"><h2 id="how-a-lookup-works">How a lookup works</h2><ul>
+<li><strong>Without an index:</strong> sequential scan: read every table page, inspect rows. Cost is page access and cache misses.</li>
+<li><strong>With an index:</strong> <code>key → index entry → row locator → table page</code>. Entry = indexed key + locator + metadata.</li>
+<li><strong>Locator is engine-specific:</strong> PostgreSQL points to heap tuples; InnoDB secondaries store the clustered PK; LSM engines reconcile across memory and files.</li>
+<li><strong>Complexity:</strong> unindexed O(N) vs B-tree O(log&lt;sub&gt;B&lt;/sub&gt; N) + row fetch, with B in the hundreds.</li>
+</ul>
+<pre tabindex="0"><code>index size ≈ rows × (key + locator + overhead) ÷ fill factor
+e.g. 100M rows × ~56 B ÷ 0.70 ≈ 8 GB</code></pre></section><section class="s-the-optimizer-decides"><h2 id="the-optimizer-decides">The optimizer decides</h2><ul>
+<li><strong>Options:</strong> sequential scan, index scan, index-only scan, bitmap scan, parallel scan, scan + sort.</li>
+<li><strong>Index wins:</strong> for highly selective predicates (few matching rows).</li>
+<li><strong>Scan wins:</strong> small table, many matches, scattered rows, stale stats, expression/operator mismatch.</li>
+<li><strong>Read the plan:</strong> scan type, estimated vs actual rows, <code>Index Cond</code> vs <code>Filter</code>, sort nodes, buffers, heap fetches.</li>
+<li><strong>Bitmap scan:</strong> collect row locations from one or more indexes, combine, read pages in order. Between index scan and seq scan.</li>
+</ul>
+<p><strong>Warning:</strong> <code>EXPLAIN ANALYZE</code> executes the statement - wrap writes in a rolled-back transaction.</p>
+</section><section class="s-clustered-vs-secondary-and-hash"><h2 id="clustered-vs-secondary-and-hash">Clustered vs secondary, and hash</h2><ul>
+<li><strong>Clustered:</strong> defines row storage order (row at the leaf). One per table. Great locality for its ranges; wide/mutable keys bloat every secondary index.</li>
+<li><strong>Secondary:</strong> separate structure pointing to a locator or clustered key. Many allowed; non-covered columns need an extra fetch.</li>
+<li><strong>Engines differ:</strong> InnoDB clusters by PK; PostgreSQL tables are heaps even with a PK.</li>
+<li><strong>Good primary key:</strong> stable, narrow, unique, immutable. Random UUIDs hurt locality; time-ordered IDs create a hot right edge.</li>
+<li><strong>Hash index:</strong> <code>key → h(key) → bucket</code>; ~O(1) equality, but no order. Use only for pure equality with a proven advantage; otherwise B-tree.</li>
+</ul>
+</section><section class="s-clarifying-questions-decisions"><h2 id="clarifying-questions-decisions">Clarifying questions → decisions</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Example answer</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Top query shapes?</td>
+<td>User by email; latest posts by user</td>
+<td>Unique B-tree on email; <code>(user_id, created_at DESC)</code></td>
+</tr>
+<tr>
+<td>Equality, range, text, or location?</td>
+<td>Equality + time range</td>
+<td>B+ tree, key order matches range and sort</td>
+</tr>
+<tr>
+<td>How many rows match?</td>
+<td>1-50 of 100M</td>
+<td>Index valuable; <code>LIMIT</code> + cursor</td>
+</tr>
+<tr>
+<td>Read/write ratio?</td>
+<td>95% writes, append-heavy</td>
+<td>Consider LSM; budget compaction</td>
+</tr>
+<tr>
+<td>Search freshness?</td>
+<td>2 s lag OK</td>
+<td>DB + outbox/CDC → inverted index</td>
+</tr>
+<tr>
+<td>Returned columns?</td>
+<td>Four narrow columns</td>
+<td>Evaluate covering index</td>
+</tr>
+<tr>
+<td>Data distribution?</td>
+<td><code>ACTIVE</code> = 98% of rows</td>
+<td>Skip full status index; partial index on the rare subset</td>
+</tr>
+<tr>
+<td>Distance model?</td>
+<td>Earth distance, 5 km</td>
+<td>Geographic type + exact spherical predicate</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No secondary index</td>
+<td>Fastest writes, least storage</td>
+<td>Large scans for selective reads</td>
+</tr>
+<tr>
+<td>Clustered index</td>
+<td>Locality and range access for one order</td>
+<td>One order only; key affects every secondary</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Over-indexed table, slow writes:</strong> drop unused/redundant indexes.</li>
+<li><strong>Estimates far from actual:</strong> skew/correlation → refresh or extend statistics, rewrite query.</li>
+<li><strong>Missing FK/join index:</strong> joins and cascading deletes scan the child table.</li>
+<li><strong>New index causes latency or replica lag:</strong> online/concurrent build, headroom, throttle, monitor replicas.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Blinkit SDE-1 (Sep 2026): how does indexing work internally and why is it faster?</span></summary><div class="a"><p>Tables live in pages; a B+ tree holds sorted keys + row locators with large fan-out, so a lookup follows a few pages root → leaf, then fetches the row. Cost: storage and write maintenance. The optimizer may still scan - verify with <code>EXPLAIN</code>.</p>
+</div></details><details class="q"><summary><span>Tripjack SDE-1 (Aug 2026) / Arcesium (2025): clustered vs non-clustered.</span></summary><div class="a"><p>Clustered stores rows in key order (one per table, great range locality). Non-clustered is separate and points to a locator/clustered key (many allowed, extra fetch). InnoDB clusters by PK; PostgreSQL uses heaps.</p>
+</div></details><details class="q"><summary><span>Tide SDE-3 (2025): indexing, query optimization, B-tree vs B+ tree.</span></summary><div class="a"><p>Start from query shape and plan. B+ tree keeps routing keys inside and records at linked leaves for range scans. Composite: equality first, then range/order; keep it narrow; cover only when measured; check estimates, filters, sorts, buffers.</p>
+</div></details><details class="q"><summary><span>Why might a database ignore an existing index?</span></summary><div class="a"><p>Cheaper scan predicted: too many matches, small table, scattered rows, stale stats, mismatched expression/operator, or the index can&#39;t give the needed order.</p>
+</div></details><details class="q"><summary><span>Why is <code>LIKE &#39;%term%&#39;</code> hard for a B-tree?</span></summary><div class="a"><p>No known prefix to seek to. Use trigram or full-text indexes, or a search engine.</p>
+</div></details><details class="q"><summary><span>What happens when an indexed column is updated?</span></summary><div class="a"><p>Old entry removed/invalidated, new one added. MVCC keeps old versions until cleanup; LSM appends a new version and compacts later.</p>
+</div></details><details class="q"><summary><span>When is a sequential scan correct?</span></summary><div class="a"><p>Small table or a large fraction of rows - sequential pages beat random index lookups plus heap fetches.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="schema-design.html"><small>Previous</small>Schema Design: Keys, Indexes, Normalization</a><a class="next" href="btree-vs-lsm.html"><small>Next</small>B+ Tree vs LSM Tree</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#how-a-lookup-works">How a lookup works</a><a href="#the-optimizer-decides">The optimizer decides</a><a href="#clustered-vs-secondary-and-hash">Clustered vs secondary, and hash</a><a href="#clarifying-questions-decisions">Clarifying questions → decisions</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

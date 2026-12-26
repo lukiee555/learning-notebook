@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Booking: CAP per Feature · System Design</title>
+<meta name="description" content="One product, mixed guarantees: AP catalog and search, CP seat ownership, idempotent payment saga - and what each does during a partition.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details open><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html" aria-current="page">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / Design Questions</p><h1>Ticket Booking: CAP per Feature</h1><p>One product, mixed guarantees: AP catalog and search, CP seat ownership, idempotent payment saga - and what each does during a partition.</p><p class="chips"><span>Operation matrix</span><span>Seat state machine</span><span>Unknown outcomes</span><span>Healing audits</span><span>Fault testing</span></p><p class="meta">Added 18 Oct 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/questions/feature-level-cap-decisions-ticket-booking.webp" aria-label="Open image full size"><img src="../media/system-design/questions/feature-level-cap-decisions-ticket-booking.webp" alt="Ticket-booking architecture with AP catalog and search paths, CP reservation and payment paths, partition behavior, healing, and failure mitigation." loading="lazy" decoding="async"></button><figcaption>Feature-level CAP decisions: ticket booking</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li>Event details, search, reviews, analytics → AP with bounded staleness.</li>
+<li>Seat ownership → CP: one ordered <code>AVAILABLE → HELD → CONFIRMED</code> transition; minority returns 503.</li>
+<li>Payment → durable intent + idempotency + status lookup + compensation, never blind retry.</li>
+<li>A timeout is an <strong>unknown outcome</strong>, not a failure.</li>
+<li>After healing: catch up, reconcile, resolve UNKNOWN payments, audit invariants.</li>
+</ul>
+</section><section class="s-requirements-decisions"><h2 id="requirements-decisions">Requirements → decisions</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Answer</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Never conflict?</td>
+<td>No double seat owners</td>
+<td>CP, one ordered authority</td>
+</tr>
+<tr>
+<td>Event details stale?</td>
+<td>Minutes OK</td>
+<td>Local cache/replica, AP</td>
+</tr>
+<tr>
+<td>Both regions reserve during partition?</td>
+<td>No</td>
+<td>Only quorum side; minority rejects</td>
+</tr>
+<tr>
+<td>Unavailable vs double booking?</td>
+<td>Unavailable</td>
+<td>Retryable 503</td>
+</tr>
+<tr>
+<td>See own profile/cart update?</td>
+<td>Yes</td>
+<td>Session / min-version token</td>
+</tr>
+<tr>
+<td>Review conflicts mergeable?</td>
+<td>Yes</td>
+<td>Accept locally, merge later</td>
+</tr>
+<tr>
+<td>Payments reconcilable later?</td>
+<td>Not safely</td>
+<td>Durable ledger + idempotency + audit</td>
+</tr>
+<tr>
+<td>No majority reachable?</td>
+<td>Reservations stop, browsing continues</td>
+<td>Degrade by feature</td>
+</tr>
+<tr>
+<td>Client after timeout?</td>
+<td>Retry same key / query status</td>
+<td>Dedupe records + status APIs</td>
+</tr>
+<tr>
+<td>Latency?</td>
+<td>Catalog p99 &lt; 100 ms; reserve &lt; 500 ms</td>
+<td>Local AP reads; quorum over selected regions</td>
+</tr>
+</tbody></table>
+</div><pre tabindex="0"><code>per endpoint: authoritative state · invariant · allowed staleness · partition response
+· consistency model · retry/unknown semantics · healing · metrics + fault test</code></pre></section><section class="s-architecture-and-data"><h2 id="architecture-and-data">Architecture and data</h2><pre tabindex="0"><code>Clients → Global DNS/LB → Regions A/B/C → regional API/BFF
+  → Event Catalog  → async replicas + cache          (AP)
+  → Search/Recs    → derived index                    (AP)
+  → Reservation    → consensus group, seat inventory  (CP)
+  → Payment        → durable ledger + provider        (CP-sensitive)
+  → Outbox/stream  → analytics, email, invalidation   (AP)
+
+SeatInventory(event_id, seat_id PK, state, reservation_id, held_by_user_id,
+              lease_expires_at, version)
+Reservation(reservation_id, event_id, seat_id, user_id, status, idempotency_key UNIQUE, version, expires_at)
+PaymentIntent(payment_id, reservation_id, idempotency_key UNIQUE, provider_reference,
+              state CREATED|PROCESSING|SUCCEEDED|FAILED|UNKNOWN, amount, version)</code></pre></section><section class="s-flows"><h2 id="flows">Flows</h2><ul>
+<li><strong>Event details (AP):</strong> nearest region → cache/local replica → return with <code>version</code>/<code>lastUpdatedAt</code>. In a partition keep serving; replay invalidations later. Never use browse state as seat proof.</li>
+<li><strong>Reserve seat (CP):</strong> route to reservation leader → validate state and hold expiry → append <code>AVAILABLE → HELD</code> to consensus log → majority commit → return version → outbox event.</li>
+<li><strong>Hold expiry:</strong> <code>lease_expires_at</code> in authoritative state; delay queue only as optimization; sweeper repairs missed timers; fence by version.</li>
+<li><strong>Payment saga:</strong> durable intent → <code>PAYMENT_PENDING</code> → provider with idempotency key → persist result → <code>CONFIRMED</code> → outbox. On timeout: mark UNKNOWN, query provider, never charge with a new key, refund if confirmation fails.</li>
+</ul>
+<pre tabindex="0"><code>UPDATE seat_inventory SET state='HELD', reservation_id=:r, held_by_user_id=:u,
+       lease_expires_at=:exp, version=version+1
+WHERE event_id=:e AND seat_id=:s AND state='AVAILABLE' AND version=:v;
+
+POST /v1/reservations  Idempotency-Key: ...
+201 Created · 409 Conflict (taken) · 503 Retry-Later (no quorum) · 202 Processing (query status)</code></pre></section><section class="s-partition-time-behavior"><h2 id="partition-time-behavior">Partition-time behavior</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Majority side</th>
+<th>Isolated side</th>
+<th>Client sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Event details</td>
+<td>Serve local</td>
+<td>Serve local</td>
+<td>200, maybe stale</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Last index</td>
+<td>Last index</td>
+<td>200, fresher later</td>
+</tr>
+<tr>
+<td>Reviews</td>
+<td>Accept</td>
+<td>Accept</td>
+<td>201/202, merge later</td>
+</tr>
+<tr>
+<td>Seat reservation</td>
+<td>Commit with quorum</td>
+<td>Reject/redirect</td>
+<td>201 or 503</td>
+</tr>
+<tr>
+<td>Seat map browse</td>
+<td>Possibly stale</td>
+<td>Possibly stale</td>
+<td>Marked non-final</td>
+</tr>
+<tr>
+<td>Payment status</td>
+<td>Authoritative ledger</td>
+<td>Known state or unknown</td>
+<td>No false success/failure</td>
+</tr>
+<tr>
+<td>Payment capture</td>
+<td>Authoritative workflow</td>
+<td>Reject or queue safely</td>
+<td>Idempotent retry/status</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Buffer</td>
+<td>Buffer</td>
+<td>Eventual</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-healing-observability-testing"><h2 id="healing-observability-testing">Healing, observability, testing</h2><ul>
+<li><strong>Heal:</strong> re-form consensus, verify seat/reservation logs, replay catalog CDC, reconcile AP data, resolve UNKNOWN payments, rebuild indexes/caches, audit invariants, compare regions, clear partition-mode only when repair metrics are normal.</li>
+<li><strong>Metrics:</strong> leader changes, election time, quorum failures, rejected-for-quorum requests, fencing rejections, replica lag, stale-read age, session failures, sibling counts, hinted-handoff and repair backlog, unknown-outcome rate, dedupe hits, double-booking count (must stay 0), time in partition mode.</li>
+<li><strong>Tests:</strong> cut inter-region links, asymmetric partitions, delays past timeouts, leader pause, stale-leader writes, majority loss, dual-side AP writes, lost responses + retries, heal and converge, Jepsen-style history checks. Process kills alone aren&#39;t enough.</li>
+</ul>
+<pre tabindex="0"><code>-- no seat with two confirmed owners
+SELECT event_id, seat_id, COUNT(*) FROM reservations
+WHERE status='CONFIRMED' GROUP BY event_id, seat_id HAVING COUNT(*) &gt; 1;</code></pre></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Timeout causes duplicate charge:</strong> idempotency key + status lookup.</li>
+<li><strong>Retry storm after quorum loss:</strong> Retry-After, backoff + jitter, circuit breakers, shedding.</li>
+<li><strong>Stale cache bypasses CP DB:</strong> revalidate at the transactional boundary.</li>
+<li><strong>API hangs without majority:</strong> deadlines, clear retryable errors, partition-mode routing.</li>
+<li><strong>Catalog and inventory share one policy:</strong> split domains and contracts.</li>
+<li><strong>Payment marked failed after timeout:</strong> persist UNKNOWN; query by key/reference.</li>
+<li><strong>Duplicate outbox side effects:</strong> stable event IDs, idempotent consumers.</li>
+<li><strong>Missing outbox event:</strong> transactional outbox/CDC + replay.</li>
+<li><strong>Unclear client contract:</strong> distinguish rejection from unknown; status endpoint.</li>
+<li><strong>Only process kills tested:</strong> inject link loss, latency, regional isolation.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Agoda Senior SE: flight booking - CAP, concurrent seats, failures, testing.</span></summary><div class="a"><p>Search/schedules AP; seat reservation CP via leader/quorum; payment intent + idempotency + status + saga. Minority rejects - no double booking. Test concurrency, lost responses, stale leader, majority loss, healing.</p>
+</div></details><details class="q"><summary><span>Nike SDE 3: online store with both consistency and availability paths.</span></summary><div class="a"><p>AP: catalog, media, recs, search, reviews, analytics. CP: coupon redemption, final stock, order state, ledger. Checkout revalidates; idempotency, outbox, explicit partition responses, recovery audits.</p>
+</div></details><details class="q"><summary><span>Target Backend L4 (Sep 2025): CAP in e-commerce/promotions.</span></summary><div class="a"><p>Browse and recommendations AP; coupon limits CP or escrow; inventory confirmation CP; order/payment CP-sensitive; analytics AP.</p>
+</div></details><details class="q"><summary><span>What should a client do after a write timeout?</span></summary><div class="a"><p>Treat it as unknown: retry with the same idempotency key, query status, or conditional read - never a new non-idempotent request.</p>
+</div></details><details class="q"><summary><span>When is a single write region a good design?</span></summary><div class="a"><p>Writes rarer than reads, strong invariant, simplicity matters: regional reads from replicas, mutations to home region, fenced failover.</p>
+</div></details><details class="q"><summary><span>What can you cache in a CP booking system?</span></summary><div class="a"><p>Event metadata and browse seat maps - never final ownership; revalidate at the CP store.</p>
+</div></details><details class="q"><summary><span>Is payment simply &quot;CP&quot;?</span></summary><div class="a"><p>It&#39;s consistency-sensitive but spans an external provider: durable ledger/intents, idempotency, reconciliation, compensation.</p>
+</div></details><details class="q"><summary><span>How do you test a CAP claim?</span></summary><div class="a"><p>Define the history property, inject real network faults, record invocation/response and versions, check with a history checker; test retries, stale leaders, healing.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="url-shortener-failures.html"><small>Previous</small>URL Shortener: Failures and Operations</a><a class="next" href="product-details-cache.html"><small>Next</small>Product Details Cache</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#requirements-decisions">Requirements → decisions</a><a href="#architecture-and-data">Architecture and data</a><a href="#flows">Flows</a><a href="#partition-time-behavior">Partition-time behavior</a><a href="#healing-observability-testing">Healing, observability, testing</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

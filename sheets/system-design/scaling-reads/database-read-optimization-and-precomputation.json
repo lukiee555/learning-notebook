@@ -1,0 +1,338 @@
+{
+ "title": "Faster Reads Inside the Database",
+ "subtitle": "Measure, fix the query, then prepare answers in advance",
+ "aside": "Most slow reads need a better index, not another server.",
+ "icon": "search",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Measure first",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Look at",
+       "It may mean"
+      ],
+      [
+       "p95 and p99",
+       "Some users wait"
+      ],
+      [
+       "CPU",
+       "Heavy queries"
+      ],
+      [
+       "Disk reads, low cache hits",
+       "Too little memory, or full scans"
+      ],
+      [
+       "Connections",
+       "Pool is missing"
+      ],
+      [
+       "Locks",
+       "Long transactions"
+      ],
+      [
+       "Slow query log",
+       "Where to begin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One index changes the plan",
+   "span": 7,
+   "blocks": [
+    {
+     "code": "SELECT id, title FROM posts\nWHERE user_id = 123\nORDER BY created_at DESC LIMIT 20;"
+    },
+    {
+     "title": "Rows the database reads",
+     "bars": [
+      [
+       "No index",
+       100,
+       "1,000,000 and a sort",
+       "red"
+      ],
+      [
+       "With index",
+       1,
+       "20",
+       "green"
+      ]
+     ]
+    },
+    {
+     "text": "Index: **(user_id, created_at DESC)**"
+    }
+   ]
+  },
+  {
+   "title": "Which index",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Type",
+       "Example",
+       "Cost"
+      ],
+      [
+       "One column",
+       "(user_id)",
+       "Still sorts"
+      ],
+      [
+       "Composite",
+       "(user_id, created_at DESC)",
+       "Order of columns matters"
+      ],
+      [
+       "Covering",
+       "... INCLUDE (title)",
+       "Larger"
+      ],
+      [
+       "Partial",
+       "... WHERE deleted_at IS NULL",
+       "Only for queries with that filter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shape of the query",
+   "span": 5,
+   "blocks": [
+    {
+     "crosses": [
+      "A query for each row (N+1)",
+      "SELECT *",
+      "A function on the column",
+      "OFFSET 100000"
+     ]
+    },
+    {
+     "checks": [
+      "JOIN or one batch",
+      "Only the columns you need",
+      "A plain range on the column",
+      "Continue after the last row (cursor)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Denormalize",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "posts",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "u": {
+        "t": "users",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "v": {
+        "t": "post + author name",
+        "s": "one read",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "v"
+       ],
+       [
+        "u",
+        "v"
+       ]
+      ]
+     }
+    },
+    {
+     "crosses": [
+      "The name must be updated in many places"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Precompute",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "How fresh",
+       "For"
+      ],
+      [
+       "In the same write",
+       "Exact",
+       "Counters"
+      ],
+      [
+       "From change events",
+       "Seconds",
+       "Feeds, product ratings"
+      ],
+      [
+       "Scheduled job",
+       "Minutes or hours",
+       "Dashboards"
+      ]
+     ]
+    },
+    {
+     "text": "Show \"updated 5 minutes ago\", and be able to rebuild it from the source."
+    }
+   ]
+  },
+  {
+   "title": "Separate read model (CQRS)",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Write",
+       "icon": "user"
+      },
+      {
+       "t": "Main database",
+       "s": "normalized",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "Change events",
+       "tone": "yellow",
+       "icon": "queue"
+      },
+      {
+       "t": "Projector",
+       "s": "builds the view",
+       "tone": "orange",
+       "icon": "gear"
+      },
+      {
+       "t": "Read model",
+       "s": "one table per screen",
+       "tone": "purple",
+       "icon": "db"
+      },
+      {
+       "t": "API",
+       "s": "fast",
+       "tone": "teal",
+       "icon": "bolt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bigger machine",
+   "span": 5,
+   "blocks": [
+    {
+     "checks": [
+      "More RAM: data stays in memory",
+      "Faster disk, connection pool",
+      "Often the cheapest first step"
+     ]
+    },
+    {
+     "crosses": [
+      "One day it is the biggest machine"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "View is old",
+       "Refresh more often, or use events"
+      ],
+      [
+       "Refresh overloads the DB",
+       "Update only what changed"
+      ],
+      [
+       "Wrong column order",
+       "Filter with = first, then sort"
+      ],
+      [
+       "Too many indexes",
+       "Remove unused ones"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Order",
+  "steps": [
+   [
+    "Look at the plan",
+    "find the cause"
+   ],
+   [
+    "Fix the query",
+    "and the index"
+   ],
+   [
+    "Precompute",
+    "costly, repeated reads"
+   ],
+   [
+    "Cache, replicas",
+    "then"
+   ],
+   [
+    "Shard",
+    "last"
+   ]
+  ],
+  "inOrder": true
+ }
+}

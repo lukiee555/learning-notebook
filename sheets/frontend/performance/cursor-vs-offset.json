@@ -1,0 +1,156 @@
+{
+ "title": "Cursor or Offset",
+ "subtitle": "What happens when a new post arrives between two pages",
+ "aside": "Offset counts rows. A cursor remembers where you stopped.",
+ "icon": "doc",
+ "panels": [
+  {
+   "title": "Page 1, then post 101 arrives",
+   "span": 12,
+   "blocks": [
+    {
+     "array": {
+      "label": "first",
+      "index": false,
+      "cells": [
+       "100",
+       "99",
+       "98",
+       "97",
+       "96",
+       "95",
+       "94",
+       "93",
+       "92",
+       "91"
+      ],
+      "marks": {
+       "0": "blue",
+       "1": "blue",
+       "2": "blue",
+       "3": "blue",
+       "4": "blue"
+      }
+     }
+    },
+    {
+     "text": "You saw 100 to 96. Then someone posts **101** and every row moves one place."
+    }
+   ]
+  },
+  {
+   "title": "Offset: post 96 again",
+   "span": 6,
+   "blocks": [
+    {
+     "array": {
+      "index": false,
+      "cells": [
+       "101",
+       "100",
+       "99",
+       "98",
+       "97",
+       "96",
+       "95",
+       "94",
+       "93",
+       "92"
+      ],
+      "marks": {
+       "0": "yellow",
+       "5": "red",
+       "6": "orange",
+       "7": "orange",
+       "8": "orange",
+       "9": "orange"
+      }
+     }
+    },
+    {
+     "code": "LIMIT 5 OFFSET 5  →  96 95 94 93 92"
+    },
+    {
+     "crosses": [
+      "Shows a post twice, or skips one after a delete",
+      "Deep pages are slow: it reads all rows before"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cursor: goes on correctly",
+   "span": 6,
+   "blocks": [
+    {
+     "array": {
+      "index": false,
+      "cells": [
+       "101",
+       "100",
+       "99",
+       "98",
+       "97",
+       "96",
+       "95",
+       "94",
+       "93",
+       "92",
+       "91"
+      ],
+      "marks": {
+       "0": "yellow",
+       "6": "green",
+       "7": "green",
+       "8": "green",
+       "9": "green",
+       "10": "green"
+      }
+     }
+    },
+    {
+     "code": "WHERE id < 96 LIMIT 5  →  95 94 93 92 91"
+    },
+    {
+     "checks": [
+      "No repeats, same speed on every page"
+     ]
+    },
+    {
+     "crosses": [
+      "No jump to page 7"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In a real app",
+   "span": 12,
+   "blocks": [
+    {
+     "code": "SELECT * FROM posts WHERE (created_at, id) < (:time, :id)\nORDER BY created_at DESC, id DESC LIMIT 10;      -- index (created_at DESC, id DESC)"
+    },
+    {
+     "text": "The **id** breaks ties when two posts have the same time. If ranking changes the order, keep a snapshot of the feed."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Choose",
+  "steps": [
+   [
+    "Feed, chat, endless list?",
+    "Cursor"
+   ],
+   [
+    "Admin table with page numbers?",
+    "Offset"
+   ],
+   [
+    "List order keeps changing?",
+    "Save a snapshot"
+   ]
+  ]
+ }
+}

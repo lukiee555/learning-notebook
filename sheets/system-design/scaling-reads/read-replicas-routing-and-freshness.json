@@ -1,0 +1,296 @@
+{
+ "title": "Read Replicas",
+ "subtitle": "More copies for reading, one place for writing",
+ "aside": "Replicas add read capacity. They do not add write capacity.",
+ "icon": "db",
+ "tall": true,
+ "steps": [
+  "Reads or writes?",
+  "Where is the limit?",
+  "Add replicas",
+  "Choose routing",
+  "Read your writes",
+  "Plan failover"
+ ],
+ "panels": [
+  {
+   "title": "Design",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "p": {
+        "t": "Primary",
+        "s": "all writes",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "r": {
+        "t": "Read router",
+        "s": "picks a copy",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "x": {
+        "t": "Replica 1",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "y": {
+        "t": "Replica 2",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "p",
+        "write"
+       ],
+       [
+        "a",
+        "r",
+        "read"
+       ],
+       [
+        "r",
+        "x"
+       ],
+       [
+        "p",
+        "y"
+       ],
+       [
+        "p",
+        "x"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Check that the reads really are the problem: high CPU, slow p95, many connections."
+    }
+   ]
+  },
+  {
+   "title": "How to pick a replica",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Healthy and not too far behind",
+      "Same region or zone",
+      "Least busy, or in turn",
+      "Heavy reports get their own copy",
+      "None is good? Use the primary, with a limit"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lag",
+   "span": 7,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "User",
+       "Primary",
+       "Replica"
+      ],
+      "messages": [
+       [
+        "User",
+        "Primary",
+        "change name: saved"
+       ],
+       [
+        "User",
+        "Replica",
+        "read name: old!"
+       ],
+       [
+        "Primary",
+        "Replica",
+        "change arrives",
+        "dashed"
+       ],
+       [
+        "User",
+        "Replica",
+        "read name: new"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Usually milliseconds, but it can be seconds under load."
+    }
+   ]
+  },
+  {
+   "title": "See your own change",
+   "span": 5,
+   "blocks": [
+    {
+     "numbered": [
+      "**Primary for a while:** simple and safe",
+      "**Version token:** the write returns a position, read only from a copy that has it",
+      "**Wait** a moment for the copy, if speed does not matter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Async or sync",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Async",
+       "Sync"
+      ],
+      [
+       "Write waits for",
+       "Primary only",
+       "At least one copy"
+      ],
+      [
+       "Speed",
+       "Fast",
+       "Slower"
+      ],
+      [
+       "Primary dies",
+       "Last writes may be lost",
+       "A copy has them"
+      ],
+      [
+       "Replica reads",
+       "May be old",
+       "May still be old: saved is not yet visible"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Failover",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Primary stops answering",
+       "tone": "red"
+      },
+      {
+       "t": "Fence it",
+       "s": "no more writes",
+       "tone": "orange"
+      },
+      {
+       "t": "Promote the best replica",
+       "tone": "green"
+      },
+      {
+       "t": "Point clients and copies to it",
+       "tone": "blue"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "Good and bad",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "More reads",
+         "Closer to users",
+         "A copy to take over"
+        ]
+       }
+      ],
+      [
+       {
+        "crosses": [
+         "Reads can be old",
+         "More to run and pay for",
+         "Schema changes need care"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "Lag per replica, p95 and p99, not the average",
+      "Load on each copy and on the primary",
+      "Failover time, connection errors"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Send the read to",
+  "steps": [
+   [
+    "Just saved it?",
+    "Primary"
+   ],
+   [
+    "Money, stock?",
+    "Primary"
+   ],
+   [
+    "Feed, search, report?",
+    "Replica"
+   ],
+   [
+    "Replica too far behind?",
+    "Another one, or primary"
+   ]
+  ]
+ }
+}

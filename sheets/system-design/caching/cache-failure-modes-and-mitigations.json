@@ -1,0 +1,334 @@
+{
+ "title": "When Caches Fail",
+ "subtitle": "Six failures, what each does to the database, and the fix",
+ "aside": "Plan for the day the cache is empty or gone. Always protect the database.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "Stampede",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "One hot key expires and everyone goes to the database at once."
+    },
+    {
+     "svg": "<svg viewBox=\"0 0 320 78\"><path d=\"M8 4v62h304\" fill=\"none\" stroke=\"#8c8175\" stroke-width=\"1.5\"/><path d=\"M8 32h304\" stroke=\"#5b4e9a\" stroke-dasharray=\"5 4\"/><path d=\"M8 58h100c14 0 16-46 34-48s22 40 40 46 60 2 130 2v8H8z\" fill=\"#f9e7e3\" stroke=\"#b04a40\" stroke-width=\"2\"/><text x=\"308\" y=\"27\" text-anchor=\"end\" font-size=\"11\" fill=\"#5b4e9a\">database limit</text><text x=\"186\" y=\"16\" font-size=\"11\" fill=\"#b04a40\">TTL ends</text></svg>"
+    },
+    {
+     "checks": [
+      "Single-flight: one request loads, others wait",
+      "Serve the old value while refreshing",
+      "Refresh early, at a random time"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Avalanche",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Many keys expire together, or the cache restarts empty."
+    },
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Key A",
+        "s": "expired",
+        "tone": "red",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Key B",
+        "s": "expired",
+        "tone": "red",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Key C",
+        "s": "expired",
+        "tone": "red",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "s": "sudden load",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "d"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "c",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Jitter: TTL × random(0.8 to 1.2)",
+      "Warm the cache in stages",
+      "Cap refreshes per second"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Penetration",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "Requests for things that do not exist always miss."
+    },
+    {
+     "flow": [
+      {
+       "t": "GET /product/999",
+       "s": "not real",
+       "tone": "red"
+      },
+      {
+       "t": "Cache",
+       "s": "miss",
+       "tone": "yellow"
+      },
+      {
+       "t": "Database",
+       "s": "wasted work",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Cache \"not found\" for 1 to 5 minutes",
+      "Reject invalid IDs at the edge",
+      "Bloom filter: may say yes wrongly, never no wrongly"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cache outage",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Clients",
+      {
+       "t": "Cache",
+       "s": "down",
+       "tone": "red"
+      },
+      {
+       "t": "Database",
+       "s": "all traffic",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Timeout and circuit breaker",
+      "Limited fallback to the database",
+      "Shed work that can wait",
+      "Stale data or a second cache, if safe"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hot key",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "Many clients",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Node 1",
+        "s": "product:123",
+        "tone": "red",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Node 2",
+        "s": "idle",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "d": {
+        "t": "Node 3",
+        "s": "idle",
+        "tone": "green",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "a",
+        "all"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Small cache inside each server",
+      "Copy the key to several nodes",
+      "Single-flight and rate limits"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cold start or rebalancing",
+   "span": 4,
+   "blocks": [
+    {
+     "text": "New or moved nodes start empty, so misses jump."
+    },
+    {
+     "bars": [
+      [
+       "Normal",
+       12,
+       "12% miss",
+       "green"
+      ],
+      [
+       "Moving",
+       85,
+       "85% miss",
+       "red"
+      ],
+      [
+       "Warm",
+       15,
+       "15% miss",
+       "green"
+      ]
+     ]
+    },
+    {
+     "checks": [
+      "Shift traffic slowly, preload popular keys",
+      "Consistent hashing moves fewer keys"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Runbook",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Detect",
+       "s": "hit ratio, misses"
+      },
+      {
+       "t": "Protect",
+       "s": "breaker, rate limit",
+       "tone": "red"
+      },
+      {
+       "t": "Degrade",
+       "s": "serve stale",
+       "tone": "yellow"
+      },
+      {
+       "t": "Warm up",
+       "s": "slowly",
+       "tone": "orange"
+      },
+      {
+       "t": "Verify",
+       "s": "back to normal",
+       "tone": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alert on (examples)",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Hit ratio stays under 80%, or refill rate jumps",
+      "Database load 2 to 5 times normal",
+      "One key with unusual traffic, cache errors"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Match the symptom",
+  "steps": [
+   [
+    "One key expired?",
+    "Single-flight"
+   ],
+   [
+    "Many expired together?",
+    "TTL jitter"
+   ],
+   [
+    "Keys do not exist?",
+    "Cache the miss"
+   ],
+   [
+    "One key too popular?",
+    "Copy it, near cache"
+   ],
+   [
+    "Cache is down?",
+    "Limit the fallback"
+   ]
+  ]
+ }
+}

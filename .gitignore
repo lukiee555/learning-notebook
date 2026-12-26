@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+
+# Files waiting to be filed, and the originals after filing
+/inbox/*
+!/inbox/README.md
+
+# Stays on this Mac
+/STATUS.md
+/MERGES.md

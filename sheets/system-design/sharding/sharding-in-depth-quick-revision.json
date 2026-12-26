@@ -1,0 +1,325 @@
+{
+ "title": "Sharding",
+ "subtitle": "Split one database over many machines",
+ "aside": "More room, but every wrong choice gets expensive.",
+ "icon": "db",
+ "tall": true,
+ "steps": [
+  "Prove the limit",
+  "Know the queries",
+  "Choose the key",
+  "Choose the strategy",
+  "Stay on one shard",
+  "Plan moving and failures"
+ ],
+ "panels": [
+  {
+   "title": "Words",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Word",
+       "Means"
+      ],
+      [
+       "Partition",
+       "Split inside one database"
+      ],
+      [
+       "Shard",
+       "Split over machines"
+      ],
+      [
+       "Replica",
+       "The same data again"
+      ],
+      [
+       "Vertical split",
+       "Other columns or areas"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Data does not fit",
+      "Too many writes for one primary",
+      "Rules about where data lives"
+     ]
+    },
+    {
+     "crosses": [
+      "Not before indexes, a bigger machine, cache, replicas and archiving"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The key",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Many values, even load",
+      "In every common query",
+      "Never changes"
+     ]
+    },
+    {
+     "table": [
+      [
+       "Good",
+       "Bad"
+      ],
+      [
+       "user_id, tenant_id",
+       "status, country, date"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Architecture",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App + router",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "m": {
+        "t": "Shard map",
+        "tone": "red",
+        "icon": "doc",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "x": {
+        "t": "Shard 0",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "y": {
+        "t": "Shard 1",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "z": {
+        "t": "Shard 2",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "e": {
+        "t": "Events",
+        "s": "search, totals",
+        "tone": "blue",
+        "icon": "queue",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "m",
+        "a",
+        "",
+        "dashed"
+       ],
+       [
+        "a",
+        "x"
+       ],
+       [
+        "a",
+        "y"
+       ],
+       [
+        "a",
+        "z"
+       ],
+       [
+        "z",
+        "e"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Each shard sends its changes to search, cache and totals."
+    }
+   ]
+  },
+  {
+   "title": "Strategies",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Strategy",
+       "Good for",
+       "Problem"
+      ],
+      [
+       "Hash",
+       "Even load",
+       "Ranges"
+      ],
+      [
+       "Range",
+       "Ranges",
+       "Newest is hot"
+      ],
+      [
+       "Consistent hash, buckets",
+       "Growing",
+       "More to manage"
+      ],
+      [
+       "Directory",
+       "Special customers",
+       "Extra lookup"
+      ],
+      [
+       "Region",
+       "Local data laws",
+       "Uneven"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Work across shards",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "**Read all:** in parallel, time limit, merge",
+      "**Better:** results prepared from events",
+      "**Write:** saga with undo steps, and idempotency",
+      "**Two-phase commit:** only if nothing else works"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Moving data",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Copy",
+       "tone": "blue"
+      },
+      {
+       "t": "Catch up",
+       "tone": "yellow"
+      },
+      {
+       "t": "Check",
+       "tone": "orange"
+      },
+      {
+       "t": "New map",
+       "tone": "green"
+      },
+      {
+       "t": "Keep old",
+       "s": "for a while",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "text": "With hash % N, almost everything moves. With buckets, only what must."
+    }
+   ]
+  },
+  {
+   "title": "How many shards?",
+   "span": 7,
+   "blocks": [
+    {
+     "code": "1B users × 1 KB × 2 (with indexes) = 2 TB\nstorage: 2 TB ÷ 500 GB             = 4\nwrites:  50,000/s ÷ 5,000          = 10\nreads:   200,000/s ÷ 20,000        = 10\ntake the largest                   = 10 shards\n+ 2 replicas each                  = 30 servers"
+    }
+   ]
+  },
+  {
+   "title": "Watch per shard",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Size, requests, p99",
+      "Largest compared with average",
+      "Hottest keys and customers",
+      "Replica lag",
+      "Move progress"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "In the interview",
+  "steps": [
+   [
+    "Why?",
+    "One primary cannot take it"
+   ],
+   [
+    "Key?",
+    "Matches the common query"
+   ],
+   [
+    "Strategy?",
+    "Hash with buckets"
+   ],
+   [
+    "Cross-shard?",
+    "Events, prepared views"
+   ],
+   [
+    "Growth?",
+    "Move buckets online"
+   ]
+  ]
+ }
+}

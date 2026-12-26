@@ -1,0 +1,332 @@
+{
+ "title": "Eight Patterns That Solve Most Designs",
+ "subtitle": "Spot the problem, then reach for its pattern",
+ "aside": "Real systems mix several. Start simple and add one when you need it.",
+ "icon": "star",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Realtime updates",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      "Event",
+      {
+       "t": "Pub/sub",
+       "s": "Redis, Kafka",
+       "tone": "purple",
+       "icon": "queue"
+      },
+      {
+       "t": "Gateway",
+       "s": "open connections",
+       "tone": "yellow",
+       "icon": "server"
+      },
+      {
+       "t": "Phones",
+       "tone": "green",
+       "icon": "phone"
+      }
+     ]
+    },
+    {
+     "points": [
+      "**SSE:** server to client. **WebSocket:** both ways",
+      "Chat, live scores, tracking"
+     ]
+    },
+    {
+     "crosses": [
+      "Open connections, reconnects and slow readers to handle"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Long tasks",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Request",
+       "s": "answer 202 now"
+      },
+      {
+       "t": "Queue",
+       "tone": "purple",
+       "icon": "queue"
+      },
+      {
+       "t": "Worker",
+       "tone": "orange",
+       "icon": "gear"
+      },
+      {
+       "t": "Result",
+       "s": "poll or webhook",
+       "tone": "green",
+       "icon": "doc"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Retries, dead-letter queue, status, cancel",
+      "Video, reports, imports"
+     ]
+    },
+    {
+     "crosses": [
+      "Finishes later, more parts to watch"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contention",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Tool",
+       "When"
+      ],
+      [
+       "Atomic update",
+       "First choice, one database"
+      ],
+      [
+       "Version check",
+       "Conflicts are rare"
+      ],
+      [
+       "Row lock",
+       "Conflicts are common"
+      ],
+      [
+       "Queue per key",
+       "Very hot item"
+      ],
+      [
+       "Distributed lock",
+       "Several systems, use fencing"
+      ]
+     ]
+    },
+    {
+     "text": "Seats, stock, unique names."
+    }
+   ]
+  },
+  {
+   "title": "Large files",
+   "span": 6,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Server",
+       "Storage"
+      ],
+      "messages": [
+       [
+        "App",
+        "Server",
+        "I want to upload"
+       ],
+       [
+        "Server",
+        "App",
+        "signed URL",
+        "dashed"
+       ],
+       [
+        "App",
+        "Storage",
+        "upload directly"
+       ],
+       [
+        "Storage",
+        "Server",
+        "done: save details in the DB",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Large files go in parts, downloads through a CDN."
+    }
+   ]
+  },
+  {
+   "title": "Scaling reads",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Index",
+       "tone": "green"
+      },
+      {
+       "t": "Copies",
+       "tone": "blue"
+      },
+      {
+       "t": "Cache",
+       "tone": "orange"
+      },
+      {
+       "t": "CDN",
+       "tone": "teal"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Try them from left to right",
+      "Product pages, feeds"
+     ]
+    },
+    {
+     "crosses": [
+      "Copies can be old"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scaling writes",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Queue",
+       "s": "absorb peaks",
+       "tone": "purple"
+      },
+      {
+       "t": "Batch",
+       "s": "write together",
+       "tone": "yellow"
+      },
+      {
+       "t": "Shard",
+       "s": "split by key",
+       "tone": "blue"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Logs, clicks, sensor data"
+     ]
+    },
+    {
+     "crosses": [
+      "Cross-shard work and moving data get hard"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Many steps (saga)",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Reserve",
+       "tone": "blue"
+      },
+      {
+       "t": "Charge",
+       "tone": "yellow"
+      },
+      {
+       "t": "Ship",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "text": "If a step fails, undo the earlier ones: refund, then release."
+    },
+    {
+     "points": [
+      "**Orchestration:** one coordinator, easier to follow",
+      "**Choreography:** services react to events"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nearby",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "My location",
+       "tone": "blue",
+       "icon": "user"
+      },
+      {
+       "t": "Map cells",
+       "s": "geohash, H3",
+       "tone": "green",
+       "icon": "search"
+      },
+      {
+       "t": "Exact distance",
+       "tone": "yellow"
+      },
+      {
+       "t": "Nearest first",
+       "tone": "purple"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Rides, delivery, shops around me"
+     ]
+    },
+    {
+     "crosses": [
+      "Moving objects mean constant index updates"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "How to use them",
+  "steps": [
+   [
+    "Find the hard part",
+    "one sentence"
+   ],
+   [
+    "Name the pattern",
+    "why it fits"
+   ],
+   [
+    "Draw it",
+    "simplest version"
+   ],
+   [
+    "Give the cost",
+    "what gets harder"
+   ]
+  ],
+  "inOrder": true
+ }
+}

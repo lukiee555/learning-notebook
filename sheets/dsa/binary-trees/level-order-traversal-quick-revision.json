@@ -1,0 +1,27 @@
+{
+  "title": "Level Order Traversal",
+  "subtitle": "Visit a tree level by level with a queue (BFS)",
+  "aside": "\"Level by level\" or \"nearest first\" means a queue",
+  "panels": [
+    { "title": "The idea", "span": 4, "blocks": [
+      { "graph": { "round": true, "nodes": {
+        "3": { "t": "3", "at": [3, 1], "tone": "blue" }, "9": { "t": "9", "at": [2, 2], "tone": "green" }, "20": { "t": "20", "at": [4, 2], "tone": "green" },
+        "15": { "t": "15", "at": [3, 3], "tone": "orange" }, "7": { "t": "7", "at": [5, 3], "tone": "orange" } },
+        "edges": [["3", "9", "", "line"], ["3", "20", "", "line"], ["20", "15", "", "line"], ["20", "7", "", "line"]] } },
+      { "text": "Answer: `[[3], [9, 20], [15, 7]]`" } ] },
+    { "title": "Steps", "span": 4, "blocks": [
+      { "numbered": ["Empty root: return an empty list.", "Put the root in a queue.", "Read the queue's **size**: that is one level.", "Take out that many nodes, save the values.", "Add their children to the back.", "Save the level. Repeat until the queue is empty."] },
+      { "tone": "yellow", "text": "Read the size **before** the inner loop. It changes while you add children." } ] },
+    { "title": "Dry run", "span": 4, "blocks": [
+      { "table": [["Queue", "Size", "Level saved", "Queue after"], ["3", "1", "[3]", "9, 20"], ["9, 20", "2", "[9, 20]", "15, 7"], ["15, 7", "2", "[15, 7]", "empty"]] },
+      { "title": "Queue while level 2 runs", "flow": [{ "t": "9", "tone": "green" }, { "t": "20", "tone": "green" }, { "t": "15", "tone": "orange" }, { "t": "7", "tone": "orange" }] } ] },
+    { "title": "Code", "span": 5, "blocks": [
+      { "code": "levels, queue = [], deque([root])\nwhile queue:\n    level = []\n    for _ in range(len(queue)):\n        node = queue.popleft()\n        level.append(node.val)\n        if node.left:  queue.append(node.left)\n        if node.right: queue.append(node.right)\n    levels.append(level)" } ] },
+    { "title": "Cost and mistakes", "span": 4, "blocks": [
+      { "points": ["**Time O(n):** every node goes in and out once.", "**Space O(w):** w is the widest level, up to about n/2."] },
+      { "crosses": ["`queue.size()` inside the Java loop condition", "Python list with `pop(0)`: O(n) each time", "Forgetting the empty tree"] } ] },
+    { "title": "Same pattern", "span": 3, "blocks": [
+      { "points": ["**Zigzag:** reverse every second level", "**Right side view:** last value of each level", "**Maximum width:** store positions"] } ] }
+  ],
+  "rule": { "title": "Which traversal?", "steps": [["Level or nearest first?", "BFS with a queue"], ["Whole paths or subtrees?", "DFS with recursion"], ["Very wide tree?", "The queue gets big, DFS uses O(h)"], ["Very deep tree?", "Recursion may overflow, BFS is safer"]] }
+}

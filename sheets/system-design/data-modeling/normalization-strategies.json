@@ -1,0 +1,191 @@
+{
+ "title": "Normalize First, Copy Later",
+ "subtitle": "One source of truth, and faster copies only when needed",
+ "aside": "Copy data to fix a read you measured. Decide how fresh it must be and how to repair it.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "Normalized",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "users",
+        "s": "id, username",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "o": {
+        "t": "posts",
+        "s": "id, user_id, content",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "o",
+        "u",
+        "user_id"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "The name is stored once, so it is never out of date"
+     ]
+    },
+    {
+     "crosses": [
+      "Needs a join to read"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Denormalized",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "o": {
+        "t": "posts",
+        "s": "id, user_id, content",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "r": {
+        "t": "feed view",
+        "s": "post + username",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "o",
+        "r",
+        "copy"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Fast read, no join"
+     ]
+    },
+    {
+     "crosses": [
+      "More storage, more writes, copies can be old"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Usual best: clean database plus a view you can rebuild",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Write",
+       "icon": "user"
+      },
+      {
+       "t": "Database",
+       "s": "source of truth",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "Change event",
+       "s": "outbox or CDC",
+       "tone": "yellow",
+       "icon": "queue"
+      },
+      {
+       "t": "Consumer",
+       "s": "safe to repeat",
+       "tone": "orange",
+       "icon": "gear"
+      },
+      {
+       "t": "Cache or read view",
+       "s": "fast",
+       "tone": "purple",
+       "icon": "bolt"
+      }
+     ]
+    },
+    {
+     "cols": [
+      [
+       {
+        "points": [
+         "Replay events to rebuild the view"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "Watch how far it is behind"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "An order's price is a snapshot on purpose, not old data"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Path",
+  "steps": [
+   [
+    "Normalize",
+    "default"
+   ],
+   [
+    "Measure",
+    "which read is slow?"
+   ],
+   [
+    "Index or cache",
+    "often enough"
+   ],
+   [
+    "Copy data",
+    "with an update plan"
+   ]
+  ],
+  "inOrder": true
+ }
+}

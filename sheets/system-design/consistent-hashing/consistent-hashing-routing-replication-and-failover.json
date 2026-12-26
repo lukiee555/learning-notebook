@@ -1,0 +1,374 @@
+{
+ "title": "Ring Routing, Copies and Failover",
+ "subtitle": "From a key to the right nodes, even when the map is out of date",
+ "aside": "The ring picks the owners. Copies and failover keep the service running.",
+ "icon": "server",
+ "steps": [
+  {
+   "t": "Clean the key",
+   "s": "same bytes everywhere"
+  },
+  {
+   "t": "Load the map",
+   "s": "with its version"
+  },
+  {
+   "t": "Find the owner",
+   "s": "binary search"
+  },
+  {
+   "t": "Pick copies",
+   "s": "different zones"
+  },
+  {
+   "t": "Send",
+   "s": "read or write rule"
+  },
+  {
+   "t": "Repair",
+   "s": "redirects, lag"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Architecture",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "App",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "s": {
+        "t": "Client library",
+        "s": "map version 42",
+        "tone": "orange",
+        "icon": "gear",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "m": {
+        "t": "Map service",
+        "s": "nodes, weights, zones",
+        "tone": "red",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "a": {
+        "t": "Node A",
+        "s": "zone 1",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Node B",
+        "s": "zone 2",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "e": {
+        "t": "Node C",
+        "s": "zone 3",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "s"
+       ],
+       [
+        "m",
+        "s",
+        "updates",
+        "dashed"
+       ],
+       [
+        "s",
+        "b",
+        "owner"
+       ],
+       [
+        "b",
+        "a",
+        "copy"
+       ],
+       [
+        "b",
+        "e",
+        "copy"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Who does the routing?",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Choice",
+       "Good",
+       "Cost"
+      ],
+      [
+       "Client library",
+       "One hop, fast",
+       "Every client needs the ring"
+      ],
+      [
+       "Proxy",
+       "One place for rules and metrics",
+       "Extra hop to scale"
+      ],
+      [
+       "Coordinator node",
+       "The database handles it",
+       "Tied to that database"
+      ],
+      [
+       "Directory",
+       "Put any key anywhere",
+       "One more lookup to keep alive"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reading",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Hash the key",
+      {
+       "t": "Owner, or a copy",
+       "tone": "green"
+      },
+      {
+       "t": "Found: return it",
+       "tone": "teal"
+      },
+      {
+       "t": "Missing: load from the database",
+       "tone": "orange"
+      }
+     ],
+     "down": true
+    },
+    {
+     "text": "Read a copy only if slightly old data is fine."
+    }
+   ]
+  },
+  {
+   "title": "Writing",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "w": {
+        "t": "Primary owner",
+        "tone": "orange",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Copy",
+        "s": "zone 2",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Copy",
+        "s": "zone 3",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "q": {
+        "t": "Repair queue",
+        "tone": "yellow",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "w",
+        "a"
+       ],
+       [
+        "w",
+        "b"
+       ],
+       [
+        "w",
+        "q",
+        "if failed",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "How many must confirm (one, quorum, all) is a **separate** choice from where copies live."
+    }
+   ]
+  },
+  {
+   "title": "Old map",
+   "span": 4,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Client",
+       "Old owner",
+       "New owner"
+      ],
+      "messages": [
+       [
+        "Client",
+        "Old owner",
+        "get k (v41)"
+       ],
+       [
+        "Old owner",
+        "Client",
+        "moved, use v42",
+        "dashed"
+       ],
+       [
+        "Client",
+        "New owner",
+        "get k (v42)"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Refresh the map and retry once. Retry a write only with a request ID."
+    }
+   ]
+  },
+  {
+   "title": "Failures",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "What happened",
+       "Now",
+       "Later"
+      ],
+      [
+       "Short timeout",
+       "Use a healthy copy",
+       "Check health, move nothing"
+      ],
+      [
+       "Node is gone",
+       "Promote a copy",
+       "Rebuild missing copies"
+      ],
+      [
+       "Network split",
+       "Follow your CAP rule",
+       "Compare versions"
+      ],
+      [
+       "Node returns, old map",
+       "Refuse it",
+       "Update, repair its data"
+      ],
+      [
+       "Owner too busy",
+       "Cache or rate limit",
+       "Split only the hot part"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Redirects and map version mismatches",
+      "Keys, load, memory and p99 per node",
+      "Copies missing, copies in the same zone",
+      "Data moved, nodes going up and down"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Say it in order",
+  "steps": [
+   [
+    "Stable key and hash",
+    "same in all languages"
+   ],
+   [
+    "Versioned map",
+    "redirect when old"
+   ],
+   [
+    "Copies apart",
+    "different zones"
+   ],
+   [
+    "Short failure",
+    "use a copy, move nothing"
+   ],
+   [
+    "Permanent",
+    "copy, check, new version"
+   ]
+  ],
+  "inOrder": true
+ }
+}

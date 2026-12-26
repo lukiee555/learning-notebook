@@ -1,0 +1,466 @@
+{
+ "title": "Scaling PostgreSQL",
+ "subtitle": "How far one primary goes, and what comes after",
+ "aside": "Each step adds complexity. Take it only when a number tells you to.",
+ "icon": "db",
+ "tall": true,
+ "steps": [
+  "One primary",
+  "Bigger machine",
+  "Cache, replicas",
+  "Partition",
+  "Faster writes",
+  "Shard"
+ ],
+ "panels": [
+  {
+   "title": "One good primary",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "App",
+      {
+       "t": "PgBouncer",
+       "tone": "yellow"
+      },
+      {
+       "t": "Primary",
+       "tone": "green",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Clean tables, right indexes",
+      "Connection pool",
+      "Backups you have tested"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A bigger machine",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Setting",
+       "Start with"
+      ],
+      [
+       "shared_buffers",
+       "About 25% of RAM"
+      ],
+      [
+       "work_mem",
+       "Small: used per sort, per query"
+      ],
+      [
+       "max_connections",
+       "Low, with a pool"
+      ],
+      [
+       "Disk",
+       "NVMe SSD"
+      ]
+     ]
+    },
+    {
+     "text": "Simple, but one machine has a limit."
+    }
+   ]
+  },
+  {
+   "title": "Cache and replicas",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "r": {
+        "t": "Redis",
+        "s": "hot",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "p": {
+        "t": "Primary",
+        "s": "writes",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "s": {
+        "t": "Replicas",
+        "s": "reads",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "r"
+       ],
+       [
+        "a",
+        "p"
+       ],
+       [
+        "a",
+        "s"
+       ],
+       [
+        "p",
+        "s"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Writes and fresh reads go to the primary."
+    }
+   ]
+  },
+  {
+   "title": "Partition a huge table",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "e": {
+        "t": "events",
+        "s": "one table for the app",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "2026-01",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "2026-02",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "2026-03",
+        "tone": "green",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "e",
+        "a"
+       ],
+       [
+        "e",
+        "b"
+       ],
+       [
+        "e",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "CREATE TABLE events (...)\nPARTITION BY RANGE (created_at);"
+    },
+    {
+     "points": [
+      "By range (time), list (region) or hash (user)",
+      "Queries skip other parts, old months are dropped at once"
+     ]
+    },
+    {
+     "tone": "red",
+     "text": "Partitions are on **one** server. That is not sharding."
+    }
+   ]
+  },
+  {
+   "title": "Write faster",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Do",
+       "Why"
+      ],
+      [
+       "Short transactions",
+       "Locks end sooner"
+      ],
+      [
+       "Batch INSERT or COPY",
+       "Fewer trips and commits"
+      ],
+      [
+       "Fewer indexes",
+       "Each one is another write"
+      ],
+      [
+       "Split hot rows",
+       "One counter row becomes ten"
+      ],
+      [
+       "Outbox table",
+       "Save data and event together, send later"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shard",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Router",
+        "s": "by user_id",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "b": {
+        "t": "Shard 1",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard 2",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "d": {
+        "t": "Shard 3",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "c"
+       ],
+       [
+        "a",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "crosses": [
+      "Joins and transactions across shards are hard",
+      "Moving data later is slow work",
+      "More servers to run and watch"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Next to PostgreSQL",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "PostgreSQL",
+        "s": "source of truth",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "c": {
+        "t": "Change events",
+        "s": "CDC, outbox",
+        "tone": "yellow",
+        "icon": "queue",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "s": {
+        "t": "Elasticsearch",
+        "s": "search",
+        "tone": "blue",
+        "icon": "search",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "w": {
+        "t": "Warehouse",
+        "s": "reports",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "r": {
+        "t": "Redis",
+        "s": "hot reads",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "c"
+       ],
+       [
+        "c",
+        "s"
+       ],
+       [
+        "c",
+        "w"
+       ],
+       [
+        "c",
+        "r"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Files go straight to object storage; keep only the link here."
+    }
+   ]
+  },
+  {
+   "title": "Warning signs",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Look at",
+       "Tells you"
+      ],
+      [
+       "pg_stat_statements",
+       "Which queries use the most time"
+      ],
+      [
+       "pg_stat_activity, pg_locks",
+       "Open connections, long transactions, who waits"
+      ],
+      [
+       "pg_stat_replication",
+       "How far replicas are behind"
+      ],
+      [
+       "pg_stat_user_tables",
+       "Dead rows: is autovacuum keeping up?"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "What is the limit?",
+  "steps": [
+   [
+    "Slow queries?",
+    "Index, rewrite"
+   ],
+   [
+    "Too many reads?",
+    "Cache, replicas"
+   ],
+   [
+    "Huge table?",
+    "Partition"
+   ],
+   [
+    "Too many writes?",
+    "Batch, then shard"
+   ],
+   [
+    "Different job?",
+    "Specialized system"
+   ]
+  ]
+ }
+}

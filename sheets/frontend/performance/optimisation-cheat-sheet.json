@@ -1,0 +1,331 @@
+{
+ "title": "Faster Feeds",
+ "subtitle": "Nine ways to make a photo feed load fast and scroll smoothly",
+ "aside": "Measure first: LCP, INP and CLS tell you which one you need.",
+ "icon": "bolt",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Server rendering",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Server",
+       "s": "builds HTML",
+       "tone": "blue",
+       "icon": "server"
+      },
+      {
+       "t": "Browser",
+       "s": "shows posts",
+       "tone": "green",
+       "icon": "browser"
+      },
+      {
+       "t": "React",
+       "s": "makes it live",
+       "tone": "purple",
+       "icon": "gear"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Fast first view, good for SEO"
+     ]
+    },
+    {
+     "crosses": [
+      "More server work, hydration can go wrong"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lazy images",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "<img src=\"...\" alt=\"Beach\"\n     loading=\"lazy\"\n     width=\"600\" height=\"400\">"
+    },
+    {
+     "checks": [
+      "Less data, no layout jumps"
+     ]
+    },
+    {
+     "crosses": [
+      "Do not lazy-load the main image on top"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Infinite scroll",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Near the end",
+      {
+       "t": "Observer",
+       "tone": "teal"
+      },
+      {
+       "t": "Next page",
+       "tone": "yellow"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Easy to browse"
+     ]
+    },
+    {
+     "crosses": [
+      "Footer is hard to reach. Handle loading, errors and the end"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Virtual list",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Posts in the page",
+     "bars": [
+      [
+       "All",
+       100,
+       "10,000",
+       "red"
+      ],
+      [
+       "Virtual",
+       1,
+       "about 20",
+       "green"
+      ]
+     ]
+    },
+    {
+     "checks": [
+      "Low memory, smooth scroll"
+     ]
+    },
+    {
+     "crosses": [
+      "Different heights, focus and Find in page need care"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Code splitting",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "const Editor = lazy(\n  () => import('./Editor'));\n\n<Suspense fallback={<Spinner/>}>\n  <Editor/>\n</Suspense>"
+    },
+    {
+     "checks": [
+      "Smaller first download"
+     ]
+    },
+    {
+     "crosses": [
+      "Short wait when first opened"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skeletons",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Grey shapes",
+       "s": "same size",
+       "tone": "yellow"
+      },
+      {
+       "t": "Real posts",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Feels faster, nothing jumps"
+     ]
+    },
+    {
+     "crosses": [
+      "The API is not faster"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keep the place",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Post 150",
+      {
+       "t": "Profile",
+       "tone": "yellow"
+      },
+      {
+       "t": "Back: post 150",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "text": "Keep posts in the cache and the scroll position in sessionStorage."
+    },
+    {
+     "crosses": [
+      "Posts can be old: refresh quietly"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Web Worker",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Screen",
+       "s": "stays smooth",
+       "tone": "blue",
+       "icon": "phone"
+      },
+      {
+       "t": "Worker",
+       "s": "filters, resizing",
+       "tone": "orange",
+       "icon": "gear"
+      }
+     ]
+    },
+    {
+     "text": "They talk with postMessage."
+    },
+    {
+     "crosses": [
+      "A worker cannot touch the page"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Instant like",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Tap: heart is red",
+       "tone": "red"
+      },
+      {
+       "t": "Request in the background",
+       "tone": "yellow"
+      },
+      {
+       "t": "Error? Put it back",
+       "tone": "blue"
+      }
+     ],
+     "down": true
+    },
+    {
+     "crosses": [
+      "Quick taps: cancel or number the requests"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What to measure",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Measure",
+       "Meaning",
+       "Good",
+       "Helped by"
+      ],
+      [
+       "LCP",
+       "Main content is visible",
+       "2.5 s or less",
+       "1, 2, 5"
+      ],
+      [
+       "INP",
+       "Reaction to a tap",
+       "200 ms or less",
+       "4, 5, 8"
+      ],
+      [
+       "CLS",
+       "Things jumping around",
+       "0.1 or less",
+       "2, 6"
+      ],
+      [
+       "Bundle, memory, dropped frames",
+       "Cost on weak phones",
+       "Set a budget",
+       "4, 5, 8"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Together, in one visit",
+  "steps": [
+   [
+    "SSR",
+    "first posts in the HTML"
+   ],
+   [
+    "Small bundle",
+    "feed code only"
+   ],
+   [
+    "Lazy images",
+    "as you scroll"
+   ],
+   [
+    "Next page",
+    "cursor"
+   ],
+   [
+    "Virtual list",
+    "few DOM nodes"
+   ],
+   [
+    "Instant like",
+    "undo on error"
+   ]
+  ],
+  "inOrder": true
+ }
+}

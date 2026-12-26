@@ -1,0 +1,346 @@
+{
+ "title": "Virtual Nodes, Weights and Hot Keys",
+ "subtitle": "Even out ownership, then handle traffic separately",
+ "aside": "Virtual nodes balance key ranges. They cannot split one very hot key.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "One place per machine",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "uneven",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 10,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 50,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 85,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 290,
+        "tone": "purple"
+       }
+      ],
+      "keys": []
+     }
+    },
+    {
+     "text": "**D** owns more than half of the ring. If D fails, one neighbour gets everything."
+    }
+   ]
+  },
+  {
+   "title": "Many places per machine",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "even",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 5,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 48,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 69,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 92,
+        "tone": "purple"
+       },
+       {
+        "t": "A",
+        "deg": 125,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 168,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 189,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 212,
+        "tone": "purple"
+       },
+       {
+        "t": "A",
+        "deg": 245,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 288,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 309,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 332,
+        "tone": "purple"
+       }
+      ],
+      "keys": []
+     }
+    },
+    {
+     "text": "Ranges are small and mixed. A lost machine is shared by all others."
+    }
+   ]
+  },
+  {
+   "title": "Weights",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Node",
+       "Size",
+       "Virtual nodes"
+      ],
+      [
+       "A",
+       "1x",
+       "100"
+      ],
+      [
+       "B",
+       "2x",
+       "200"
+      ],
+      [
+       "C",
+       "0.5x",
+       "50"
+      ],
+      [
+       "D",
+       "1.5x",
+       "150"
+      ]
+     ]
+    },
+    {
+     "points": [
+      "Weigh by what runs out first: memory, disk or CPU",
+      "Change weights slowly, since data has to move"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two kinds of skew",
+   "span": 5,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Too many keys",
+        "bars": [
+         [
+          "A",
+          55,
+          "55%",
+          "red"
+         ],
+         [
+          "B",
+          18,
+          "18%"
+         ],
+         [
+          "C",
+          15,
+          "15%"
+         ],
+         [
+          "D",
+          12,
+          "12%"
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Too much traffic",
+        "bars": [
+         [
+          "A",
+          90,
+          "90%",
+          "red"
+         ],
+         [
+          "B",
+          4,
+          "4%"
+         ],
+         [
+          "C",
+          3,
+          "3%"
+         ],
+         [
+          "D",
+          3,
+          "3%"
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "text": "Even keys do not mean even traffic. Measure both."
+    }
+   ]
+  },
+  {
+   "title": "One hot key: 100,000 reads/s",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Try",
+       "What it does"
+      ],
+      [
+       "Small cache in each server",
+       "Takes most repeated reads"
+      ],
+      [
+       "Copies of the value",
+       "Several nodes can answer"
+      ],
+      [
+       "Single-flight",
+       "One load per miss"
+      ],
+      [
+       "Split the key",
+       "product:123:0 to N. Reads and updates get harder"
+      ],
+      [
+       "Own node, rate limit",
+       "Keeps the rest of the system safe"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Placing copies",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "k",
+       "tone": "red"
+      },
+      {
+       "t": "A1",
+       "s": "zone 1",
+       "tone": "blue"
+      },
+      {
+       "t": "B1",
+       "s": "zone 2",
+       "tone": "green"
+      },
+      {
+       "t": "C1",
+       "s": "zone 3",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "text": "Skip places that belong to the same machine. Three copies means three machines, not three virtual nodes."
+    }
+   ]
+  },
+  {
+   "title": "How many virtual nodes?",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "More: smoother load, larger map, more small moves",
+      "Fewer: uneven load, one node takes a failure",
+      "Test with your real key sizes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch per machine",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Keys, bytes, requests, p99",
+      "Hottest keys and customers",
+      "Copies in the same zone",
+      "Data moved, cache misses during changes"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Match the problem",
+  "steps": [
+   [
+    "Uneven ranges?",
+    "More virtual nodes"
+   ],
+   [
+    "Mixed hardware?",
+    "Weights"
+   ],
+   [
+    "One hot key?",
+    "Cache or copies"
+   ],
+   [
+    "Need to survive failures?",
+    "Copies on other machines"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,420 @@
+{
+ "title": "Ticket Booking: CAP per Feature",
+ "subtitle": "One app, some parts strict and others always available",
+ "aside": "Ask what must never break, for each feature separately.",
+ "icon": "server",
+ "tall": true,
+ "steps": [
+  "Name the feature",
+  "What must hold?",
+  {
+   "t": "Can it be old?",
+   "s": "yes: AP, no: CP"
+  },
+  "Pick the mechanism",
+  "What does the user see?",
+  "Plan the repair"
+ ],
+ "panels": [
+  {
+   "title": "Decide for each feature",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Feature",
+       "Can be old?",
+       "What must hold",
+       "Choice",
+       "How"
+      ],
+      [
+       "Event details",
+       "Minutes",
+       "Shown everywhere",
+       "AP",
+       "Copies, CDN"
+      ],
+      [
+       "Search",
+       "Yes",
+       "Nothing strict",
+       "AP",
+       "Index filled by events"
+      ],
+      [
+       "Seat reservation",
+       "**No**",
+       "A seat is never sold twice",
+       "**CP**",
+       "Leader and majority"
+      ],
+      [
+       "Payment",
+       "**No**",
+       "Never charged twice",
+       "**CP**",
+       "Idempotency key, ledger"
+      ],
+      [
+       "Reviews",
+       "Yes",
+       "Kept, merged later",
+       "AP",
+       "Several writers, merge"
+      ],
+      [
+       "Own profile",
+       "Not for me",
+       "I see my own change",
+       "Mixed",
+       "Session token"
+      ],
+      [
+       "Analytics",
+       "Yes",
+       "Arrives in the end",
+       "AP",
+       "Event stream"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Design",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "Web, mobile",
+        "icon": "phone",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "l": {
+        "t": "DNS + balancer",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "e": {
+        "t": "Event service",
+        "s": "AP",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "s": {
+        "t": "Seat service",
+        "s": "CP",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "p": {
+        "t": "Payment service",
+        "s": "CP",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "c": {
+        "t": "Cache, copies",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "d": {
+        "t": "Seat DB",
+        "s": "majority",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "k": {
+        "t": "Ledger",
+        "s": "majority",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "l"
+       ],
+       [
+        "l",
+        "e"
+       ],
+       [
+        "l",
+        "s"
+       ],
+       [
+        "l",
+        "p"
+       ],
+       [
+        "e",
+        "c"
+       ],
+       [
+        "s",
+        "d"
+       ],
+       [
+        "p",
+        "k"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Seat and payment changes go out as events and refresh search and pages."
+    }
+   ]
+  },
+  {
+   "title": "Reserve a seat",
+   "span": 5,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Leader",
+       "Copies"
+      ],
+      "messages": [
+       [
+        "App",
+        "Leader",
+        "hold seat A12 + key"
+       ],
+       [
+        "Leader",
+        "Leader",
+        "free? mark HELD"
+       ],
+       [
+        "Leader",
+        "Copies",
+        "majority saves it"
+       ],
+       [
+        "Leader",
+        "App",
+        "201 held for 5 min",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "No majority? Answer 503 and hold nothing."
+    }
+   ]
+  },
+  {
+   "title": "Payment with no clear answer",
+   "span": 6,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Payment service",
+       "Bank"
+      ],
+      "messages": [
+       [
+        "App",
+        "Payment service",
+        "pay + key"
+       ],
+       [
+        "Payment service",
+        "Bank",
+        "charge + same key"
+       ],
+       [
+        "Bank",
+        "Payment service",
+        "timeout: unknown!",
+        "dashed"
+       ],
+       [
+        "Payment service",
+        "Bank",
+        "what happened to this key?"
+       ],
+       [
+        "Payment service",
+        "App",
+        "done, or processing",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Never just charge again."
+    }
+   ]
+  },
+  {
+   "title": "A region is cut off",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Region A",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Region B",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Region C",
+        "s": "alone",
+        "tone": "red",
+        "icon": "server",
+        "at": [
+         4,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "table": [
+      [
+       "",
+       "A and B (majority)",
+       "C (alone)"
+      ],
+      [
+       "Event pages",
+       "Work",
+       "Work, may be old"
+      ],
+      [
+       "Seats",
+       "Work",
+       "Refused"
+      ]
+     ]
+    },
+    {
+     "text": "When it heals: C catches up, reviews merge, seats and payments are audited."
+    }
+   ]
+  },
+  {
+   "title": "Common mistakes",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Mistake",
+       "Fix"
+      ],
+      [
+       "Two leaders sell the same seat",
+       "Majority vote and fencing token"
+      ],
+      [
+       "A retry makes a second booking",
+       "Idempotency key, change state only if still free"
+      ],
+      [
+       "Showing a seat as free from the cache",
+       "Fine for the map, but check with the leader when booking"
+      ],
+      [
+       "A hold never ends",
+       "Expiry time and a cleaning job"
+      ],
+      [
+       "Watching only average lag",
+       "Alert for each region"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "In one line each",
+  "steps": [
+   [
+    "Seats and payments",
+    "CP: refuse if unsure"
+   ],
+   [
+    "Event pages, search",
+    "AP: old is fine"
+   ],
+   [
+    "Own profile",
+    "See your own changes"
+   ],
+   [
+    "After a split",
+    "Compare, repair, audit"
+   ]
+  ]
+ }
+}

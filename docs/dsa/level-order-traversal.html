@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" style="--track:#c4632f;--track-dark:#d97a48">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Order Traversal · DSA</title>
+<meta name="description" content="Visit a binary tree level by level with a queue. Sample note that shows how a DSA note looks.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">DSA</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All questions</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>2</b></a><details open><summary>Binary Trees<b>1</b></summary><a href="level-order-traversal.html" aria-current="page">Level Order Traversal</a></details><details><summary>Arrays<b>1</b></summary><a href="two-sum.html">Two Sum</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../dsa/index.html">DSA</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">DSA</a> / Binary Trees</p><h1>Level Order Traversal</h1><p>Visit a binary tree level by level with a queue. Sample note that shows how a DSA note looks.</p><p class="chips"><span>Core</span><span>Sample note</span><span>BFS</span><span>Queue</span></p><p class="meta">Added 27 Dec 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/dsa/binary-trees/level-order-traversal-quick-revision.webp" aria-label="Open image full size"><img src="../media/dsa/binary-trees/level-order-traversal-quick-revision.webp" alt="Level order traversal: the tree split into levels, the queue steps, a dry run, the code, costs and mistakes" loading="lazy" decoding="async"></button><figcaption>Quick revision</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li><strong>Pattern:</strong> breadth-first search. The words &quot;level by level&quot;, &quot;row by row&quot; or &quot;nearest first&quot; point to a queue.</li>
+<li><strong>Remember:</strong> store the queue&#39;s size before the inner loop. That number is exactly one level.</li>
+<li><strong>Cost:</strong> O(n) time, O(w) extra space, where w is the widest level (up to about n/2).</li>
+</ul>
+</section><section class="s-problem"><h2 id="problem">Problem</h2><p>Given the root of a binary tree, return its values level by level, left to right.</p>
+<pre tabindex="0"><code>        3
+       / \
+      9   20
+         /  \
+        15   7
+
+answer: [[3], [9, 20], [15, 7]]</code></pre></section><section class="s-approach"><h2 id="approach">Approach</h2><ol>
+<li>If the root is empty, return an empty list.</li>
+<li>Put the root in a queue.</li>
+<li>While the queue has nodes, read its size. Those nodes are the current level.</li>
+<li>Take out that many nodes, save their values, and add their children to the back.</li>
+<li>Add the finished level to the answer.</li>
+</ol>
+</section><section class="s-dry-run"><h2 id="dry-run">Dry run</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Queue at the start</th>
+<th>Size</th>
+<th>Level saved</th>
+<th>Queue after</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>1</td>
+<td>[3]</td>
+<td>9, 20</td>
+</tr>
+<tr>
+<td>9, 20</td>
+<td>2</td>
+<td>[9, 20]</td>
+<td>15, 7</td>
+</tr>
+<tr>
+<td>15, 7</td>
+<td>2</td>
+<td>[15, 7]</td>
+<td>empty</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-code"><h2 id="code">Code</h2><div class="code tabs"><div class="code-bar" role="tablist"><button type="button" role="tab" data-lang="java" aria-selected="true">Java</button><button type="button" role="tab" data-lang="python" aria-selected="false">Python</button><button class="copy" type="button">Copy</button></div><div role="tabpanel" data-lang="java"><pre tabindex="0"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">public</span> <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-title function_">levelOrder</span><span class="hljs-params">(TreeNode root)</span> {
+        <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-variable">levels</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+        <span class="hljs-keyword">if</span> (root == <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> levels;
+
+        <span class="hljs-type">Queue</span>&lt;TreeNode&gt; <span class="hljs-variable">queue</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();
+        queue.offer(root);
+        <span class="hljs-keyword">while</span> (!queue.isEmpty()) {
+            <span class="hljs-type">int</span> <span class="hljs-variable">size</span> <span class="hljs-operator">=</span> queue.size();            <span class="hljs-comment">// nodes in this level</span>
+            <span class="hljs-type">List</span>&lt;Integer&gt; <span class="hljs-variable">level</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(size);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; size; i++) {
+                <span class="hljs-type">TreeNode</span> <span class="hljs-variable">node</span> <span class="hljs-operator">=</span> queue.poll();
+                level.add(node.val);
+                <span class="hljs-keyword">if</span> (node.left != <span class="hljs-literal">null</span>) queue.offer(node.left);
+                <span class="hljs-keyword">if</span> (node.right != <span class="hljs-literal">null</span>) queue.offer(node.right);
+            }
+            levels.add(level);
+        }
+        <span class="hljs-keyword">return</span> levels;
+    }
+}</code></pre></div><div role="tabpanel" data-lang="python" hidden><pre tabindex="0"><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">levelOrder</span>(<span class="hljs-params">self, root</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> root:
+            <span class="hljs-keyword">return</span> []
+
+        levels, queue = [], deque([root])
+        <span class="hljs-keyword">while</span> queue:
+            level = []
+            <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):         <span class="hljs-comment"># nodes in this level</span>
+                node = queue.<span class="hljs-title function_ invoke__">popleft</span>()
+                level.<span class="hljs-title function_ invoke__">append</span>(node.<span class="hljs-property">val</span>)
+                <span class="hljs-keyword">if</span> node.<span class="hljs-property">left</span>:
+                    queue.<span class="hljs-title function_ invoke__">append</span>(node.<span class="hljs-property">left</span>)
+                <span class="hljs-keyword">if</span> node.<span class="hljs-property">right</span>:
+                    queue.<span class="hljs-title function_ invoke__">append</span>(node.<span class="hljs-property">right</span>)
+            levels.<span class="hljs-title function_ invoke__">append</span>(level)
+        <span class="hljs-keyword">return</span> levels</code></pre></div></div></section><section class="s-mistakes-to-avoid"><h2 id="mistakes-to-avoid">Mistakes to avoid</h2><ul>
+<li><strong>Reading <code>queue.size()</code> inside the Java loop condition:</strong> it grows while you add children, so levels get mixed.</li>
+<li><strong>Using a Python list with <code>pop(0)</code>:</strong> each removal is O(n). Use <code>deque</code>.</li>
+<li><strong>Forgetting the empty tree:</strong> the first <code>poll</code> gives nothing to read.</li>
+</ul>
+</section><section class="s-test-yourself"><h2 id="test-yourself">Test yourself</h2><details class="q"><summary><span>Why is the space O(w) and not O(h)?</span></summary><div class="a"><p>The queue holds at most two neighbouring levels, so it depends on the width. Recursion depth, not a queue, depends on the height.</p>
+</div></details><details class="q"><summary><span>How would you do it with recursion?</span></summary><div class="a"><p>Go depth-first and pass the depth. When the depth equals the number of lists so far, start a new list, then add the value to the list at that depth.</p>
+</div></details><details class="q"><summary><span>Which questions need only a small change to this code?</span></summary><div class="a"><p>Zigzag order (reverse every second level), right side view (keep the last value of each level), and maximum width (store positions).</p>
+</div></details></section><nav class="pager" aria-label="More notes"><span></span><a class="next" href="two-sum.html"><small>Next</small>Two Sum</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#dry-run">Dry run</a><a href="#code">Code</a><a href="#mistakes-to-avoid">Mistakes to avoid</a><a href="#test-yourself">Test yourself</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+{
+ "title": "Adding and Removing Nodes Safely",
+ "subtitle": "Move data without downtime or lost writes",
+ "aside": "Hashing says who should own the data. A migration has to move and check it.",
+ "icon": "gear",
+ "steps": [
+  {
+   "t": "Register",
+   "s": "joining"
+  },
+  {
+   "t": "Find ranges",
+   "s": "what moves"
+  },
+  {
+   "t": "Copy",
+   "s": "at a limited speed"
+  },
+  {
+   "t": "Catch up",
+   "s": "replay new writes"
+  },
+  {
+   "t": "Check",
+   "s": "counts, checksums"
+  },
+  {
+   "t": "Switch",
+   "s": "new map version"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Moving a range",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "s": {
+        "t": "Old owner",
+        "s": "still serving",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "c": {
+        "t": "Snapshot",
+        "s": "copy history",
+        "tone": "yellow",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "n": {
+        "t": "New owner",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "l": {
+        "t": "Change log",
+        "s": "writes during the copy",
+        "tone": "orange",
+        "icon": "queue",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "s",
+        "c"
+       ],
+       [
+        "c",
+        "n"
+       ],
+       [
+        "s",
+        "l"
+       ],
+       [
+        "l",
+        "n",
+        "replay"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Limit the speed, so users do not notice",
+      "Replay in order, and make each write safe to repeat",
+      "Check every range. A total can hide one missing range"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A joining node",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      "Joining",
+      {
+       "t": "Copying",
+       "tone": "yellow"
+      },
+      {
+       "t": "Checking",
+       "tone": "orange"
+      },
+      {
+       "t": "Active",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "tone": "red",
+     "text": "A healthy process is not a ready node. Send it traffic only after its data is checked."
+    },
+    {
+     "text": "Start with a small part of the traffic."
+    }
+   ]
+  },
+  {
+   "title": "Planned removal",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Mark as draining",
+      {
+       "t": "Copy its ranges",
+       "tone": "yellow"
+      },
+      {
+       "t": "Check new owners",
+       "tone": "orange"
+      },
+      {
+       "t": "Publish the new map",
+       "tone": "green"
+      },
+      {
+       "t": "Stop the node",
+       "tone": "red"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "Sudden failure",
+   "span": 4,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 15,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 95,
+        "tone": "green",
+        "gone": true
+       },
+       {
+        "t": "C",
+        "deg": 165,
+        "tone": "orange"
+       },
+       {
+        "t": "D",
+        "deg": 235,
+        "tone": "purple"
+       },
+       {
+        "t": "E",
+        "deg": 305,
+        "tone": "red"
+       }
+      ],
+      "keys": [
+       {
+        "t": "k",
+        "deg": 60
+       }
+      ]
+     }
+    },
+    {
+     "text": "Serve **k** from its copy on C. Move data only if B stays away."
+    }
+   ]
+  },
+  {
+   "title": "Stop needless moves",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Rule",
+       "Why"
+      ],
+      [
+       "Wait before acting",
+       "One missed heartbeat is not a failure"
+      ],
+      [
+       "Stay healthy before return",
+       "Stops up-and-down nodes"
+      ],
+      [
+       "Limit data moved",
+       "Protects the network"
+      ],
+      [
+       "One change at a time",
+       "Moves do not overlap"
+      ],
+      [
+       "Pause button",
+       "If a node gets overloaded"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Cause",
+       "Fix"
+      ],
+      [
+       "Writes lost",
+       "Nothing captured them",
+       "Change log and replay"
+      ],
+      [
+       "Two owners",
+       "Two map versions",
+       "One source, refuse old versions"
+      ],
+      [
+       "Clients stuck on old owner",
+       "Old map",
+       "Redirect, refresh, retry with a limit"
+      ],
+      [
+       "Never catches up",
+       "Copy slower than writes",
+       "Smaller ranges, slow the writers"
+      ],
+      [
+       "Database overload",
+       "Moved ranges start empty",
+       "Warm slowly, single-flight"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Before the switch",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Counts and checksums per range",
+      "Change log fully replayed",
+      "Sample reads give the same answer",
+      "Copies are in different zones",
+      "Old map can be published again"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "The order that is safe",
+  "steps": [
+   [
+    "Join quietly",
+    "owns nothing yet"
+   ],
+   [
+    "Copy",
+    "while writes continue"
+   ],
+   [
+    "Catch up and check",
+    "per range"
+   ],
+   [
+    "Switch once",
+    "one new version"
+   ],
+   [
+    "Keep the old copy",
+    "then clean up"
+   ]
+  ],
+  "inOrder": true
+ }
+}

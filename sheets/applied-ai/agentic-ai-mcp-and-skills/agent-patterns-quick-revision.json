@@ -1,0 +1,32 @@
+{
+  "title": "Agent Patterns",
+  "subtitle": "From one LLM call to workflows to agents",
+  "aside": "Start simple. Add steps only when a measured result gets better.",
+  "icon": "brain",
+  "panels": [
+    { "title": "Who decides the next step?", "span": 4, "blocks": [
+      { "table": [["", "Decides", "Best for"], ["One call", "You, once", "Most tasks, with retrieval"], ["Workflow", "Your code", "Known steps, steady results"], ["Agent", "The model", "Open problems, unknown steps"]] },
+      { "tone": "yellow", "text": "More steps cost **time and money**. You buy accuracy or flexibility." } ] },
+    { "title": "Prompt chaining", "span": 4, "blocks": [
+      { "flow": [{ "t": "Outline" }, { "t": "Check", "s": "in code", "tone": "yellow" }, { "t": "Write", "tone": "green" }] },
+      { "points": ["Each call uses the last one's output", "**Use when** the steps are fixed"] } ] },
+    { "title": "Routing", "span": 4, "blocks": [
+      { "graph": { "nodes": { "q": { "t": "Question", "at": [1, 2], "tone": "blue" }, "r": { "t": "Router", "at": [2, 2], "tone": "orange" }, "a": { "t": "Refund", "at": [3, 1], "tone": "green" }, "b": { "t": "Technical", "at": [3, 2], "tone": "green" }, "c": { "t": "Easy: small model", "at": [3, 3], "tone": "teal" } }, "edges": [["q", "r"], ["r", "a"], ["r", "b"], ["r", "c"]] } },
+      { "text": "**Use when** inputs fall into clear groups" } ] },
+    { "title": "Parallelization", "span": 4, "blocks": [
+      { "graph": { "nodes": { "i": { "t": "Input", "at": [1, 1] }, "a": { "t": "Answer it", "at": [2, 1], "tone": "green" }, "b": { "t": "Screen it", "at": [2, 2], "tone": "red" }, "j": { "t": "Join", "s": "in code", "at": [3, 1], "tone": "yellow" } }, "edges": [["i", "a"], ["i", "b"], ["a", "j"], ["b", "j"]] } },
+      { "points": ["**Sectioning:** split into independent parts", "**Voting:** same task, several opinions"] } ] },
+    { "title": "Orchestrator-workers", "span": 4, "blocks": [
+      { "graph": { "nodes": { "o": { "t": "Orchestrator", "s": "splits, then joins", "at": [1, 1], "w": 3, "tone": "purple" }, "a": { "t": "File 1", "at": [1, 2], "tone": "blue" }, "b": { "t": "File 2", "at": [2, 2], "tone": "blue" }, "c": { "t": "File n", "at": [3, 2], "tone": "blue" } }, "edges": [["o", "a"], ["o", "b"], ["o", "c"]] } },
+      { "text": "**Use when** the parts are unknown until the model reads the task" } ] },
+    { "title": "Evaluator-optimizer", "span": 4, "blocks": [
+      { "sequence": { "actors": ["Writer", "Reviewer"], "messages": [["Writer", "Reviewer", "draft"], ["Reviewer", "Writer", "feedback", "dashed"], ["Writer", "Reviewer", "better draft"]] } },
+      { "text": "**Use when** \"good\" is clear and feedback helps" } ] },
+    { "title": "The agent loop", "span": 7, "blocks": [
+      { "flow": [{ "t": "Goal", "icon": "user" }, { "t": "Plan", "icon": "brain", "tone": "purple" }, { "t": "Use a tool", "icon": "tool", "tone": "orange" }, { "t": "Read the result", "icon": "search", "tone": "teal" }, { "t": "Done?", "s": "no: plan again", "icon": "clock", "tone": "yellow" }] },
+      { "cols": [[{ "checks": ["Step limit and budget", "Sandbox and few tools"] }], [{ "checks": ["A person approves risky actions", "Every step is logged"] }]] } ] },
+    { "title": "Tool design", "span": 5, "blocks": [
+      { "points": ["Describe it as for a **new teammate**: use, example, edge cases", "Pick formats that are easy to write, with little escaping", "Make mistakes hard: ask for **absolute** file paths", "Similar tools confuse: rename or join them"] } ] }
+  ],
+  "rule": { "title": "Which one?", "steps": [["One call does it?", "Stop there"], ["Steps are known?", "Chain or parallel"], ["Clear input types?", "Routing"], ["Parts vary each time?", "Orchestrator"], ["Steps unknown?", "Agent, with limits"]] }
+}

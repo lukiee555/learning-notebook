@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quorums, Consensus, and Conflicts · System Design</title>
+<meta name="description" content="How CP is built (majorities, terms, fencing) and how AP cleans up (versions, CRDTs, merges, anti-entropy).">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details open><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html" aria-current="page">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / CAP and Consistency</p><h1>Quorums, Consensus, and Conflicts</h1><p>How CP is built (majorities, terms, fencing) and how AP cleans up (versions, CRDTs, merges, anti-entropy).</p><p class="chips"><span>N / R / W</span><span>Strict vs sloppy</span><span>Raft &amp; fencing</span><span>LWW</span><span>vectors</span><span>CRDTs</span><span>Healing</span></p><p class="meta">Added 18 Oct 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/cap-theorem/quorums-consensus-and-conflict-resolution.webp" aria-label="Open image full size"><img src="../media/system-design/cap-theorem/quorums-consensus-and-conflict-resolution.webp" alt="Quorum arithmetic and caveats, leader consensus, fencing, sloppy quorum, concurrent AP writes, conflict resolution methods, and failure handling." loading="lazy" decoding="async"></button><figcaption>Quorums, consensus, and conflict resolution</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li><code>R + W &gt; N</code> = read and write quorums overlap - necessary, not sufficient for linearizability.</li>
+<li>Majority = <code>floor(N/2) + 1</code>: 3 → 2, 5 → 3, 7 → 4.</li>
+<li>Consensus (Raft/Paxos) is a CP mechanism - the minority can&#39;t commit.</li>
+<li>Heartbeats suspect; <strong>fencing tokens</strong> actually stop old leaders.</li>
+<li>LWW loses writes; vectors detect concurrency; CRDTs converge but don&#39;t enforce every invariant.</li>
+</ul>
+</section><section class="s-quorums"><h2 id="quorums">Quorums</h2><pre tabindex="0"><code>N replicas, W write acks, R read responses
+R + W &gt; N  → every read quorum meets every write quorum
+2W &gt; N    → any two write quorums meet
+N=3: R=2, W=2 common
+
+write latency ≈ W-th fastest ack · read latency ≈ R-th fastest response
+US-East client: A 4 ms, B 70 ms, C 105 ms
+W=1 ≈ 4 ms · W=2 ≈ 70 ms · W=3 ≈ 105 ms</code></pre><ul>
+<li><strong>Overlap isn&#39;t enough:</strong> still need fixed membership, ordering of concurrent writes, version recognition, fencing, reconciled reads, no membership change mid-flight, safe clocks, no sloppy substitutes.</li>
+<li><strong>Strict quorum:</strong> intended replica set only; fails if too many are down.</li>
+<li><strong>Sloppy quorum:</strong> first healthy nodes incl. substitutes; more available but needs hinted handoff and repair, weaker guarantees.</li>
+</ul>
+</section><section class="s-consensus-fencing-leases"><h2 id="consensus-fencing-leases">Consensus, fencing, leases</h2><pre tabindex="0"><code>leader (term 8) appends → replicates → majority acks → commit → apply → respond
+3 nodes split 2 + 1: pair elects/keeps leader; single node can't commit
+5 nodes split 2 + 2 + 1: no majority anywhere → writes stop
+
+fencing: leader A token 41, leader B token 42
+storage accepts token ≥ current → A's write with 41 rejected</code></pre><ul>
+<li><strong>Split brain:</strong> two sides think they&#39;re authoritative; prevent with majority consensus, monotonic epochs, storage-level fencing.</li>
+<li><strong>Strong follower reads:</strong> only via leader, quorum read, confirmed commit index, or valid lease/read-index.</li>
+<li><strong>Leases:</strong> fast local reads but watch clock uncertainty, GC pauses, overlap, renewal failure.</li>
+</ul>
+</section><section class="s-conflict-resolution-ap"><h2 id="conflict-resolution-ap">Conflict resolution (AP)</h2><pre tabindex="0"><code>v1: name = &quot;Sam&quot;
+Region A: &quot;Samuel&quot; @ v2A   Region B: &quot;Samir&quot; @ v2B   → concurrent siblings</code></pre><div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Fit</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Last-write-wins</td>
+<td>Disposable scalars</td>
+<td>Clock skew drops valid writes</td>
+</tr>
+<tr>
+<td>Version vector</td>
+<td>Objects needing conflict visibility</td>
+<td>Metadata growth; app still merges</td>
+</tr>
+<tr>
+<td>CRDT</td>
+<td>Counters, sets, maps, collab state</td>
+<td>Not every invariant is mergeable</td>
+</tr>
+<tr>
+<td>Field-wise merge</td>
+<td>Profiles</td>
+<td>Same-field conflicts remain</td>
+</tr>
+<tr>
+<td>Application merge</td>
+<td>Carts, documents</td>
+<td>Product-specific code</td>
+</tr>
+<tr>
+<td>Saga / compensation</td>
+<td>Cross-service workflows</td>
+<td>Temporary inconsistency</td>
+</tr>
+<tr>
+<td>Human review</td>
+<td>Rare high-value records</td>
+<td>Slow</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>CRDT limits:</strong> a seat can still be sold twice; a balance can still be double-spent.</li>
+<li><strong>Escrow:</strong> 100 tickets: Region A gets 60 sell rights, B gets 40; each sells locally during a partition. Rebalancing rights needs coordination.</li>
+</ul>
+</section><section class="s-healing-after-a-partition"><h2 id="healing-after-a-partition">Healing after a partition</h2><ul>
+<li><strong>CP:</strong> detect recovery → find current leader/committed log → reject stale terms and uncommitted divergence → stream missing entries → restore RF → validate indexes/views/consumers → re-enable routing gradually.</li>
+<li><strong>AP:</strong> exchange version summaries → detect missing and concurrent → merge/choose/compensate → keep tombstones → read repair/anti-entropy → rebuild views/caches → audit → verify convergence.</li>
+<li><strong>Merkle trees:</strong> compare root hashes, descend only into mismatching ranges.</li>
+<li><strong>Tombstones:</strong> versioned deletes retained beyond the repair window, or deleted data resurrects.</li>
+</ul>
+</section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leader-based writes</td>
+<td>Simple total order</td>
+<td>Leader bottleneck, failover</td>
+</tr>
+<tr>
+<td>Multi-leader writes</td>
+<td>Regional write availability</td>
+<td>Conflict reconciliation</td>
+</tr>
+<tr>
+<td>Leaderless quorum</td>
+<td>Flexible, tunable</td>
+<td>Versioning, repair, sloppy semantics</td>
+</tr>
+<tr>
+<td>Majority quorum</td>
+<td>Clear intersection</td>
+<td>Tail latency; stuck without majority</td>
+</tr>
+<tr>
+<td><code>R=1</code> local read</td>
+<td>Lowest latency</td>
+<td>May be stale</td>
+</tr>
+<tr>
+<td>Quorum read</td>
+<td>Newer version + repair</td>
+<td>More calls, tail latency</td>
+</tr>
+<tr>
+<td>Strict vs sloppy quorum</td>
+<td>Defined semantics vs availability</td>
+<td>Unavailable vs divergence</td>
+</tr>
+<tr>
+<td>LWW</td>
+<td>Simple</td>
+<td>Loses concurrent updates</td>
+</tr>
+<tr>
+<td>Version vectors</td>
+<td>Detect concurrency</td>
+<td>Metadata and merges</td>
+</tr>
+<tr>
+<td>CRDT</td>
+<td>Automatic convergence</td>
+<td>Limited invariants, overhead</td>
+</tr>
+<tr>
+<td>Escrow rights</td>
+<td>Bounded invariants stay available</td>
+<td>Capacity stranded per region</td>
+</tr>
+<tr>
+<td>2PC</td>
+<td>Atomic multi-participant commit</td>
+<td>Blocking, poor partition availability</td>
+</tr>
+<tr>
+<td>Saga</td>
+<td>Scales cross-service workflows</td>
+<td>Temporary inconsistency</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Same seat accepted in two regions:</strong> consensus, single owner, quorum, or preallocated rights.</li>
+<li><strong>Split-brain leaders:</strong> majority consensus, terms, fencing.</li>
+<li><strong>Sloppy quorum sold as linearizable:</strong> document weaker semantics.</li>
+<li><strong>LWW drops valid edit / clock skew:</strong> siblings, logical/hybrid versions, domain merge.</li>
+<li><strong>Vector clocks grow:</strong> prune carefully or dotted versions.</li>
+<li><strong>CRDT used for exclusive seat:</strong> coordinate or allocate disjoint rights.</li>
+<li><strong>Minority serves &quot;strong&quot; follower read:</strong> leader/read-index/quorum.</li>
+<li><strong>Tombstone expires too early:</strong> retain beyond repair window.</li>
+<li><strong>Healing overwrites a branch:</strong> compare versions, merge/compensate.</li>
+<li><strong>Conflict backlog grows silently:</strong> metrics, alerts, DLQ, operator workflow.</li>
+<li><strong>2PC blocks on coordinator failure:</strong> recovery protocol, replicated coordinator, or saga.</li>
+<li><strong>Repair saturates production:</strong> rate-limit and stagger anti-entropy.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Does <code>R + W &gt; N</code> guarantee strong consistency?</span></summary><div class="a"><p>Only quorum intersection under fixed membership. Also needs version ordering, epochs, conflict handling, read selection, failover rules.</p>
+</div></details><details class="q"><summary><span>Why might R=2, W=2, N=3 still not be linearizable?</span></summary><div class="a"><p>Overlap doesn&#39;t define ordering, membership epochs, concurrent-write resolution, or stale-leader fencing.</p>
+</div></details><details class="q"><summary><span>How does Raft behave in a 2 + 1 split?</span></summary><div class="a"><p>The pair commits; the single node can&#39;t. An isolated old leader must be fenced by term/lease/token.</p>
+</div></details><details class="q"><summary><span>Can a 3-node CP system tolerate one failure?</span></summary><div class="a"><p>Yes if the other two connect and form a majority; if no majority is reachable, writes stop.</p>
+</div></details><details class="q"><summary><span>Why is last-write-wins dangerous?</span></summary><div class="a"><p>It silently drops a concurrent update and trusts clocks. Fine for disposable fields, not balances or ownership.</p>
+</div></details><details class="q"><summary><span>When are CRDTs appropriate?</span></summary><div class="a"><p>When operations are naturally mergeable (counters, sets, some maps) and convergence satisfies the product rule.</p>
+</div></details><details class="q"><summary><span>Prevent double spending while staying available?</span></summary><div class="a"><p>Not generally without coordination; use escrow/per-region limits, or go CP for the debit.</p>
+</div></details><details class="q"><summary><span>Can an AP system guarantee uniqueness?</span></summary><div class="a"><p>Not for concurrent creation on isolated replicas; use partitioned ID schemes, a single owner, consensus, or accept and reconcile duplicates.</p>
+</div></details><details class="q"><summary><span>Active-active multi-region writes strongly consistent?</span></summary><div class="a"><p>Only with global coordination (latency + partition unavailability); otherwise conflict resolution or pre-partitioned ownership.</p>
+</div></details><details class="q"><summary><span>What happens to AP writes when the partition heals?</span></summary><div class="a"><p>Exchange versions, find missing/concurrent updates, merge or compensate, repair views, verify convergence.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="consistency-models.html"><small>Previous</small>Consistency Models, ACID, and PACELC</a><a class="next" href="postgresql.html"><small>Next</small>PostgreSQL: When and How to Use It</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#quorums">Quorums</a><a href="#consensus-fencing-leases">Consensus, fencing, leases</a><a href="#conflict-resolution-ap">Conflict resolution (AP)</a><a href="#healing-after-a-partition">Healing after a partition</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

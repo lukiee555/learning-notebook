@@ -1,0 +1,292 @@
+{
+ "title": "Multi-Level Caching",
+ "subtitle": "Each layer answers what it can, so little reaches the database",
+ "aside": "Browser, CDN, L1, L2, database: every hit saves the layers behind it.",
+ "icon": "bolt",
+ "panels": [
+  {
+   "title": "The layers",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Browser",
+       "s": "Cache-Control, ETag",
+       "tone": "blue",
+       "icon": "browser"
+      },
+      {
+       "t": "CDN",
+       "s": "public files and pages",
+       "tone": "teal",
+       "icon": "cloud"
+      },
+      {
+       "t": "L1 in the app",
+       "s": "fastest, very small",
+       "tone": "green",
+       "icon": "server"
+      },
+      {
+       "t": "L2 Redis",
+       "s": "shared by all servers",
+       "tone": "orange",
+       "icon": "db"
+      },
+      {
+       "t": "Database",
+       "s": "replicas read, primary writes",
+       "tone": "purple",
+       "icon": "db"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reading through them",
+   "span": 5,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "L1",
+       "L2",
+       "DB"
+      ],
+      "messages": [
+       [
+        "App",
+        "L1",
+        "get: miss"
+       ],
+       [
+        "App",
+        "L2",
+        "get: miss"
+       ],
+       [
+        "App",
+        "DB",
+        "read"
+       ],
+       [
+        "App",
+        "L2",
+        "store, longer TTL"
+       ],
+       [
+        "App",
+        "L1",
+        "store, short TTL"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Stampede",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Request",
+        "tone": "red",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Request",
+        "tone": "red",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Request",
+        "tone": "red",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "k": {
+        "t": "Expired key",
+        "tone": "yellow",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "s": "overloaded",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "k"
+       ],
+       [
+        "b",
+        "k"
+       ],
+       [
+        "c",
+        "k"
+       ],
+       [
+        "k",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "One request loads, the rest wait",
+      "Serve stale while refreshing",
+      "Jitter: 10 to 20% on each TTL"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hot keys",
+   "span": 3,
+   "blocks": [
+    {
+     "points": [
+      "L1 on every server",
+      "Copies on several nodes",
+      "CDN for public content",
+      "Refresh ahead of time",
+      "Rate limit extreme cases"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What to store",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Profiles, posts, feeds, static files",
+      "Slow computed results"
+     ]
+    },
+    {
+     "crosses": [
+      "Sensitive data without protection",
+      "Data that changes on every read"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keys and freshness",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "user:123        feed:123:page:1\nprofile:123:v2  /assets/logo.png"
+    },
+    {
+     "table": [
+      [
+       "Data",
+       "TTL"
+      ],
+      [
+       "Dynamic",
+       "1 to 5 min"
+      ],
+      [
+       "Static",
+       "1 day or more"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Outage or cold start",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Fail fast with a circuit breaker",
+      "Limit how much reaches the database",
+      "Preload hot data after a deploy",
+      "Use old data when an error happens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "Hit ratio per layer, miss latency",
+      "Database load after the cache, evictions"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Size",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "Keep the hot part, often the top 1 to 10% of data",
+      "Count key + value + overhead, compress large values"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Scale reads in this order",
+  "steps": [
+   [
+    "Measure",
+    "ratio, load, latency"
+   ],
+   [
+    "Cache-aside",
+    "at the right layers"
+   ],
+   [
+    "TTL + invalidation",
+    "with jitter"
+   ],
+   [
+    "Stop stampedes",
+    "single-flight"
+   ],
+   [
+    "Protect the DB",
+    "limits, breaker"
+   ]
+  ],
+  "inOrder": true
+ }
+}

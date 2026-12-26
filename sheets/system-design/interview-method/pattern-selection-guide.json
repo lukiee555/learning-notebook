@@ -1,0 +1,182 @@
+{
+ "title": "Which Pattern Do I Need?",
+ "subtitle": "Answer eight questions to find the right one",
+ "aside": "Take the simplest pattern that meets the need you have now.",
+ "icon": "search",
+ "panels": [
+  {
+   "title": "Eight questions",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Do you need to...",
+       "Pattern",
+       "Techniques",
+       "Examples"
+      ],
+      [
+       "Send updates at once?",
+       "**Realtime updates**",
+       "Long polling, SSE, WebSocket, pub/sub",
+       "Chat, live scores, shared editing"
+      ],
+      [
+       "Run work longer than a request?",
+       "**Long tasks**",
+       "Queue, workers, status, retries, dead-letter queue",
+       "Video, reports, email"
+      ],
+      [
+       "Let many people change one thing?",
+       "**Contention**",
+       "Atomic update, version check, lock, queue",
+       "Tickets, stock, counters"
+      ],
+      [
+       "Serve many reads?",
+       "**Scaling reads**",
+       "Index, copies, cache, CDN, search index",
+       "Product pages, feeds"
+      ],
+      [
+       "Take many writes?",
+       "**Scaling writes**",
+       "Shards, batches, queue, slow down senders",
+       "Logs, clicks, sensors"
+      ],
+      [
+       "Store big files?",
+       "**Large files**",
+       "Object storage, signed URLs, upload in parts, CDN",
+       "Photos, video, backups"
+      ],
+      [
+       "Run steps across services?",
+       "**Multi-step process**",
+       "Saga, workflow engine, state machine, undo",
+       "Orders, onboarding"
+      ],
+      [
+       "Find what is near?",
+       "**Nearby**",
+       "Geohash, H3, R-tree, regional servers",
+       "Rides, delivery, shops"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "They work together: a ride app",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Find drivers",
+        "s": "Nearby",
+        "tone": "teal",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Give one driver",
+        "s": "Contention",
+        "tone": "red",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Run the trip",
+        "s": "Multi-step",
+        "tone": "purple",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "d": {
+        "t": "Store locations",
+        "s": "Scaling writes",
+        "tone": "yellow",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "e": {
+        "t": "Show it live",
+        "s": "Realtime",
+        "tone": "blue",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "d",
+        "a"
+       ],
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "e"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Do not",
+   "span": 5,
+   "blocks": [
+    {
+     "crosses": [
+      "Add a queue when one database call is enough",
+      "Add shards before an index and a cache",
+      "Use a distributed lock where one SQL update works",
+      "Name a pattern without its cost"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Before you decide",
+  "steps": [
+   [
+    "How much?",
+    "Load, data size"
+   ],
+   [
+    "How fresh?",
+    "Seconds or minutes"
+   ],
+   [
+    "What breaks first?",
+    "DB, network, one key"
+   ],
+   [
+    "What if it fails?",
+    "Retry, undo, alert"
+   ]
+  ]
+ }
+}

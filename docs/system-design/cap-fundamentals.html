@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What CAP Actually Says · System Design</title>
+<meta name="description" content="When replicas can't talk, an operation must either refuse to protect correctness or continue and accept divergence. Not &quot;pick any two forever&quot;.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details open><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html" aria-current="page">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / CAP and Consistency</p><h1>What CAP Actually Says</h1><p>When replicas can't talk, an operation must either refuse to protect correctness or continue and accept divergence. Not &quot;pick any two forever&quot;.</p><p class="chips"><span>Linearizability</span><span>Total availability</span><span>Partitions</span><span>CP vs AP per operation</span></p><p class="meta">Added 18 Oct 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/cap-theorem/cap-theorem-in-depth-quick-revision.webp" aria-label="Open image full size"><img src="../media/system-design/cap-theorem/cap-theorem-in-depth-quick-revision.webp" alt="CAP theorem quick revision: definitions, healthy versus partition behavior, consistency models, CP/AP timelines, quorums, PACELC, misconceptions, and decision rules." loading="lazy" decoding="async"></button><figcaption>CAP Theorem in Depth Quick Revision Cheat Sheet</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li>CAP is <strong>conditional on a partition</strong>; without one, C and A coexist.</li>
+<li><strong>C = linearizability</strong>: a read after a completed write can&#39;t return older data.</li>
+<li><strong>A = every request to a non-failing node gets a non-error response</strong> (stale is OK; reject/wait isn&#39;t).</li>
+<li><strong>CP</strong> refuses unsafe progress; a majority side may still continue.</li>
+<li><strong>AP</strong> keeps local progress and pays later in reconciliation.</li>
+<li>Choose <strong>per operation</strong>, then finish with <a href="consistency-models.html">PACELC</a>.</li>
+</ul>
+</section><section class="s-the-precise-statement"><h2 id="the-precise-statement">The precise statement</h2><p>For a replicated read/write service in an asynchronous network, during a partition it cannot guarantee both linearizability and total availability for the same operation.</p>
+<pre tabindex="0"><code>Replicas A and B hold x = 10
+1. Network partitions A from B
+2. Client writes x = 11 to A → success
+3. Another client reads x from B
+   → return 10 now      (available, not linearizable)  = AP
+   → wait/reject/redirect (consistent, not available)  = CP</code></pre><ul>
+<li><strong>Safety vs liveness:</strong> consistency = &quot;nothing incorrect happens&quot;; availability = &quot;every request completes&quot;.</li>
+<li><strong>Scoped to one operation:</strong> event description read → AP; reserve seat → CP; page-view counter → AP; authorization change → CP.</li>
+</ul>
+</section><section class="s-c-a-and-p-precisely"><h2 id="c-a-and-p-precisely">C, A, and P precisely</h2><ul>
+<li><strong>Linearizable:</strong> each op appears atomic at one instant between call and response, in real-time order; a &quot;single-copy illusion&quot;. Not multi-key isolation, serializability, invariants, durability, or exactly-once.</li>
+<li><strong>Available (CAP):</strong> not uptime %, latency, durability, correctness, or DR. A CP DB can hit 99.99%; an AP DB can miss its SLA.</li>
+<li><strong>Partition:</strong> severed links, firewall isolation, asymmetric drops, delays beyond timeouts. Tolerance = defined behavior, not every request succeeding.</li>
+<li><strong>Single node:</strong> no replica partition, so no CAP trade-off - and no replica fault tolerance either.</li>
+</ul>
+<div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/cap-theorem/cap-network-partition-cp-vs-ap-timeline.webp" aria-label="Open image full size"><img src="../media/system-design/cap-theorem/cap-network-partition-cp-vs-ap-timeline.webp" alt="Space-time comparison of healthy operation, partition-time CP and AP behavior, healing, reconciliation, and client semantics." loading="lazy" decoding="async"></button><figcaption>Network partition: CP vs AP timeline</figcaption></figure></div></section><section class="s-cp-vs-ap-during-a-partition"><h2 id="cp-vs-ap-during-a-partition">CP vs AP during a partition</h2><div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>CP</th>
+<th>AP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Behavior</td>
+<td>Reject, block, redirect, require majority</td>
+<td>Serve and accept writes locally</td>
+</tr>
+<tr>
+<td>Mechanisms</td>
+<td>Single leader, majority commit, terms/fencing</td>
+<td>Async replication, multi-leader/leaderless, version vectors, CRDTs, merges</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Seat, scarce inventory, ledger, unique username, ACL change, locks, leader election</td>
+<td>Event metadata, profiles, reviews, counters, search, telemetry</td>
+</tr>
+<tr>
+<td>Costs</td>
+<td>Lower partition availability, coordination latency, failover complexity</td>
+<td>Stale reads, conflicts, repair, surprising behavior across regions</td>
+</tr>
+<tr>
+<td>Heal</td>
+<td>Catch up logs; no conflicting branches if fencing worked</td>
+<td>Exchange versions, merge/compensate, repair, verify convergence</td>
+</tr>
+</tbody></table>
+</div><pre tabindex="0"><code>5 replicas split 3 + 2:  majority side keeps writing; minority rejects/redirects
+&quot;CA&quot; = assuming partitions never happen - not a real answer for replicated geo services</code></pre></section><section class="s-feature-level-decisions"><h2 id="feature-level-decisions">Feature-level decisions</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Operation</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ticketing</td>
+<td>Event description / Reserve seat</td>
+<td>AP / CP</td>
+</tr>
+<tr>
+<td>E-commerce</td>
+<td>Product description / Final inventory</td>
+<td>AP / CP or escrow</td>
+</tr>
+<tr>
+<td>Social</td>
+<td>View profile / Unique handle</td>
+<td>AP + read-your-writes / CP</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>Presence / Message sequence</td>
+<td>AP / stronger local ordering</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Marketing offer / Ledger mutation</td>
+<td>AP / CP-sensitive workflow</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Ingest event</td>
+<td>AP, at-least-once + dedupe</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Revoke access</td>
+<td>CP-sensitive</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Don&#39;t label a whole database:</strong> SQL ≠ CA, NoSQL ≠ AP. Ask: which operation, consistency level, leader/quorum/follower read, sync/async, behavior without majority, substitute replicas, conflict repair, scope.</li>
+<li><strong>Spanner:</strong> strong + highly available operationally, but loses availability when a quorum is partitioned. TrueTime doesn&#39;t beat CAP.</li>
+<li><strong>Caches/search:</strong> intentionally stale-tolerant; final actions validate at the source of truth.</li>
+</ul>
+</section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CP during partition</td>
+<td>Preserves linearizability and invariants</td>
+<td>Rejects some requests</td>
+</tr>
+<tr>
+<td>AP during partition</td>
+<td>Local reads/writes continue</td>
+<td>Staleness, divergence, merges</td>
+</tr>
+<tr>
+<td>Fail closed</td>
+<td>Avoids incorrect/security-sensitive action</td>
+<td>User-visible errors</td>
+</tr>
+<tr>
+<td>Serve stale</td>
+<td>Read path stays up</td>
+<td>Users act on old data</td>
+</tr>
+<tr>
+<td>Per-product label</td>
+<td>Easy shorthand</td>
+<td>Misleading</td>
+</tr>
+<tr>
+<td>Per-operation decision</td>
+<td>Business-aligned</td>
+<td>More contracts and testing</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Treating P as optional:</strong> design explicit partition behavior and recovery.</li>
+<li><strong>One policy for every feature:</strong> build an operation consistency matrix.</li>
+<li><strong>Stale balance/authorization served:</strong> leader/quorum read or fail closed.</li>
+<li><strong>Harmless catalog read rejected:</strong> serve bounded-stale replica/cache.</li>
+<li><strong>Search index treated as truth:</strong> revalidate at the authoritative store.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Infosys DSE: CAP scenarios, why it matters, where each approach is used.</span></summary><div class="a"><p>Replicated state under partition; C = linearizability, A = every non-failing node responds. CP for seats, balances, uniqueness, auth; AP for profiles, reviews, search, counters. Decide per operation, explain mechanism, add PACELC.</p>
+</div></details><details class="q"><summary><span>Autodesk SDE 1 (Sep 2025): explain C, A, P with examples.</span></summary><div class="a"><p>C: once A12 is reserved no later read shows it free. A: an AP catalog replica returns an old description. P: defined behavior when nodes can&#39;t talk - reserve-seat rejects on the unsafe side; description reads continue.</p>
+</div></details><details class="q"><summary><span>NetApp SE (Dec 2025): CAP in a scalable design; SQL vs NoSQL.</span></summary><div class="a"><p>Replication introduces the coordination choice. SQL vs NoSQL doesn&#39;t decide CAP - topology, consistency level, quorum, failover do. Give a feature-level example and recovery.</p>
+</div></details><details class="q"><summary><span>Zomato SDE 1 (Jul 2025): does CAP apply to SQL?</span></summary><div class="a"><p>Yes, once replicated. Primary + sync replicas can reject writes without quorum; async followers serve stale reads. SQL is a query model, not a partition guarantee.</p>
+</div></details><details class="q"><summary><span>Spocto/Yubi Lead (Jul 2025): show real understanding of CAP.</span></summary><div class="a"><p>Conditional theorem; precise C/A; a timeline (stale read vs rejection); mechanisms (leader/quorum/fencing vs versions/merge/repair); per-feature choice + PACELC + observability.</p>
+</div></details><details class="q"><summary><span>Target SE (2025): real-world CAP example.</span></summary><div class="a"><p>One ticket platform, two features: event details AP (minutes stale OK), reserve seat A12 CP (reject without quorum).</p>
+</div></details><details class="q"><summary><span>Is a CP system completely down during a partition?</span></summary><div class="a"><p>No - majority side, other shards, and stale-tolerant endpoints continue. Only ops needing the unreachable quorum fail.</p>
+</div></details><details class="q"><summary><span>Crashed node vs partition?</span></summary><div class="a"><p>A clean crash is agreed on; a partition leaves both sides alive and accepting clients - split-brain risk. Failure detectors only suspect.</p>
+</div></details><details class="q"><summary><span>Strongly consistent and highly available?</span></summary><div class="a"><p>Operationally yes (great uptime). Not totally available for every request under every partition while linearizable.</p>
+</div></details><details class="q"><summary><span>60-second CAP answer?</span></summary><div class="a"><p>CAP applies to replicated state when nodes can&#39;t communicate. During a partition, correctness-sensitive ops reject (CP), others continue with stale data (AP). Seats and ledger CP; details, search, analytics AP. Then mechanism, retries, healing, PACELC.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="ring-membership-changes.html"><small>Previous</small>Membership Changes and Rebalancing</a><a class="next" href="consistency-models.html"><small>Next</small>Consistency Models, ACID, and PACELC</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#the-precise-statement">The precise statement</a><a href="#c-a-and-p-precisely">C, A, and P precisely</a><a href="#cp-vs-ap-during-a-partition">CP vs AP during a partition</a><a href="#feature-level-decisions">Feature-level decisions</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

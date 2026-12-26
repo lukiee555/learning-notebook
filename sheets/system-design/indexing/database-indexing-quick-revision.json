@@ -1,0 +1,294 @@
+{
+ "title": "Database Indexing",
+ "subtitle": "A sorted shortcut to rows, so the database reads less",
+ "aside": "Pay in space and slower writes to make chosen reads fast.",
+ "icon": "search",
+ "tall": true,
+ "panels": [
+  {
+   "title": "What an index does",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "email = ?",
+       "s": "query"
+      },
+      {
+       "t": "Index",
+       "s": "sorted keys",
+       "tone": "yellow",
+       "icon": "search"
+      },
+      {
+       "t": "Row address",
+       "tone": "orange"
+      },
+      {
+       "t": "Row",
+       "tone": "green",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "text": "Without it the database reads every row: a **full scan**."
+    }
+   ]
+  },
+  {
+   "title": "Will the planner use it?",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "The query matches few rows",
+         "The index order matches the filter and sort",
+         "Statistics are up to date"
+        ]
+       }
+      ],
+      [
+       {
+        "crosses": [
+         "It returns a large part of the table",
+         "A function hides the column: lower(email)",
+         "Text starts with a wildcard: '%abc'"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "B+ tree",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "r": {
+        "t": "100 | 300",
+        "tone": "blue",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "10, 50",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "110, 250",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "320, 400",
+        "tone": "green",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ],
+       [
+        "r",
+        "c"
+       ],
+       [
+        "a",
+        "b",
+        "",
+        "line"
+       ],
+       [
+        "b",
+        "c",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The default. Equal, range and ORDER BY."
+    }
+   ]
+  },
+  {
+   "title": "LSM tree",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "MemTable",
+       "s": "memory",
+       "tone": "yellow"
+      },
+      {
+       "t": "SSTable",
+       "s": "disk",
+       "tone": "blue"
+      },
+      {
+       "t": "Merge",
+       "s": "later",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Fast writes, reads may check several files",
+      "Cassandra, RocksDB"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hash",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "hash(key)",
+       "tone": "orange"
+      },
+      {
+       "t": "Bucket",
+       "tone": "yellow"
+      },
+      {
+       "t": "Row",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Only equality, O(1) on average",
+      "No ranges, no order"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Inverted index",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "\"search\" → D1, D3\n\"index\"  → D1, D2, D3"
+    },
+    {
+     "text": "Word to documents. Full-text search, tags."
+    }
+   ]
+  },
+  {
+   "title": "Geospatial",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Type",
+       "Idea"
+      ],
+      [
+       "Geohash",
+       "Place becomes a text prefix"
+      ],
+      [
+       "Quadtree",
+       "Split busy squares in four"
+      ],
+      [
+       "R-tree",
+       "Boxes around shapes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Make it better",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Pattern",
+       "For"
+      ],
+      [
+       "Composite",
+       "Filter and sort together"
+      ],
+      [
+       "Covering",
+       "No visit to the table"
+      ],
+      [
+       "Partial",
+       "Only the active rows"
+      ],
+      [
+       "Unique",
+       "A rule and an index in one"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which index?",
+  "steps": [
+   [
+    "Equal, range, sort?",
+    "B+ tree"
+   ],
+   [
+    "Only equal?",
+    "Hash"
+   ],
+   [
+    "Words in text?",
+    "Inverted"
+   ],
+   [
+    "Places on a map?",
+    "Geospatial"
+   ],
+   [
+    "Huge write load?",
+    "LSM"
+   ]
+  ]
+ }
+}

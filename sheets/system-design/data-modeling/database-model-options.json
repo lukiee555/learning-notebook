@@ -1,0 +1,152 @@
+{
+ "title": "Which Database Model?",
+ "subtitle": "Relational first. Pick another only for a clear reason",
+ "aside": "Follow your queries and consistency needs, not the trend.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "The five models",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Model",
+       "Examples",
+       "Good for",
+       "Strength",
+       "Watch out"
+      ],
+      [
+       "Relational",
+       "PostgreSQL, MySQL",
+       "Users, orders, payments",
+       "Joins, constraints, ACID",
+       "Schema changes, joins across shards"
+      ],
+      [
+       "Document",
+       "MongoDB",
+       "Profiles that keep changing",
+       "Flexible fields, nested data",
+       "Arrays that grow without limit"
+      ],
+      [
+       "Key-value",
+       "Redis, DynamoDB",
+       "Sessions, rate limits, caches",
+       "Very fast lookup by key",
+       "Few other ways to query"
+      ],
+      [
+       "Wide-column",
+       "Cassandra, HBase",
+       "Events, sensor data, activity",
+       "Huge append-heavy writes",
+       "Design tables per query, hot partitions"
+      ],
+      [
+       "Graph",
+       "Neo4j",
+       "Friends of friends, fraud links",
+       "Fast path queries",
+       "Another system to run, rarely the default"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Same data, two shapes",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Relational",
+        "graph": {
+         "nodes": {
+          "u": {
+           "t": "users",
+           "tone": "blue",
+           "icon": "db",
+           "at": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "t": "orders",
+           "s": "user_id",
+           "tone": "green",
+           "icon": "db",
+           "at": [
+            2,
+            1
+           ]
+          }
+         },
+         "edges": [
+          [
+           "o",
+           "u"
+          ]
+         ]
+        }
+       }
+      ],
+      [
+       {
+        "title": "Document",
+        "code": "{ \"name\": \"Mia\",\n  \"orders\": [ { \"id\": 7 } ] }"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "Nest children only if they are few and always read with the parent."
+    }
+   ]
+  },
+  {
+   "title": "Before you leave relational",
+   "span": 5,
+   "blocks": [
+    {
+     "checks": [
+      "Which query is too slow or too large?",
+      "Is the right index there?",
+      "Can one database plus a cache do it?",
+      "Can you live without joins and transactions?"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Shortcut",
+  "steps": [
+   [
+    "Joins and transactions?",
+    "PostgreSQL"
+   ],
+   [
+    "Look up by key?",
+    "Key-value"
+   ],
+   [
+    "Flexible nested data?",
+    "Document"
+   ],
+   [
+    "Endless writes, known queries?",
+    "Wide-column"
+   ],
+   [
+    "Many hops?",
+    "Graph"
+   ]
+  ]
+ }
+}

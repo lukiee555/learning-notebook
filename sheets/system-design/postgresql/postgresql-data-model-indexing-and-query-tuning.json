@@ -1,0 +1,361 @@
+{
+ "title": "PostgreSQL: Tables, Indexes, Tuning",
+ "subtitle": "Design for the queries you have, then check the plan",
+ "aside": "Rules in the database, indexes for real queries, changes only after measuring.",
+ "icon": "db",
+ "tall": true,
+ "panels": [
+  {
+   "title": "A social app",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "users",
+        "s": "email UNIQUE",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "o": {
+        "t": "posts",
+        "s": "user_id",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "c": {
+        "t": "comments",
+        "s": "post_id, user_id",
+        "tone": "yellow",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "l": {
+        "t": "likes",
+        "s": "PK (user_id, post_id)",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "f": {
+        "t": "follows",
+        "s": "PK (follower, followee)",
+        "tone": "orange",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "o",
+        "u"
+       ],
+       [
+        "c",
+        "o"
+       ],
+       [
+        "l",
+        "o"
+       ],
+       [
+        "f",
+        "u"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Each arrow is a foreign key. Keep counters such as follower_count only if counting is really slow."
+    }
+   ]
+  },
+  {
+   "title": "Query first, then index",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Query",
+       "Index"
+      ],
+      [
+       "Latest posts of a user",
+       "posts (user_id, created_at DESC)"
+      ],
+      [
+       "User by email",
+       "UNIQUE users (email)"
+      ],
+      [
+       "Comments of a post",
+       "comments (post_id, created_at)"
+      ],
+      [
+       "Followers of a user",
+       "follows (followee_id)"
+      ],
+      [
+       "Search posts by words",
+       "GIN on to_tsvector('english', content)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Index types",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Type",
+       "Use for",
+       "Note"
+      ],
+      [
+       "B-tree",
+       "Equal, range, sort",
+       "The default"
+      ],
+      [
+       "GIN",
+       "Text search, JSONB, arrays",
+       "Larger, slower writes"
+      ],
+      [
+       "GiST",
+       "Places, ranges, similar items",
+       "Works with PostGIS"
+      ],
+      [
+       "BRIN",
+       "Huge tables in time order",
+       "Tiny, less exact"
+      ],
+      [
+       "Hash",
+       "Only equality",
+       "Rarely better than B-tree"
+      ],
+      [
+       "Partial",
+       "Some rows: WHERE deleted_at IS NULL",
+       "Small and fast"
+      ],
+      [
+       "Covering",
+       "INCLUDE extra columns",
+       "Can skip the table"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fixing a slow query",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Find it",
+       "s": "pg_stat_statements"
+      },
+      {
+       "t": "EXPLAIN (ANALYZE, BUFFERS)",
+       "tone": "yellow"
+      },
+      {
+       "t": "Full scan? Wrong estimate? Big sort?",
+       "tone": "orange"
+      },
+      {
+       "t": "Change index or query",
+       "tone": "green"
+      },
+      {
+       "t": "Measure again",
+       "tone": "blue"
+      }
+     ],
+     "down": true
+    },
+    {
+     "title": "Example",
+     "bars": [
+      [
+       "Before",
+       100,
+       "1,200 ms",
+       "red"
+      ],
+      [
+       "After",
+       2,
+       "5 ms",
+       "green"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write better queries",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Instead of",
+       "Do"
+      ],
+      [
+       "One query per post (N+1)",
+       "JOIN, or one query with IN"
+      ],
+      [
+       "SELECT *",
+       "Name the columns"
+      ],
+      [
+       "OFFSET 100000",
+       "WHERE created_at < :cursor"
+      ],
+      [
+       "WHERE date(created_at) = '2026-01-01'",
+       "created_at >= '2026-01-01' AND < '2026-01-02'"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Precompute",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Freshness"
+      ],
+      [
+       "Counter in the same transaction",
+       "Exact, slower writes"
+      ],
+      [
+       "Materialized view",
+       "Minutes"
+      ],
+      [
+       "Read copy from events",
+       "Seconds"
+      ],
+      [
+       "Redis cache",
+       "Until the TTL"
+      ]
+     ]
+    },
+    {
+     "text": "The normal tables stay the truth."
+    }
+   ]
+  },
+  {
+   "title": "What goes wrong",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "Too many indexes",
+       "Drop unused ones: each slows writes"
+      ],
+      [
+       "Old statistics",
+       "ANALYZE"
+      ],
+      [
+       "Bloated tables",
+       "Let autovacuum work, avoid long transactions"
+      ],
+      [
+       "One hot row",
+       "Split the counter, update in batches"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Query time p95 and p99",
+      "Rows read against rows returned",
+      "Cache hit ratio, locks, connections",
+      "Table and index size, disk"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Order of work",
+  "steps": [
+   [
+    "Clean tables",
+    "keys and rules"
+   ],
+   [
+    "List the real queries",
+    "filter, sort"
+   ],
+   [
+    "EXPLAIN",
+    "find the slow part"
+   ],
+   [
+    "Smallest index",
+    "that fits"
+   ],
+   [
+    "Precompute",
+    "only if repeated"
+   ],
+   [
+    "Partition or shard",
+    "last"
+   ]
+  ],
+  "inOrder": true
+ }
+}

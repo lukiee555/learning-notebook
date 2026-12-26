@@ -1,0 +1,272 @@
+{
+ "title": "RADIO",
+ "subtitle": "A checklist for frontend system design, with a news feed as the example",
+ "aside": "Not a straight line: go back when you learn something new.",
+ "icon": "browser",
+ "tall": true,
+ "steps": [
+  {
+   "t": "Requirements",
+   "s": "10%"
+  },
+  {
+   "t": "Architecture",
+   "s": "20%"
+  },
+  {
+   "t": "Data model",
+   "s": "10%"
+  },
+  {
+   "t": "Interface",
+   "s": "20%"
+  },
+  {
+   "t": "Optimizations",
+   "s": "40%"
+  }
+ ],
+ "panels": [
+  {
+   "title": "What each letter asks",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Letter",
+       "Do"
+      ],
+      [
+       "**R**",
+       "Users and use cases, must-have features, devices, offline, speed"
+      ],
+      [
+       "**A**",
+       "Main client parts, who does what, how data flows"
+      ],
+      [
+       "**D**",
+       "Entities and fields. From the server or the client? Kept or temporary?"
+      ],
+      [
+       "**I**",
+       "APIs, props, callbacks, events. HTTP, SSE or WebSocket?"
+      ],
+      [
+       "**O**",
+       "What makes this product hard: speed, UX, network, accessibility, security"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Feed architecture",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "f": {
+        "t": "Feed list",
+        "tone": "blue",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "d": {
+        "t": "Post page",
+        "tone": "blue",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Composer",
+        "tone": "blue",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "s": {
+        "t": "Store",
+        "s": "posts, users",
+        "tone": "yellow",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Data access",
+        "s": "requests, cache",
+        "tone": "orange",
+        "icon": "gear",
+        "at": [
+         1,
+         3
+        ],
+        "w": 3
+       },
+       "b": {
+        "t": "Server",
+        "s": "black box",
+        "tone": "purple",
+        "icon": "server",
+        "at": [
+         1,
+         4
+        ],
+        "w": 3
+       }
+      },
+      "edges": [
+       [
+        "f",
+        "s"
+       ],
+       [
+        "d",
+        "s"
+       ],
+       [
+        "c",
+        "s"
+       ],
+       [
+        "s",
+        "a"
+       ],
+       [
+        "a",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "**Actions** go down, **data** comes back up."
+    }
+   ]
+  },
+  {
+   "title": "Data model",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Entity",
+       "Where",
+       "Fields"
+      ],
+      [
+       "Post",
+       "Server",
+       "id, created_time, content, image, author, reactions"
+      ],
+      [
+       "Feed",
+       "Server",
+       "posts, pagination"
+      ],
+      [
+       "User",
+       "Server",
+       "id, name, photo"
+      ],
+      [
+       "New post",
+       "Client, kept as a draft",
+       "message, image"
+      ],
+      [
+       "Screen state",
+       "Client, temporary",
+       "Tab, errors, expanded text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interface",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "GET /feed?size=10&cursor=...\n\n{ \"pagination\": { \"size\": 10,\n                  \"next_cursor\": \"...\" },\n  \"results\": [ Post, Post, ... ] }"
+    },
+    {
+     "text": "Inside the app: **props** go down, **events** and store actions go up."
+    }
+   ]
+  },
+  {
+   "title": "Feed deep dives",
+   "span": 12,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Long feed",
+        "checks": [
+         "Cursor pages",
+         "Merge new posts without repeats",
+         "Render only what is visible"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Data",
+        "checks": [
+         "Cache requests",
+         "Loading, error, retry",
+         "Show a like at once, undo on failure"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Quality",
+        "checks": [
+         "Lazy images with fixed size",
+         "Keyboard and screen reader",
+         "Safe content, several languages"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Remember",
+  "steps": [
+   [
+    "Most time on?",
+    "Optimizations of this product"
+   ],
+   [
+    "Server?",
+    "A black box, unless asked"
+   ],
+   [
+    "New information?",
+    "Update earlier steps"
+   ],
+   [
+    "Avoid",
+    "Long debates about tools"
+   ]
+  ]
+ }
+}

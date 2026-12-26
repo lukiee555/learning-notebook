@@ -1,0 +1,220 @@
+{
+ "title": "Latency and Throughput",
+ "subtitle": "How long one request takes, and how many you can handle",
+ "aside": "High throughput does not mean low latency.",
+ "icon": "clock",
+ "panels": [
+  {
+   "title": "Latency",
+   "span": 6,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Client",
+       "Server"
+      ],
+      "messages": [
+       [
+        "Client",
+        "Server",
+        "request"
+       ],
+       [
+        "Server",
+        "Client",
+        "response, 150 ms later",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Time for **one** request. Measured in ms. Lower is better. Look at p50, p95 and p99, not the average."
+    }
+   ]
+  },
+  {
+   "title": "Throughput",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Client",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Client",
+        "icon": "browser",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "s": {
+        "t": "Server",
+        "s": "1,000 requests/s",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "d": {
+        "t": "Done",
+        "tone": "teal",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "s"
+       ],
+       [
+        "b",
+        "s"
+       ],
+       [
+        "s",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Work finished **per second**. Measured in requests/s or MB/s. Higher is better."
+    }
+   ]
+  },
+  {
+   "title": "Compared",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Latency",
+       "Throughput"
+      ],
+      [
+       "Question",
+       "How fast is one?",
+       "How many per second?"
+      ],
+      [
+       "Unit",
+       "ms",
+       "Requests/s, MB/s"
+      ],
+      [
+       "Restaurant",
+       "Time to get your meal",
+       "Meals served per hour"
+      ],
+      [
+       "Improve with",
+       "Cache, indexes, nearer servers",
+       "More servers, parallel work, batches"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How they connect",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "in progress = throughput × latency\n1,000 per second × 0.15 s = 150 at once"
+    },
+    {
+     "points": [
+      "This is Little's law. It tells you how many threads or connections you need",
+      "Near full capacity, queues grow and latency jumps"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Typical numbers (they vary a lot)",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Case",
+       "Latency",
+       "Throughput"
+      ],
+      [
+       "Web API",
+       "100 to 300 ms",
+       "500 to 2,000 requests/s"
+      ],
+      [
+       "Database query",
+       "5 to 50 ms",
+       "1,000 to 10,000 queries/s"
+      ],
+      [
+       "Video",
+       "1 to 3 s to start",
+       "5 to 20 Mbps per viewer"
+      ],
+      [
+       "Kafka",
+       "A few ms",
+       "10,000+ messages/s"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trade-offs",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "**Batching** raises throughput, but each item waits",
+      "**Queues** absorb peaks, but add delay",
+      "**Caches** and extra regions cut latency, and cost money"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "What to improve",
+  "steps": [
+   [
+    "User waits?",
+    "Latency: cache, move closer"
+   ],
+   [
+    "Requests pile up?",
+    "Throughput: more servers"
+   ],
+   [
+    "Heavy background work?",
+    "Throughput: batches"
+   ],
+   [
+    "Only p99 is bad?",
+    "Find the slow part"
+   ]
+  ]
+ }
+}

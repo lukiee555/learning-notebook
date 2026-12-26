@@ -1,0 +1,266 @@
+{
+ "title": "Data Modeling",
+ "subtitle": "From requirements to tables, keys and indexes",
+ "aside": "Start normalized, then change only what a real query needs.",
+ "icon": "db",
+ "steps": [
+  "Requirements",
+  "Access patterns",
+  "Entities",
+  "Keys and rules",
+  "Indexes",
+  "Denormalize?",
+  "Scale"
+ ],
+ "panels": [
+  {
+   "title": "Choose a database",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Model",
+       "Use when"
+      ],
+      [
+       "Relational",
+       "Relations, joins, transactions. The default"
+      ],
+      [
+       "Document",
+       "Nested data with a changing shape"
+      ],
+      [
+       "Key-value",
+       "Look up by key, very fast"
+      ],
+      [
+       "Wide-column",
+       "Huge write volume, known queries"
+      ],
+      [
+       "Graph",
+       "Many hops between things"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Keys and rules",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "table": [
+         [
+          "users",
+          ""
+         ],
+         [
+          "id",
+          "PK"
+         ],
+         [
+          "email",
+          "UNIQUE"
+         ],
+         [
+          "created_at",
+          "NOT NULL"
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "table": [
+         [
+          "posts",
+          ""
+         ],
+         [
+          "id",
+          "PK"
+         ],
+         [
+          "user_id",
+          "FK → users.id"
+         ],
+         [
+          "created_at",
+          "NOT NULL"
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "points": [
+      "**PK** identifies a row, **FK** keeps the relation real",
+      "**UNIQUE** stops duplicates, **NOT NULL** requires a value, **CHECK** tests a rule"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Relations",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "User",
+        "s": "id",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "l": {
+        "t": "Like",
+        "s": "user_id + post_id",
+        "tone": "purple",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "o": {
+        "t": "Post",
+        "s": "user_id FK",
+        "tone": "green",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "l",
+        "u"
+       ],
+       [
+        "l",
+        "o"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "**One to many:** the post stores user_id",
+      "**Many to many:** a table in the middle, here Like"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Query first, then index",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      "GET /users/{id}/posts",
+      {
+       "t": "WHERE user_id = ? ORDER BY created_at DESC",
+       "tone": "yellow"
+      },
+      {
+       "t": "posts(user_id, created_at DESC)",
+       "s": "index",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "text": "One index handles both the filter and the order."
+    }
+   ]
+  },
+  {
+   "title": "Normalize or copy?",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Normalized",
+        "tone": "green",
+        "points": [
+         "One place for each fact",
+         "Easy, safe updates"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Denormalized",
+        "tone": "purple",
+        "points": [
+         "Fewer joins, faster reads",
+         "More storage, copies to update"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shard key",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "user_id",
+        "tone": "green",
+        "text": "One user's data stays together"
+       }
+      ],
+      [
+       {
+        "title": "Only time",
+        "tone": "red",
+        "text": "All new writes hit one shard"
+       }
+      ]
+     ]
+    },
+    {
+     "text": "Look for many values, even load, and common reads that stay on one shard."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "In the interview",
+  "steps": [
+   [
+    "Draw only what matters",
+    "Few tables, key columns"
+   ],
+   [
+    "Explain each index",
+    "Name its query"
+   ],
+   [
+    "State the trade-off",
+    "Speed, storage, freshness"
+   ],
+   [
+    "Shard last",
+    "When numbers prove it"
+   ]
+  ]
+ }
+}

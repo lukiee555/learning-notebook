@@ -1,0 +1,299 @@
+{
+ "title": "READ, then Design in HD",
+ "subtitle": "Six steps that fit a 45-minute system design interview",
+ "aside": "First a complete, simple system. Then make it strong.",
+ "icon": "clock",
+ "steps": [
+  {
+   "t": "Requirements",
+   "s": "5 min"
+  },
+  {
+   "t": "Entities",
+   "s": "2 min"
+  },
+  {
+   "t": "API",
+   "s": "5 min"
+  },
+  {
+   "t": "Data flow",
+   "s": "optional, 5 min"
+  },
+  {
+   "t": "High-level design",
+   "s": "10 to 15 min"
+  },
+  {
+   "t": "Deep dives",
+   "s": "10 min"
+  }
+ ],
+ "panels": [
+  {
+   "title": "What to do in each step",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Step",
+       "Do",
+       "End with"
+      ],
+      [
+       "**R**equirements",
+       "Top 3 features, 3 to 5 quality goals with numbers",
+       "What is out of scope"
+      ],
+      [
+       "**E**ntities",
+       "Main nouns only",
+       "A short list"
+      ],
+      [
+       "**A**PI",
+       "One endpoint for each feature",
+       "User comes from the token"
+      ],
+      [
+       "**D**ata flow",
+       "Only if the order of steps matters",
+       "A list of steps"
+      ],
+      [
+       "**H**igh-level design",
+       "One request at a time",
+       "A working system"
+      ],
+      [
+       "**D**eep dives",
+       "2 or 3 real risks",
+       "Trade-offs said aloud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "SAFE SCALE: find the quality goals",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Letter",
+       "Ask about"
+      ],
+      [
+       "**S**cope",
+       "How big, which regions?"
+      ],
+      [
+       "**A**vailability",
+       "How much downtime?"
+      ],
+      [
+       "**F**ault tolerance",
+       "What if a part dies?"
+      ],
+      [
+       "**E**ndurance",
+       "May data be lost?"
+      ],
+      [
+       "**S**calability",
+       "Peak load?"
+      ],
+      [
+       "**C**onsistency",
+       "Can it be old?"
+      ],
+      [
+       "**A**ccess",
+       "Who may see what?"
+      ],
+      [
+       "**L**atency",
+       "How fast, p95?"
+      ],
+      [
+       "**E**nvironment",
+       "Phone, slow network?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "First design",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "Client",
+        "icon": "phone",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "g": {
+        "t": "Gateway",
+        "s": "login, limits",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "s": {
+        "t": "Service",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "r": {
+        "t": "Cache",
+        "s": "when reads hurt",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "q": {
+        "t": "Queue",
+        "s": "when work is slow",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "s"
+       ],
+       [
+        "s",
+        "d"
+       ],
+       [
+        "s",
+        "r",
+        "",
+        "dashed"
+       ],
+       [
+        "s",
+        "q",
+        "",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Trace every feature through it. Add the dashed parts only when a goal needs them."
+    }
+   ]
+  },
+  {
+   "title": "Goals with numbers",
+   "span": 5,
+   "blocks": [
+    {
+     "crosses": [
+      "\"It should be fast and scalable\""
+     ]
+    },
+    {
+     "checks": [
+      "\"Browse p95 under 300 ms, at 10 times normal traffic\"",
+      "\"Never sell one seat twice\""
+     ]
+    },
+    {
+     "title": "Do the maths only if",
+     "tone": "yellow",
+     "text": "the answer changes storage, partitioning or the number of servers."
+    }
+   ]
+  },
+  {
+   "title": "Where will it break first?",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "System",
+       "Go deep on"
+      ],
+      [
+       "Food delivery",
+       "Paying once, dinner peak, live courier tracking"
+      ],
+      [
+       "Marketplace",
+       "Overselling, many small calls (N+1), search freshness"
+      ],
+      [
+       "Ride hailing",
+       "One driver for one rider, busy areas, late locations"
+      ],
+      [
+       "Chat",
+       "Order of messages, big groups, reconnecting"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Say out loud",
+  "steps": [
+   [
+    "Before adding a part",
+    "Which need does it serve?"
+   ],
+   [
+    "After each request",
+    "What changed in the data?"
+   ],
+   [
+    "After each choice",
+    "What does it cost?"
+   ],
+   [
+    "Then pause",
+    "Let the interviewer steer"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "title": "Hot Shards and Cross-Shard Work",
+ "subtitle": "What breaks after you shard, and how to handle it",
+ "aside": "Look at each shard. The average hides the one that suffers.",
+ "icon": "bolt",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Four kinds of uneven",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Kind",
+       "Example",
+       "Fix"
+      ],
+      [
+       "Data",
+       "Some users have huge histories",
+       "Split large ones, add a second key"
+      ],
+      [
+       "Traffic",
+       "A celebrity: 10,000 reads/s on one shard",
+       "Cache, replicas, own shard"
+      ],
+      [
+       "Time",
+       "All new rows in the newest range",
+       "Hash first, then time"
+      ],
+      [
+       "Customer",
+       "One company is 99% of the data",
+       "A shard of its own, tenant_id + user_id"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One hot shard",
+   "span": 5,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Shard 0",
+       10,
+       "1,000/s"
+      ],
+      [
+       "Shard 1",
+       10,
+       "1,000/s"
+      ],
+      [
+       "Shard 2",
+       100,
+       "10,000/s",
+       "red"
+      ],
+      [
+       "Shard 3",
+       10,
+       "1,000/s"
+      ]
+     ]
+    },
+    {
+     "text": "Others on shard 2 get slow too. More servers do not help, because the key cannot be split by itself."
+    }
+   ]
+  },
+  {
+   "title": "Joins",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Store a small copy: user name in the order",
+      "Same shard key for users and orders",
+      "Read both, join in the app",
+      "Prepare a joined view with events"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Transactions",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "How",
+       "Use when"
+      ],
+      [
+       "**Avoid it**",
+       "Keep the data on one shard",
+       "Always try this first"
+      ],
+      [
+       "**Saga + outbox**",
+       "Small local steps, undo if one fails",
+       "Usual for orders and payments"
+      ],
+      [
+       "**Two-phase commit**",
+       "All shards prepare, then all commit",
+       "Rare. Slow, and stuck if the coordinator dies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The slowest shard decides",
+   "span": 5,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Shard 0",
+       17,
+       "50 ms",
+       "green"
+      ],
+      [
+       "Shard 1",
+       27,
+       "80 ms",
+       "green"
+      ],
+      [
+       "Shard 2",
+       100,
+       "300 ms",
+       "red"
+      ],
+      [
+       "Shard 3",
+       23,
+       "70 ms",
+       "green"
+      ]
+     ]
+    },
+    {
+     "text": "The answer takes 300 ms. With 100 shards, one is almost always slow."
+    }
+   ]
+  },
+  {
+   "title": "One shard is down",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "q": {
+        "t": "Search all",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 4
+       },
+       "a": {
+        "t": "Shard 0",
+        "s": "OK",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Shard 1",
+        "s": "OK",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard 2",
+        "s": "down",
+        "tone": "red",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "d": {
+        "t": "Shard 3",
+        "s": "OK",
+        "tone": "green",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "q",
+        "a"
+       ],
+       [
+        "q",
+        "b"
+       ],
+       [
+        "q",
+        "c",
+        "",
+        "dashed"
+       ],
+       [
+        "q",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "cols": [
+      [
+       {
+        "title": "Partial answer",
+        "tone": "orange",
+        "text": "Search, feeds. Say that something is missing."
+       }
+      ],
+      [
+       {
+        "title": "Full error",
+        "tone": "blue",
+        "text": "Money and stock: never guess."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tools",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Tool",
+       "Helps with",
+       "Cost"
+      ],
+      [
+       "Cache, more replicas",
+       "Hot reads",
+       "Old data"
+      ],
+      [
+       "Salt the key: post9#0 to #9",
+       "Hot writes",
+       "Reads must collect 10 parts"
+      ],
+      [
+       "Time limit and breaker",
+       "Slow or dead shard",
+       "Incomplete answers"
+      ],
+      [
+       "Rate limit",
+       "One noisy user",
+       "Some requests refused"
+      ],
+      [
+       "Split or move",
+       "Growth",
+       "A migration"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alert per shard",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Watch",
+       "Example"
+      ],
+      [
+       "Size",
+       "More than 2× the median"
+      ],
+      [
+       "Requests",
+       "More than 5× the median"
+      ],
+      [
+       "p99",
+       "Over your limit"
+      ],
+      [
+       "Shards per query",
+       "More than 10"
+      ],
+      [
+       "Connections",
+       "Over 80%"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Work through it",
+  "steps": [
+   [
+    "What is uneven?",
+    "data, traffic, time, customer"
+   ],
+   [
+    "Can the key fix it?",
+    "locality"
+   ],
+   [
+    "Isolate the hot part",
+    "only that"
+   ],
+   [
+    "Cross-shard work",
+    "events, partial answers"
+   ],
+   [
+    "Alert per shard",
+    "not the average"
+   ]
+  ],
+  "inOrder": true
+ }
+}

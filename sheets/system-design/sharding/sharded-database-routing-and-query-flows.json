@@ -1,0 +1,465 @@
+{
+ "title": "How Queries Find Their Shard",
+ "subtitle": "One shard when you can, all shards when you must",
+ "aside": "user 8472: 8472 % 1024 = bucket 280, on shard group 1.",
+ "icon": "gear",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Architecture",
+   "span": 8,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "r": {
+        "t": "Shard router",
+        "s": "library or proxy",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "m": {
+        "t": "Shard map",
+        "s": "bucket → shard, version 42",
+        "tone": "red",
+        "icon": "doc",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "x": {
+        "t": "Group 0",
+        "s": "buckets 0 to 255",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "y": {
+        "t": "Group 1",
+        "s": "buckets 256 to 511",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "z": {
+        "t": "Group 3",
+        "s": "buckets 768 to 1023",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "e": {
+        "t": "Change events",
+        "tone": "orange",
+        "icon": "queue",
+        "at": [
+         1,
+         3
+        ],
+        "w": 3
+       },
+       "c": {
+        "t": "Cache",
+        "tone": "blue",
+        "icon": "bolt",
+        "at": [
+         1,
+         4
+        ]
+       },
+       "s": {
+        "t": "Search",
+        "tone": "blue",
+        "icon": "search",
+        "at": [
+         2,
+         4
+        ]
+       },
+       "g": {
+        "t": "Totals",
+        "s": "trending",
+        "tone": "blue",
+        "icon": "star",
+        "at": [
+         3,
+         4
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "r"
+       ],
+       [
+        "m",
+        "r",
+        "",
+        "dashed"
+       ],
+       [
+        "r",
+        "x"
+       ],
+       [
+        "r",
+        "y"
+       ],
+       [
+        "r",
+        "z"
+       ],
+       [
+        "x",
+        "e"
+       ],
+       [
+        "y",
+        "e"
+       ],
+       [
+        "z",
+        "e"
+       ],
+       [
+        "e",
+        "c"
+       ],
+       [
+        "e",
+        "s"
+       ],
+       [
+        "e",
+        "g"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the shard",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "bucket = hash(user_id) % 1024\nshard  = map[bucket]\n\n8472 % 1024 = 280\nmap[280]    = group 1"
+    },
+    {
+     "text": "For simplicity, the ID is used as its own hash."
+    },
+    {
+     "points": [
+      "The map is kept in memory",
+      "It has a version",
+      "A wrong shard answers \"moved\""
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who routes?",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Place",
+       "Good",
+       "Cost"
+      ],
+      [
+       "Library in the app",
+       "No extra hop",
+       "Update every app"
+      ],
+      [
+       "Proxy",
+       "One place to change",
+       "Extra hop, must be redundant"
+      ],
+      [
+       "Database itself (Vitess, Citus)",
+       "Least work for you",
+       "Less control"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Read one user",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      "Find the shard",
+      {
+       "t": "Fresh needed? Primary",
+       "tone": "green"
+      },
+      {
+       "t": "Old is OK? Replica",
+       "tone": "blue"
+      },
+      {
+       "t": "Answer",
+       "tone": "purple"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "Write one user",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Shard",
+       "tone": "yellow"
+      },
+      {
+       "t": "Transaction",
+       "s": "post + counter",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "Event",
+       "s": "outbox",
+       "tone": "orange",
+       "icon": "queue"
+      },
+      {
+       "t": "Cache, search",
+       "tone": "blue"
+      }
+     ]
+    },
+    {
+     "text": "Everything for one user is on one shard, so a normal transaction works. Send an idempotency key."
+    }
+   ]
+  },
+  {
+   "title": "Ask all shards",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "q": {
+        "t": "Top 10 posts",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Shard 0",
+        "s": "top 10",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Shard 1",
+        "s": "top 10",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard 2",
+        "s": "top 10",
+        "tone": "green",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "m": {
+        "t": "Merge, keep 10",
+        "tone": "purple",
+        "at": [
+         1,
+         3
+        ],
+        "w": 3
+       }
+      },
+      "edges": [
+       [
+        "q",
+        "a"
+       ],
+       [
+        "q",
+        "b"
+       ],
+       [
+        "q",
+        "c"
+       ],
+       [
+        "a",
+        "m"
+       ],
+       [
+        "b",
+        "m"
+       ],
+       [
+        "c",
+        "m"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "As slow as the slowest shard."
+    }
+   ]
+  },
+  {
+   "title": "Next page over many shards",
+   "span": 6,
+   "blocks": [
+    {
+     "numbered": [
+      "Send the last (created_at, id) you saw",
+      "Each shard returns its next 10 after that",
+      "Merge, sort, drop repeats, return 10"
+     ]
+    },
+    {
+     "crosses": [
+      "OFFSET reads and throws away more rows on every page, on every shard"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Better than asking all",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Need",
+       "Use"
+      ],
+      [
+       "Trending, counts",
+       "Totals updated by events"
+      ],
+      [
+       "Text and filters",
+       "Search index"
+      ],
+      [
+       "Reports",
+       "Warehouse"
+      ],
+      [
+       "Popular lists",
+       "Cache"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When something fails",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "What the user feels",
+       "Do"
+      ],
+      [
+       "One shard is slow",
+       "The whole page is slow",
+       "Time limit per shard, partial answer"
+      ],
+      [
+       "Old map",
+       "Error or redirect",
+       "Refresh the map, try once more"
+      ],
+      [
+       "Replica is down",
+       "Nothing, or old data",
+       "Use another copy or the primary"
+      ],
+      [
+       "One shard is hot",
+       "Timeouts for its users",
+       "Cache, rate limit, split it"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which path?",
+  "steps": [
+   [
+    "One user?",
+    "One shard"
+   ],
+   [
+    "Trending, search?",
+    "Prepared result"
+   ],
+   [
+    "Rare report?",
+    "Ask all, with a limit"
+   ],
+   [
+    "Just saved?",
+    "Primary of that shard"
+   ],
+   [
+    "Map changed?",
+    "Redirect and refresh"
+   ]
+  ]
+ }
+}

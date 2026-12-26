@@ -1,0 +1,358 @@
+{
+ "title": "GraphQL Example: Marketplace",
+ "subtitle": "One graph for clients that need different data",
+ "aside": "Use GraphQL for a reason: many clients, many sources, different fields.",
+ "icon": "browser",
+ "tall": true,
+ "steps": [
+  {
+   "t": "Requirements",
+   "s": "5 min"
+  },
+  {
+   "t": "Entities",
+   "s": "2 min"
+  },
+  {
+   "t": "API",
+   "s": "5 min"
+  },
+  {
+   "t": "Data flow",
+   "s": "optional"
+  },
+  {
+   "t": "High-level design",
+   "s": "10 to 15 min"
+  },
+  {
+   "t": "Deep dives",
+   "s": "10 min"
+  }
+ ],
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Must do",
+     "numbered": [
+      "Search and browse a huge catalog",
+      "Product page: variants, offers, stock, reviews",
+      "Cart and checkout"
+     ]
+    },
+    {
+     "title": "Must be",
+     "points": [
+      "30M daily users, 100M products",
+      "Product page p95 under 400 ms",
+      "Browsing stays up, stock and checkout are exact",
+      "The schema can grow without breaking clients"
+     ]
+    },
+    {
+     "title": "Decide early",
+     "tone": "yellow",
+     "text": "Which fields may be missing when a service fails?"
+    }
+   ]
+  },
+  {
+   "title": "Query and mutation",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "query ProductPage($id: ID!) {\n  product(id: $id) {\n    id title images\n    variants { id attributes }\n    offers { price seller { name } }\n    availability(zip: $zip)\n    reviews(first: 3) { rating text }\n  }\n}\nmutation AddToCart($in: CartInput!) {\n  addToCart(input: $in) {\n    cart { id total }\n  }\n}"
+    },
+    {
+     "title": "Security",
+     "tone": "red",
+     "text": "Check access per field, not only at the door."
+    }
+   ]
+  },
+  {
+   "title": "Page load",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "Check the saved query",
+      {
+       "t": "Limit depth and cost",
+       "tone": "yellow"
+      },
+      {
+       "t": "Group keys",
+       "s": "DataLoader",
+       "tone": "orange"
+      },
+      {
+       "t": "Call services in parallel",
+       "s": "with deadlines",
+       "tone": "green"
+      },
+      {
+       "t": "Join the answer",
+       "s": "missing parts allowed",
+       "tone": "purple"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "High-level design",
+   "span": 12,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "Web, mobile, partners",
+        "icon": "phone",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "c": {
+        "t": "CDN",
+        "s": "saved queries",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "g": {
+        "t": "GraphQL gateway",
+        "s": "auth, limits, batching",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "a": {
+        "t": "Catalog",
+        "s": "search",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Price and stock",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "r": {
+        "t": "Reviews",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         4,
+         2
+        ]
+       },
+       "o": {
+        "t": "Cart and order",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         5,
+         2
+        ]
+       },
+       "s": {
+        "t": "Search index",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "d": {
+        "t": "Stock DB",
+        "s": "reserves items",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "v": {
+        "t": "Review DB",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         3
+        ]
+       },
+       "q": {
+        "t": "Orders DB",
+        "s": "transactions",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         5,
+         3
+        ]
+       },
+       "k": {
+        "t": "Event bus",
+        "s": "updates cache, index",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "c"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "a"
+       ],
+       [
+        "g",
+        "b"
+       ],
+       [
+        "g",
+        "r"
+       ],
+       [
+        "g",
+        "o"
+       ],
+       [
+        "a",
+        "s"
+       ],
+       [
+        "b",
+        "d"
+       ],
+       [
+        "r",
+        "v"
+       ],
+       [
+        "o",
+        "q"
+       ],
+       [
+        "d",
+        "k"
+       ],
+       [
+        "k",
+        "a",
+        "",
+        "dashed"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Deep dives",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Topic",
+       "Answer"
+      ],
+      [
+       "N+1 calls",
+       "DataLoader, batch APIs, limits on parallel calls"
+      ],
+      [
+       "Caching",
+       "Saved GET queries at the CDN, cache per field"
+      ],
+      [
+       "Abuse",
+       "Depth and cost limits, page limits, allowed queries only"
+      ],
+      [
+       "Schema growth",
+       "One owner per type, deprecate, never break"
+      ],
+      [
+       "Checkout",
+       "Reserve stock, idempotent mutation, saga"
+      ],
+      [
+       "Part fails",
+       "Nullable fields, typed errors, simpler page"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Say out loud",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "The graph is a contract. Services still own their data",
+      "Batch first, cache second",
+      "Say what may be old, partial or missing",
+      "Then go deep on N+1 and checkout"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "GraphQL fits when",
+  "steps": [
+   [
+    "Clients need different fields?",
+    "Yes"
+   ],
+   [
+    "Data from many services?",
+    "Yes"
+   ],
+   [
+    "One simple client?",
+    "REST is easier"
+   ],
+   [
+    "Exact checkout?",
+    "Still needs its own service"
+   ]
+  ]
+ }
+}

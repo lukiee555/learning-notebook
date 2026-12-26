@@ -1,0 +1,250 @@
+{
+ "title": "Design a URL Shortener",
+ "subtitle": "The interview answer in one drawing",
+ "aside": "www.example.com/a/very/long/link becomes short.ly/GHd23",
+ "icon": "gear",
+ "tall": true,
+ "steps": [
+  "Requirements",
+  "Entities",
+  "API",
+  {
+   "t": "Data flow",
+   "s": "skip here"
+  },
+  "High-level design",
+  "Deep dives"
+ ],
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 4,
+   "blocks": [
+    {
+     "title": "Features",
+     "numbered": [
+      "Create a short URL, with optional alias and expiry",
+      "Open it and land on the long URL"
+     ]
+    },
+    {
+     "title": "Quality",
+     "points": [
+      "Redirect under 200 ms",
+      "100M daily users, 1B links",
+      "Codes are unique",
+      "Available first, new links may lag a moment"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Design",
+   "span": 8,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "Client",
+        "s": "302 redirect",
+        "icon": "browser",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "g": {
+        "t": "API gateway",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "r": {
+        "t": "Read service",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "w": {
+        "t": "Write service",
+        "tone": "blue",
+        "icon": "gear",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "k": {
+        "t": "Redis",
+        "s": "code → URL",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         2
+        ]
+       },
+       "i": {
+        "t": "Counter",
+        "s": "INCR",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         4,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "r"
+       ],
+       [
+        "g",
+        "w"
+       ],
+       [
+        "r",
+        "k"
+       ],
+       [
+        "r",
+        "d"
+       ],
+       [
+        "w",
+        "d"
+       ],
+       [
+        "w",
+        "i"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "API",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "POST /urls\n{ originalUrl,\n  alias?,\n  expirationTime? }\n→ shortUrl\n\nGET /{shortCode}\n→ 302 to originalUrl"
+    }
+   ]
+  },
+  {
+   "title": "Data and size",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Url",
+       ""
+      ],
+      [
+       "shortCode or alias",
+       "PK"
+      ],
+      [
+       "longUrl",
+       ""
+      ],
+      [
+       "createdAt, expiresAt?",
+       ""
+      ],
+      [
+       "userId",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "About 500 bytes × 1 billion = **500 GB**. One database can hold it."
+    }
+   ]
+  },
+  {
+   "title": "Traffic",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "100M a day ÷ 100,000 s\n≈ 1,000 per second\n\npeaks: 10,000 to 100,000"
+    },
+    {
+     "text": "Many reads, few writes: cache the redirects and scale the read side."
+    }
+   ]
+  },
+  {
+   "title": "How to make the code",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Idea",
+       "Good",
+       "Problem"
+      ],
+      [
+       "First letters of the long URL",
+       "Very simple",
+       "Many URLs start the same: not unique"
+      ],
+      [
+       "Random or hash, 6 characters",
+       "No shared counter",
+       "Clashes. With 1B links in 56.8B codes, about 1 in 57 new codes is taken: check and retry"
+      ],
+      [
+       "**Counter in Base62**",
+       "Always unique, short",
+       "Easy to guess. Do not use it for private links, or mix the number with Sqids"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Three deep dives",
+  "steps": [
+   [
+    "Unique codes?",
+    "Counter + Base62"
+   ],
+   [
+    "Fast redirects?",
+    "Index, Redis, CDN"
+   ],
+   [
+    "100M daily users?",
+    "Split reads and writes"
+   ]
+  ]
+ }
+}

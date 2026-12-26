@@ -1,0 +1,341 @@
+{
+ "title": "Cache Read and Write Patterns",
+ "subtitle": "Who talks to the database, and when",
+ "aside": "Different data needs different freshness. No single pattern fits everything.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "Cache-aside (default)",
+   "span": 4,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Cache",
+       "DB"
+      ],
+      "messages": [
+       [
+        "App",
+        "Cache",
+        "get: miss"
+       ],
+       [
+        "App",
+        "DB",
+        "read"
+       ],
+       [
+        "App",
+        "Cache",
+        "set with TTL"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "App controls keys and TTL"
+     ]
+    },
+    {
+     "crosses": [
+      "A miss costs three trips"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Read-through",
+   "span": 4,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Cache",
+       "DB"
+      ],
+      "messages": [
+       [
+        "App",
+        "Cache",
+        "get"
+       ],
+       [
+        "Cache",
+        "DB",
+        "loads on a miss"
+       ],
+       [
+        "Cache",
+        "App",
+        "value",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Simpler app code, built-in single-flight"
+     ]
+    },
+    {
+     "crosses": [
+      "Tied to the cache library"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stale-while-revalidate",
+   "span": 4,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "App",
+       "Cache",
+       "Worker"
+      ],
+      "messages": [
+       [
+        "App",
+        "Cache",
+        "get"
+       ],
+       [
+        "Cache",
+        "App",
+        "old value, at once",
+        "dashed"
+       ],
+       [
+        "Cache",
+        "Worker",
+        "refresh in background"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Low, steady latency"
+     ]
+    },
+    {
+     "crosses": [
+      "Reads can be a little old"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write DB, then invalidate",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "App",
+      {
+       "t": "Database",
+       "s": "1. write",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "Cache",
+       "s": "2. delete key",
+       "tone": "orange"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Simple and right for most systems"
+     ]
+    },
+    {
+     "crosses": [
+      "Short stale window. Retry failed deletes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write-through",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      "App",
+      {
+       "t": "Cache",
+       "s": "1. write",
+       "tone": "orange"
+      },
+      {
+       "t": "Database",
+       "s": "2. write, then OK",
+       "tone": "green",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Reads are fresh, cache starts warm"
+     ]
+    },
+    {
+     "crosses": [
+      "Slower writes, one of the two may fail"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write-around",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "s": "write",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "Cache",
+        "s": "not touched",
+        "tone": "red",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "Rarely read data stays out of the cache"
+     ]
+    },
+    {
+     "crosses": [
+      "First read after a write is a miss"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Write-behind",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      "App",
+      {
+       "t": "Cache",
+       "s": "write, OK now",
+       "tone": "orange"
+      },
+      {
+       "t": "Queue",
+       "s": "batch",
+       "tone": "purple",
+       "icon": "queue"
+      },
+      {
+       "t": "Database",
+       "s": "later",
+       "tone": "green",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Fastest writes, batches save work"
+     ]
+    },
+    {
+     "crosses": [
+      "Data is lost if the cache dies first"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Whatever you pick",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "points": [
+         "**Single-flight** on a miss",
+         "**Jitter** on every TTL",
+         "**Versions** on invalidation events"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "Retry deletes, they are safe to repeat",
+         "Watch hit rate, stale reads, queue size",
+         "Use a cache per region"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Pick a pattern",
+  "steps": [
+   [
+    "Read-heavy, slightly old is fine?",
+    "Cache-aside + invalidate"
+   ],
+   [
+    "Checkout or stock?",
+    "Invalidate, then check the DB"
+   ],
+   [
+    "Written often, read rarely?",
+    "Write-around"
+   ],
+   [
+    "Huge write load, some loss is OK?",
+    "Write-behind"
+   ]
+  ]
+ }
+}

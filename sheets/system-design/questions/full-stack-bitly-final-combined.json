@@ -1,0 +1,352 @@
+{
+ "title": "URL Shortener: Full Picture",
+ "subtitle": "Frontend and backend on one page",
+ "aside": "RADIO for the frontend, boxes and arrows for the backend.",
+ "icon": "browser",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "It does",
+        "points": [
+         "Long URL to short URL",
+         "Short URL opens the page",
+         "Own alias and expiry, if wanted"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "It is",
+        "points": [
+         "Redirect p99 under 100 ms",
+         "99.99% available, mostly reads",
+         "Works on phones, accessible"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Frontend parts",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "View",
+       "s": "URLForm, ResultCard",
+       "tone": "blue",
+       "icon": "browser"
+      },
+      {
+       "t": "State",
+       "s": "form, sending",
+       "tone": "yellow"
+      },
+      {
+       "t": "API client",
+       "tone": "green"
+      },
+      {
+       "t": "Server",
+       "tone": "purple",
+       "icon": "server"
+      }
+     ]
+    },
+    {
+     "text": "Local state is enough here. No global store for one form."
+    }
+   ]
+  },
+  {
+   "title": "Full architecture",
+   "span": 12,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "b": {
+        "t": "Browser",
+        "s": "React or Next.js",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "c": {
+        "t": "CDN",
+        "s": "page files, redirects",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "g": {
+        "t": "Gateway",
+        "s": "login, limits",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "i": {
+        "t": "ID generator",
+        "s": "counter, Base62",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "w": {
+        "t": "Create service",
+        "s": "POST /api/urls",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "r": {
+        "t": "Redirect service",
+        "s": "GET /{code}",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "q": {
+        "t": "Queue",
+        "s": "clicks",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         4,
+         2
+        ]
+       },
+       "p": {
+        "t": "Primary DB",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "k": {
+        "t": "Redis",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "a": {
+        "t": "Analytics DB",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         3
+        ]
+       },
+       "s": {
+        "t": "Replicas",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "b",
+        "c"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "w"
+       ],
+       [
+        "g",
+        "r"
+       ],
+       [
+        "i",
+        "w"
+       ],
+       [
+        "w",
+        "p"
+       ],
+       [
+        "r",
+        "k"
+       ],
+       [
+        "k",
+        "p",
+        "miss"
+       ],
+       [
+        "p",
+        "s"
+       ],
+       [
+        "r",
+        "q",
+        "",
+        "dashed"
+       ],
+       [
+        "q",
+        "a"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Counting clicks goes through a queue, so it never slows a redirect."
+    }
+   ]
+  },
+  {
+   "title": "Data",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "In the browser",
+        "code": "longUrl, customAlias?, expiresAt?\nstatus: idle | loading\n        | success | error\nshortUrl?, error?"
+       }
+      ],
+      [
+       {
+        "title": "In the database",
+        "code": "short_code  PK\nlong_url    NOT NULL\ncreated_at\nexpires_at?\nowner_id?"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Interface",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Where",
+       "Contract"
+      ],
+      [
+       "Form",
+       "onSubmit(payload), off while sending"
+      ],
+      [
+       "Result",
+       "shortUrl, onCopy()"
+      ],
+      [
+       "Create",
+       "POST /api/urls → 201 { shortUrl }"
+      ],
+      [
+       "Redirect",
+       "GET /{code} → 302 Location"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Improvements",
+   "span": 12,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "Frontend",
+        "checks": [
+         "Check input in browser and server",
+         "Labels, focus, keyboard"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Network",
+        "checks": [
+         "Show loading and errors",
+         "Retry only what is safe"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Backend",
+        "checks": [
+         "Cache-aside, rate limit",
+         "Shard only when measured"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Grow only when needed",
+  "steps": [
+   [
+    "Database with index",
+    "simple start"
+   ],
+   [
+    "Redis",
+    "hot links"
+   ],
+   [
+    "CDN",
+    "popular redirects"
+   ],
+   [
+    "Replicas",
+    "then shards"
+   ]
+  ],
+  "inOrder": true
+ }
+}

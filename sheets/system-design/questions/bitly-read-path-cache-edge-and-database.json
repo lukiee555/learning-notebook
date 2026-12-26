@@ -1,0 +1,300 @@
+{
+ "title": "URL Shortener: Redirect Path",
+ "subtitle": "From a click to the right page, in a few milliseconds",
+ "aside": "Most clicks should be answered by the CDN or Redis.",
+ "icon": "bolt",
+ "tall": true,
+ "panels": [
+  {
+   "title": "One click",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Click",
+       "s": "short.ly/abc123",
+       "icon": "user"
+      },
+      {
+       "t": "CDN",
+       "s": "hit: answer now",
+       "tone": "teal",
+       "icon": "cloud"
+      },
+      {
+       "t": "Gateway",
+       "s": "rate limit",
+       "tone": "yellow",
+       "icon": "server"
+      },
+      {
+       "t": "Redirect service",
+       "s": "stateless",
+       "tone": "green",
+       "icon": "gear"
+      },
+      {
+       "t": "Redis",
+       "s": "hit: answer",
+       "tone": "orange",
+       "icon": "bolt"
+      },
+      {
+       "t": "Database",
+       "s": "by short_code",
+       "tone": "purple",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "**Found:** 302 with the long URL, saved in Redis"
+        ]
+       }
+      ],
+      [
+       {
+        "crosses": [
+         "**Not found:** 404, remembered for 30 to 60 s"
+        ]
+       }
+      ],
+      [
+       {
+        "crosses": [
+         "**Expired:** 410, removed from caches"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "On a Redis miss",
+   "span": 7,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Service",
+       "Redis",
+       "Database"
+      ],
+      "messages": [
+       [
+        "Service",
+        "Redis",
+        "get url:abc123: miss"
+       ],
+       [
+        "Service",
+        "Database",
+        "find abc123"
+       ],
+       [
+        "Database",
+        "Service",
+        "long URL, expires_at",
+        "dashed"
+       ],
+       [
+        "Service",
+        "Redis",
+        "store, TTL not past the expiry"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cache rules",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Key **url:abc123**, value: target, expiry, version",
+      "TTL is never longer than the link lives",
+      "Cache \"not found\" for a short time",
+      "When a link changes, delete its key"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "302 or 301?",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "302 temporary: choose this",
+        "tone": "green",
+        "points": [
+         "Clicks come back to us",
+         "We can count and change them"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "301 permanent",
+        "tone": "red",
+        "points": [
+         "The browser may remember it",
+         "Less load, but no control and no counts"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Just created, not found?",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Create",
+        "tone": "blue",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "p": {
+        "t": "Primary",
+        "s": "saved",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "r": {
+        "t": "Replica",
+        "s": "not there yet",
+        "tone": "red",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "c": {
+        "t": "Redis",
+        "s": "filled at once",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "p"
+       ],
+       [
+        "p",
+        "r",
+        "lag",
+        "dashed"
+       ],
+       [
+        "a",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Fill Redis right after saving, or ask the primary before you answer 404."
+    }
+   ]
+  },
+  {
+   "title": "Failures",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Do"
+      ],
+      [
+       "CDN down",
+       "Go to the origin, with limits"
+      ],
+      [
+       "Redis down",
+       "Some requests to the DB, breaker for the rest"
+      ],
+      [
+       "Hot link",
+       "Copy the key, longer CDN time, single-flight"
+      ],
+      [
+       "Everything is overloaded",
+       "Fast 503 is better than a long wait"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Hit rate of CDN and Redis",
+      "Redirect p50, p95, p99",
+      "Answers by code: 302, 404, 410, 5xx",
+      "Requests that reach the database"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Build it up",
+  "steps": [
+   [
+    "Indexed lookup",
+    "start here"
+   ],
+   [
+    "Redis",
+    "repeated links"
+   ],
+   [
+    "CDN",
+    "popular links"
+   ],
+   [
+    "Expiry",
+    "checked everywhere"
+   ],
+   [
+    "Protect",
+    "limits, single-flight"
+   ]
+  ],
+  "inOrder": true
+ }
+}

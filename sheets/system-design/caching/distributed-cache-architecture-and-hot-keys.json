@@ -1,0 +1,372 @@
+{
+ "title": "Distributed Cache and Hot Keys",
+ "subtitle": "Routing, replication, regions and very popular keys",
+ "aside": "Spread keys with hashing. Treat a single hot key as its own problem.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "The whole picture",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "Clients",
+        "icon": "user",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "l": {
+        "t": "Load balancer",
+        "tone": "yellow",
+        "at": [
+         1,
+         2
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "API + L1",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "b": {
+        "t": "API + L1",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "r": {
+        "t": "L2: Redis cluster",
+        "s": "sharded and replicated",
+        "tone": "orange",
+        "at": [
+         1,
+         4
+        ],
+        "w": 2
+       },
+       "d": {
+        "t": "Database",
+        "s": "source of truth",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         1,
+         5
+        ],
+        "w": 2
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "l"
+       ],
+       [
+        "l",
+        "a"
+       ],
+       [
+        "l",
+        "b"
+       ],
+       [
+        "a",
+        "r"
+       ],
+       [
+        "b",
+        "r"
+       ],
+       [
+        "r",
+        "d",
+        "miss",
+        "dashed"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Who picks the node?",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Client library",
+       "Proxy"
+      ],
+      [
+       "Speed",
+       "One hop",
+       "Extra hop"
+      ],
+      [
+       "Clients",
+       "Need the ring",
+       "Stay simple"
+      ],
+      [
+       "Changes",
+       "Update every client",
+       "Update one place"
+      ],
+      [
+       "Risk",
+       "Out-of-date ring",
+       "Proxy must be redundant"
+      ],
+      [
+       "Use for",
+       "Highest speed",
+       "Easier control"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hash ring",
+   "span": 3,
+   "blocks": [
+    {
+     "ring": {
+      "text": "go clockwise\nto the next node",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 20,
+        "tone": "red"
+       },
+       {
+        "t": "B",
+        "deg": 110,
+        "tone": "blue"
+       },
+       {
+        "t": "C",
+        "deg": 200,
+        "tone": "green"
+       },
+       {
+        "t": "D",
+        "deg": 290,
+        "tone": "purple"
+       }
+      ],
+      "keys": [
+       {
+        "t": "k",
+        "deg": 65
+       }
+      ]
+     }
+    },
+    {
+     "text": "Key **k** lives on **B**. Copies go to the next nodes: C and D."
+    }
+   ]
+  },
+  {
+   "title": "Failover",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Primary",
+       "s": "fails",
+       "tone": "red"
+      },
+      {
+       "t": "Detect",
+       "s": "health checks",
+       "tone": "yellow"
+      },
+      {
+       "t": "Promote",
+       "s": "a replica",
+       "tone": "green"
+      },
+      {
+       "t": "Reroute",
+       "s": "clients, proxy"
+      }
+     ]
+    },
+    {
+     "text": "Copies are usually asynchronous, so the last writes can be lost. Place them in different zones."
+    }
+   ]
+  },
+  {
+   "title": "Two regions",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Region 1",
+        "s": "L1 + Redis",
+        "tone": "green",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "e": {
+        "t": "Events",
+        "s": "with versions",
+        "tone": "yellow",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "b": {
+        "t": "Region 2",
+        "s": "L1 + Redis",
+        "tone": "blue",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "e"
+       ],
+       [
+        "e",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Reads stay local",
+      "A write tells other regions to invalidate",
+      "Compare versions, so late events do no harm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Node added or removed",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "Move a small share of traffic at a time",
+      "Preload, or fill slowly",
+      "Limit database calls, use single-flight",
+      "Watch misses and database load"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hot key: product:123 goes viral",
+   "span": 7,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Normal",
+       2,
+       "100 reads/s",
+       "green"
+      ],
+      [
+       "Viral",
+       100,
+       "100,000 reads/s",
+       "red"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "L1 on each server takes most reads",
+         "Copies of the key on several nodes"
+        ]
+       }
+      ],
+      [
+       {
+        "checks": [
+         "Single-flight and jitter",
+         "Split large lists into parts: product:123:part:0"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "tone": "yellow",
+     "text": "Copies of one key are harder to invalidate. Use them only for proven hot keys."
+    }
+   ]
+  },
+  {
+   "title": "Size it",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "memory = keys × (value + overhead)\n100M × (1 KB + 100 B) ≈ 110 GB\n× 3 copies            ≈ 330 GB\n+ 25% free space      ≈ 440 GB"
+    },
+    {
+     "text": "Watch per node: memory, evictions, p99, top keys, replication lag."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Quick guide",
+  "steps": [
+   [
+    "Several servers?",
+    "Shared L2 cache"
+   ],
+   [
+    "Tiny, hot, rarely changes?",
+    "Add L1"
+   ],
+   [
+    "Must survive failures?",
+    "Replicas and failover"
+   ],
+   [
+    "One hot key?",
+    "L1, copies, single-flight"
+   ],
+   [
+    "Nodes changing?",
+    "Warm up slowly"
+   ]
+  ]
+ }
+}

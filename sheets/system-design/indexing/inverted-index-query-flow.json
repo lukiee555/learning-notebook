@@ -1,0 +1,232 @@
+{
+ "title": "Inverted Index",
+ "subtitle": "From words to documents: how text search works",
+ "aside": "Look up the word, get its documents. No scan of every text.",
+ "icon": "search",
+ "panels": [
+  {
+   "title": "Build it",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "D1",
+        "s": "Database indexing makes search fast",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "D2",
+        "s": "Indexing improves query performance",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "c": {
+        "t": "D3",
+        "s": "Search engines use an inverted index",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "z": {
+        "t": "Analyzer",
+        "s": "lowercase, split, stem",
+        "tone": "orange",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "z"
+       ],
+       [
+        "b",
+        "z"
+       ],
+       [
+        "c",
+        "z"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Stemming cuts words to a common root, so **indexing** becomes **index**."
+    }
+   ]
+  },
+  {
+   "title": "The result",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Word",
+       "Documents (position)"
+      ],
+      [
+       "database",
+       "D1 (1)"
+      ],
+      [
+       "index",
+       "D1 (2), D2 (1), D3 (6)"
+      ],
+      [
+       "search",
+       "D1 (4), D3 (1)"
+      ],
+      [
+       "query",
+       "D2 (3)"
+      ]
+     ]
+    },
+    {
+     "text": "Also stored: how often a word appears, and in which field."
+    }
+   ]
+  },
+  {
+   "title": "Answer a search",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Search",
+       "How",
+       "Result"
+      ],
+      [
+       "index",
+       "Read one list",
+       "D1, D2, D3"
+      ],
+      [
+       "index AND search",
+       "Keep what is in both lists",
+       "D1, D3"
+      ],
+      [
+       "index OR query",
+       "Join lists, drop repeats",
+       "D1, D2, D3"
+      ],
+      [
+       "\"database indexing\"",
+       "Both words, positions side by side",
+       "D1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rank it",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "**BM25:** rare words and repeated words score more",
+      "Title counts more than body",
+      "Then freshness, popularity and business rules"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In production",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Database",
+       "s": "source of truth",
+       "tone": "green",
+       "icon": "db"
+      },
+      {
+       "t": "Outbox or CDC",
+       "s": "change events",
+       "tone": "yellow",
+       "icon": "queue"
+      },
+      {
+       "t": "Indexer",
+       "s": "safe to repeat",
+       "tone": "orange",
+       "icon": "gear"
+      },
+      {
+       "t": "Search index",
+       "s": "split into shards",
+       "tone": "blue",
+       "icon": "search"
+      }
+     ]
+    },
+    {
+     "cols": [
+      [
+       {
+        "points": [
+         "**Search** asks all shards and merges the best results"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "**Failures:** watch the lag, keep failed events, rebuild from the database"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "**New version:** build a second index, then move the alias. No downtime"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Remember",
+  "steps": [
+   [
+    "Same analyzer on both sides",
+    "Or results go missing"
+   ],
+   [
+    "Changed the analyzer?",
+    "Reindex, then switch"
+   ],
+   [
+    "Database stays the truth",
+    "Search can lag"
+   ],
+   [
+    "Not for",
+    "Transactions and joins"
+   ]
+  ]
+ }
+}

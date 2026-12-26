@@ -1,0 +1,248 @@
+{
+ "title": "Hashing",
+ "subtitle": "Turn any input into a fixed-size number",
+ "aside": "Same input, same hash. Different inputs can collide, so plan for it.",
+ "icon": "gear",
+ "panels": [
+  {
+   "title": "The idea",
+   "span": 5,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "\"user123\"",
+       "s": "any size"
+      },
+      {
+       "t": "Hash function",
+       "tone": "orange",
+       "icon": "gear"
+      },
+      {
+       "t": "428392013",
+       "s": "fixed size",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Deterministic: always the same result",
+      "Fast, and spread evenly",
+      "Small change in, very different hash out"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hash table",
+   "span": 7,
+   "blocks": [
+    {
+     "array": {
+      "label": "buckets",
+      "cells": [
+       "",
+       "A:1",
+       "",
+       "B:2",
+       "",
+       "",
+       "C:3",
+       ""
+      ],
+      "marks": {
+       "1": "blue",
+       "3": "green",
+       "6": "orange"
+      }
+     }
+    },
+    {
+     "text": "index = hash(key) % size. Lookup, insert and delete are **O(1) on average**, O(n) if everything collides."
+    }
+   ]
+  },
+  {
+   "title": "When two keys collide",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Method",
+       "How",
+       "Good",
+       "Bad"
+      ],
+      [
+       "Chaining",
+       "Each bucket holds a list",
+       "Simple",
+       "Extra memory"
+      ],
+      [
+       "Linear probing",
+       "Try the next slot",
+       "Good for CPU cache",
+       "Keys cluster together"
+      ],
+      [
+       "Quadratic probing",
+       "Jump 1, 4, 9...",
+       "Less clustering",
+       "May miss free slots"
+      ],
+      [
+       "Double hashing",
+       "Second hash sets the jump",
+       "Best spread",
+       "Two hashes to compute"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kinds of hash",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Kind",
+       "Examples",
+       "For"
+      ],
+      [
+       "Fast",
+       "MurmurHash, xxHash",
+       "Tables, partitions"
+      ],
+      [
+       "Secure",
+       "SHA-256, SHA-3",
+       "Integrity, signatures"
+      ],
+      [
+       "Password",
+       "bcrypt, Argon2",
+       "Slow on purpose"
+      ],
+      [
+       "Broken",
+       "MD5, SHA-1",
+       "Never for security"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In real systems",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "System",
+       "Uses a hash for"
+      ],
+      [
+       "Kafka",
+       "Which partition a key goes to"
+      ],
+      [
+       "Cassandra",
+       "Which nodes hold a row"
+      ],
+      [
+       "Redis Cluster",
+       "Which of 16,384 slots"
+      ],
+      [
+       "Git",
+       "Naming content"
+      ],
+      [
+       "Nginx",
+       "Same client, same server"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ring",
+   "span": 3,
+   "blocks": [
+    {
+     "ring": {
+      "text": "",
+      "nodes": [
+       {
+        "t": "A",
+        "deg": 30,
+        "tone": "blue"
+       },
+       {
+        "t": "B",
+        "deg": 150,
+        "tone": "green"
+       },
+       {
+        "t": "C",
+        "deg": 270,
+        "tone": "orange"
+       }
+      ],
+      "keys": [
+       {
+        "t": "k",
+        "deg": 95
+       }
+      ]
+     }
+    },
+    {
+     "text": "Few keys move when nodes change."
+    }
+   ]
+  },
+  {
+   "title": "Not good for",
+   "span": 4,
+   "blocks": [
+    {
+     "crosses": [
+      "Ranges: \"age over 30\" needs a sorted index",
+      "Order: neighbours end up far apart",
+      "Changing the table size: everything moves, unless you use a ring or slots"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which hash?",
+  "steps": [
+   [
+    "Table, cache, shard?",
+    "MurmurHash, xxHash"
+   ],
+   [
+    "File check?",
+    "SHA-256"
+   ],
+   [
+    "Password?",
+    "bcrypt or Argon2, with salt"
+   ],
+   [
+    "Nodes change?",
+    "Consistent hashing"
+   ]
+  ]
+ }
+}

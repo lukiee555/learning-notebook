@@ -1,0 +1,336 @@
+{
+ "title": "From One Server to Millions of Users",
+ "subtitle": "Add each part only when the last design runs out",
+ "aside": "Stateless servers, cached reads, async work, copies everywhere.",
+ "icon": "cloud",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Eleven steps",
+   "span": 4,
+   "blocks": [
+    {
+     "numbered": [
+      "**One server** for everything",
+      "**Separate** web and database",
+      "**Load balancer** and several web servers",
+      "**Database copies** for reads and safety",
+      "**Cache** for repeated reads",
+      "**CDN** for static files",
+      "**Stateless** web servers, sessions stored outside",
+      "**Several data centers** with GeoDNS",
+      "**Queue** and workers for slow jobs",
+      "**Monitoring** and automation",
+      "**Sharding** when one database is not enough"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One region, full design",
+   "span": 8,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "c": {
+        "t": "CDN",
+        "s": "images, CSS, JS",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "u": {
+        "t": "Users",
+        "s": "web, mobile",
+        "icon": "user",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "n": {
+        "t": "GeoDNS",
+        "s": "nearest healthy region",
+        "tone": "teal",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "o": {
+        "t": "Object storage",
+        "s": "files",
+        "tone": "blue",
+        "icon": "doc",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "l": {
+        "t": "Load balancer",
+        "s": "TLS, health checks",
+        "tone": "yellow",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "a": {
+        "t": "Web server",
+        "s": "stateless",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "b": {
+        "t": "Web server",
+        "s": "stateless",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "d": {
+        "t": "Web server",
+        "s": "stateless",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "r": {
+        "t": "Cache",
+        "s": "Redis",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         1,
+         4
+        ]
+       },
+       "s": {
+        "t": "Database",
+        "s": "primary, copies, shards",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         4
+        ]
+       },
+       "q": {
+        "t": "Queue",
+        "s": "slow jobs",
+        "tone": "red",
+        "icon": "queue",
+        "at": [
+         3,
+         4
+        ]
+       },
+       "w": {
+        "t": "Workers",
+        "s": "email, thumbnails",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         3,
+         5
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "c",
+        "files",
+        "dashed"
+       ],
+       [
+        "u",
+        "n"
+       ],
+       [
+        "n",
+        "l"
+       ],
+       [
+        "c",
+        "o",
+        "",
+        "dashed"
+       ],
+       [
+        "l",
+        "a"
+       ],
+       [
+        "l",
+        "b"
+       ],
+       [
+        "l",
+        "d"
+       ],
+       [
+        "a",
+        "r"
+       ],
+       [
+        "b",
+        "s"
+       ],
+       [
+        "d",
+        "q"
+       ],
+       [
+        "q",
+        "w"
+       ],
+       [
+        "w",
+        "s"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two regions",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "d": {
+        "t": "GeoDNS",
+        "tone": "teal",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "US East",
+        "s": "full stack",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "EU West",
+        "s": "full stack",
+        "tone": "blue",
+        "icon": "server",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "d",
+        "a"
+       ],
+       [
+        "d",
+        "b"
+       ],
+       [
+        "a",
+        "b",
+        "replication",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Users go to the nearest region. If one fails, DNS sends them to the other."
+    }
+   ]
+  },
+  {
+   "title": "Around it",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Part",
+       "Job"
+      ],
+      [
+       "Object storage",
+       "Uploads and media, such as S3"
+      ],
+      [
+       "Search",
+       "Full-text search, such as Elasticsearch"
+      ],
+      [
+       "Config service",
+       "Feature flags without a deploy"
+      ],
+      [
+       "Logs, metrics, alerts",
+       "See problems before users do"
+      ],
+      [
+       "CI/CD",
+       "Automatic deploys and scaling"
+      ],
+      [
+       "Outside services",
+       "Payments, email, SMS: expect them to fail"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "What to add",
+  "steps": [
+   [
+    "Slow reads?",
+    "Cache, replicas"
+   ],
+   [
+    "Slow tasks?",
+    "Queue and workers"
+   ],
+   [
+    "Too much data?",
+    "Shard"
+   ],
+   [
+    "Server fails?",
+    "Load balancer"
+   ],
+   [
+    "Region fails?",
+    "Second region"
+   ]
+  ]
+ }
+}

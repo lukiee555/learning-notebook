@@ -1,0 +1,97 @@
+{
+ "title": "Infinite Scroll",
+ "subtitle": "Load the next posts just before the user needs them",
+ "aside": "The observer decides when. The cursor decides what comes next.",
+ "icon": "phone",
+ "panels": [
+  {
+   "title": "The loop",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Scroll",
+       "s": "near the end",
+       "tone": "blue",
+       "icon": "phone"
+      },
+      {
+       "t": "Observer",
+       "s": "sees the marker",
+       "tone": "teal",
+       "icon": "search"
+      },
+      {
+       "t": "GET /feed",
+       "s": "cursor=abc, limit=10",
+       "tone": "yellow",
+       "icon": "cloud"
+      },
+      {
+       "t": "Server",
+       "s": "rows after abc",
+       "tone": "purple",
+       "icon": "db"
+      },
+      {
+       "t": "Append",
+       "s": "save nextCursor",
+       "tone": "green",
+       "icon": "doc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch a marker, not every scroll",
+   "span": 7,
+   "blocks": [
+    {
+     "code": "const io = new IntersectionObserver(([e]) => {\n  if (e.isIntersecting && hasNext && !loading)\n    fetchNextPage();\n}, { rootMargin: '300px' });\n\nio.observe(marker);   // empty div after the list"
+    },
+    {
+     "text": "**300px** starts loading a little early, so the user does not wait."
+    }
+   ]
+  },
+  {
+   "title": "Answer from the server",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "{ \"posts\": [ ... ],\n  \"nextCursor\": \"def\" }"
+    },
+    {
+     "checks": [
+      "Works well with virtualization",
+      "Keep position and posts for the Back button",
+      "Announce new posts to screen readers"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Do not forget",
+  "steps": [
+   [
+    "Request running?",
+    "Do not start another"
+   ],
+   [
+    "No next cursor?",
+    "Say \"you are all caught up\""
+   ],
+   [
+    "Failed?",
+    "Retry button"
+   ],
+   [
+    "Footer needed?",
+    "Use a \"Load more\" button"
+   ]
+  ]
+ }
+}

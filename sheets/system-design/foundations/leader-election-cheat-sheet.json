@@ -1,0 +1,259 @@
+{
+ "title": "Leader Election",
+ "subtitle": "Pick one node to coordinate, and replace it when it fails",
+ "aside": "One valid leader at a time, proven by a majority.",
+ "icon": "star",
+ "panels": [
+  {
+   "title": "Why one leader",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "One place decides, so writes have one order",
+      "Jobs run once, not twice",
+      "If it fails, another takes over"
+     ]
+    },
+    {
+     "title": "Seen in",
+     "tone": "blue",
+     "text": "Kafka controller, database primary, job scheduler, Kubernetes controllers"
+    }
+   ]
+  },
+  {
+   "title": "How it works",
+   "span": 8,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Heartbeats",
+       "s": "leader says \"alive\"",
+       "tone": "green"
+      },
+      {
+       "t": "Silence",
+       "s": "timeout",
+       "tone": "yellow",
+       "icon": "clock"
+      },
+      {
+       "t": "Vote",
+       "s": "majority needed",
+       "tone": "orange"
+      },
+      {
+       "t": "New leader",
+       "s": "next term",
+       "tone": "green",
+       "icon": "star"
+      },
+      {
+       "t": "Others follow",
+       "s": "old term is refused",
+       "tone": "blue"
+      }
+     ]
+    },
+    {
+     "text": "5 nodes need 3 votes. A cut-off group of 2 can never elect a leader, so there are never two valid ones."
+    }
+   ]
+  },
+  {
+   "title": "With ZooKeeper",
+   "span": 6,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Node 1",
+       "Node 2",
+       "ZooKeeper"
+      ],
+      "messages": [
+       [
+        "Node 1",
+        "ZooKeeper",
+        "create node: gets 0001"
+       ],
+       [
+        "Node 2",
+        "ZooKeeper",
+        "create node: gets 0002"
+       ],
+       [
+        "ZooKeeper",
+        "Node 1",
+        "lowest number: you lead",
+        "dashed"
+       ],
+       [
+        "Node 2",
+        "ZooKeeper",
+        "watch 0001"
+       ],
+       [
+        "ZooKeeper",
+        "Node 2",
+        "0001 is gone: you lead",
+        "dashed"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "The entries are temporary, so they vanish when a node dies."
+    }
+   ]
+  },
+  {
+   "title": "Algorithms",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Name",
+       "Idea",
+       "Used in"
+      ],
+      [
+       "Raft",
+       "Majority votes for a term",
+       "etcd, Consul, CockroachDB, Kafka KRaft"
+      ],
+      [
+       "Paxos",
+       "Majority agrees in two phases",
+       "Google Chubby, Spanner"
+      ],
+      [
+       "Zab",
+       "Like Raft, made for ZooKeeper",
+       "ZooKeeper"
+      ],
+      [
+       "Bully",
+       "Highest ID wins",
+       "Teaching. Unsafe in a split"
+      ],
+      [
+       "Ring",
+       "A message passes round",
+       "Teaching, small systems"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What can go wrong",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Answer"
+      ],
+      [
+       "Split brain",
+       "Majority plus fencing token"
+      ],
+      [
+       "Leader keeps changing",
+       "Longer, random timeouts"
+      ],
+      [
+       "Slow failover",
+       "Tune the timeout, usually a few seconds"
+      ],
+      [
+       "Leader is overloaded",
+       "One leader per partition"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fencing",
+   "span": 5,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "o": {
+        "t": "Old leader",
+        "s": "token 33",
+        "tone": "red",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "s": {
+        "t": "Storage",
+        "s": "highest seen: 34",
+        "tone": "yellow",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "w": {
+        "t": "New leader",
+        "s": "token 34",
+        "tone": "green",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "o",
+        "s",
+        "no"
+       ],
+       [
+        "w",
+        "s",
+        "yes"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "A paused leader may wake up and still think it leads. Storage rejects its older token."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "In practice",
+  "steps": [
+   [
+    "Need a leader?",
+    "Use etcd, ZooKeeper or Consul"
+   ],
+   [
+    "Cluster size?",
+    "3 or 5, an odd number"
+   ],
+   [
+    "Leader seems dead?",
+    "Wait for the timeout"
+   ],
+   [
+    "Old leader returns?",
+    "Fencing token stops it"
+   ]
+  ]
+ }
+}

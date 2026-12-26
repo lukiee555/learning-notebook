@@ -1,0 +1,330 @@
+{
+ "title": "Scaling Reads",
+ "subtitle": "Go down the list only as far as you need",
+ "aside": "Improve, copy, cache, then shard. Never start with the last one.",
+ "icon": "bolt",
+ "tall": true,
+ "steps": [
+  "Measure",
+  "Fix queries",
+  "Replicas",
+  "Cache",
+  "CDN",
+  "Shard"
+ ],
+ "panels": [
+  {
+   "title": "Reads grow first",
+   "span": 4,
+   "blocks": [
+    {
+     "bars": [
+      [
+       "Writes",
+       4,
+       "1",
+       "green"
+      ],
+      [
+       "Reads",
+       40,
+       "10",
+       "yellow"
+      ],
+      [
+       "Social feed",
+       100,
+       "100 or more",
+       "red"
+      ]
+     ]
+    },
+    {
+     "text": "One feed can need 100 reads: users, posts, likes, media. The user writes once in a while."
+    }
+   ]
+  },
+  {
+   "title": "Fix the database first",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "EXPLAIN, then the right index",
+      "No N+1, no SELECT *",
+      "Cursor instead of OFFSET",
+      "Precompute heavy results",
+      "A bigger machine"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Replicas",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "Primary",
+        "s": "writes, fresh reads",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "Replica",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Replica",
+        "tone": "blue",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "a"
+       ],
+       [
+        "p",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Can be a little old. Read your own write from the primary."
+    }
+   ]
+  },
+  {
+   "title": "Cache in layers",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Browser",
+       "tone": "blue",
+       "icon": "browser"
+      },
+      {
+       "t": "CDN",
+       "tone": "teal",
+       "icon": "cloud"
+      },
+      {
+       "t": "App memory (L1)",
+       "s": "fastest, per server",
+       "tone": "green",
+       "icon": "server"
+      },
+      {
+       "t": "Redis (L2)",
+       "s": "shared",
+       "tone": "orange",
+       "icon": "bolt"
+      },
+      {
+       "t": "Database",
+       "s": "source of truth",
+       "tone": "purple",
+       "icon": "db"
+      }
+     ]
+    },
+    {
+     "cols": [
+      [
+       {
+        "points": [
+         "**Miss:** one request loads it, others wait"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "**Write:** database first, then delete the key"
+        ]
+       }
+      ],
+      [
+       {
+        "points": [
+         "**Every key:** TTL with a little randomness"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CDN",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "Images, scripts, public pages",
+      "File names with a version live for a year",
+      "Never share private pages"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shard",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "r": {
+        "t": "Router",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "Users A",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Users B",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Common reads should need one shard only."
+    }
+   ]
+  },
+  {
+   "title": "Not needed when",
+   "span": 4,
+   "blocks": [
+    {
+     "crosses": [
+      "Traffic is low",
+      "Data changes on every read",
+      "A good index already meets the goal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Problems and answers",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Answer"
+      ],
+      [
+       "Millions read one key",
+       "Copies, L1, single-flight"
+      ],
+      [
+       "All keys expire together",
+       "Random extra time"
+      ],
+      [
+       "Need fresh data now",
+       "Primary, or a version check"
+      ],
+      [
+       "Cache is down",
+       "Breaker, limited DB access"
+      ],
+      [
+       "Replica is late",
+       "Route important reads to the primary"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two formulas",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "DB reads = uncacheable\n         + cacheable × (1 - hit ratio)\n\navg time = hit ratio × cache time\n         + miss ratio × miss time"
+    },
+    {
+     "text": "Watch: p95, hit ratio, lag, hot keys."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "What hurts?",
+  "steps": [
+   [
+    "One slow query?",
+    "Index, rewrite"
+   ],
+   [
+    "Primary is busy?",
+    "Replicas"
+   ],
+   [
+    "Same data again and again?",
+    "Cache"
+   ],
+   [
+    "Public files?",
+    "CDN"
+   ],
+   [
+    "Too much data?",
+    "Shard"
+   ]
+  ]
+ }
+}

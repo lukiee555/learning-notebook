@@ -1,0 +1,3302 @@
+{
+"name": "Striver's A2Z DSA sheet",
+"url": "https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z",
+"items": [
+{
+"id": "DSA-13-01-01",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Introduction",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-13-01-02",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Inorder Traversal",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-13-01-03",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Preorder Traversal",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-13-01-04",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Postorder Traversal",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-13-01-05",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Level Order Traversal",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-01-06",
+"section": "binary-trees",
+"part": "Theory/Traversals",
+"title": "Pre, Post, Inorder in one traversal",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-01",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Maximum Depth in BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-02",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Check if two trees are identical or not",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-03",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Check for balanced binary tree",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-04",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Diameter of Binary Tree",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-05",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Maximum path sum",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-02-06",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Check for symmetrical BTs",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-02-07",
+"section": "binary-trees",
+"part": "Medium Problems",
+"title": "Children Sum Property in Binary Tree",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-01",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Zig Zag or Spiral Traversal",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-02",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Boundary Traversal",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-03",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Vertical Order Traversal",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-03-04",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Top View of BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-05",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Bottom view of BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-06",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Right/Left View of BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-07",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Print root to leaf path in BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-08",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Lowest Common Ancestor in BT",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-03-09",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Maximum Width of BT",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-03-10",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Print all nodes at a distance of K in BT",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-03-11",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Minimum time taken to burn the BT from a given Node",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-03-12",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Count total nodes in a complete BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-03-13",
+"section": "binary-trees",
+"part": "FAQs",
+"title": "Flatten Binary Tree to Linked List",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-04-01",
+"section": "binary-trees",
+"part": "Construction Problems",
+"title": "Requirements needed to construct a unique BT",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-04-02",
+"section": "binary-trees",
+"part": "Construction Problems",
+"title": "Construct a BT from Preorder and Inorder",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-04-03",
+"section": "binary-trees",
+"part": "Construction Problems",
+"title": "Construct a BT from Postorder and Inorder",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-13-04-04",
+"section": "binary-trees",
+"part": "Construction Problems",
+"title": "Serialize and De-serialize BT",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-05-01",
+"section": "binary-trees",
+"part": "Traversal in Constant Space",
+"title": "Morris Inorder Traversal",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-13-05-02",
+"section": "binary-trees",
+"part": "Traversal in Constant Space",
+"title": "Morris Preorder Traversal",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-14-01-01",
+"section": "binary-search-trees",
+"part": "Theory and Basics",
+"title": "Introduction to BST",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-14-01-02",
+"section": "binary-search-trees",
+"part": "Theory and Basics",
+"title": "Search in BST",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-14-01-03",
+"section": "binary-search-trees",
+"part": "Theory and Basics",
+"title": "Floor and Ceil in a BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-01-04",
+"section": "binary-search-trees",
+"part": "Theory and Basics",
+"title": "Minimum and Maximum in BST",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-14-02-01",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Insert a given node in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-02",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Delete a node in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-03",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Kth Smallest and Largest element in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-04",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Check if a tree is a BST or not",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-05",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "LCA in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-06",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Construct a BST from a preorder traversal",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-02-07",
+"section": "binary-search-trees",
+"part": "Medium",
+"title": "Inorder successor and predecessor in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-03-01",
+"section": "binary-search-trees",
+"part": "FAQs",
+"title": "BST iterator",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-03-02",
+"section": "binary-search-trees",
+"part": "FAQs",
+"title": "Two sum in BST",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-14-03-03",
+"section": "binary-search-trees",
+"part": "FAQs",
+"title": "Correct BST with two nodes swapped",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-14-03-04",
+"section": "binary-search-trees",
+"part": "FAQs",
+"title": "Largest BST in Binary Tree",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-01-01",
+"section": "graphs",
+"part": "Theory and traversals",
+"title": "Introduction to Graph",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-16-01-02",
+"section": "graphs",
+"part": "Theory and traversals",
+"title": "Traversal Techniques",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-01-03",
+"section": "graphs",
+"part": "Theory and traversals",
+"title": "Connected Components",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-01",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Number of provinces",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-02",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Number of islands",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-03",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Flood fill algorithm",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-04",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Number of enclaves",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-05",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Rotten Oranges",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-06",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Distance of nearest cell having one",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-07",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Surrounded Regions",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-02-08",
+"section": "graphs",
+"part": "Traversal Problems",
+"title": "Number of distinct islands",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-03-01",
+"section": "graphs",
+"part": "Cycles",
+"title": "Detect a cycle in an undirected graph",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-03-02",
+"section": "graphs",
+"part": "Cycles",
+"title": "Bipartite graph",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-03-03",
+"section": "graphs",
+"part": "Cycles",
+"title": "Topological sort or Kahn's algorithm",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-03-04",
+"section": "graphs",
+"part": "Cycles",
+"title": "Detect a cycle in a directed graph",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-04-01",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Find eventual safe states",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-04-02",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Course Schedule I",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-04-03",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Course Schedule II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-04-04",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Alien Dictionary",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-04-05",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Shortest path in DAG",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-04-06",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Shortest path in undirected graph with unit weights",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-04-07",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Word ladder I",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-04-08",
+"section": "graphs",
+"part": "Hard Problems",
+"title": "Word ladder II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-01",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Dijkstra's algorithm",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-05-02",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Print Shortest Path",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-05-03",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Shortest Distance in a Binary Maze",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-05-04",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Path with minimum effort",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-05-05",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Cheapest flight within K stops",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-06",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Minimum multiplications to reach end",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-07",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Number of ways to arrive at destination",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-08",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Bellman ford algorithm",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-09",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Floyd warshall algorithm",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-10",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Find the city with the smallest number of neighbors",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-05-11",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Network Delay Time",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-05-12",
+"section": "graphs",
+"part": "Shortest Path Algorithms",
+"title": "Swim in Rising Water",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-06-01",
+"section": "graphs",
+"part": "Minimum Spanning Tree",
+"title": "MST theory",
+"kind": "lesson",
+"level": "Core"
+},
+{
+"id": "DSA-16-06-02",
+"section": "graphs",
+"part": "Minimum Spanning Tree",
+"title": "Disjoint Set",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-06-03",
+"section": "graphs",
+"part": "Minimum Spanning Tree",
+"title": "Find the MST weight",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-07-01",
+"section": "graphs",
+"part": "Hard Problems II",
+"title": "Number of operations to make network connected",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-07-02",
+"section": "graphs",
+"part": "Hard Problems II",
+"title": "Accounts merge",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-16-07-03",
+"section": "graphs",
+"part": "Hard Problems II",
+"title": "Number of islands II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-07-04",
+"section": "graphs",
+"part": "Hard Problems II",
+"title": "Making a large island",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-07-05",
+"section": "graphs",
+"part": "Hard Problems II",
+"title": "Most stones removed with same row or column",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-08-01",
+"section": "graphs",
+"part": "Additional Algorithms",
+"title": "Kosaraju's algorithm",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-08-02",
+"section": "graphs",
+"part": "Additional Algorithms",
+"title": "Bridges in graph",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-16-08-03",
+"section": "graphs",
+"part": "Additional Algorithms",
+"title": "Articulation point in graph",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-01-01",
+"section": "dynamic-programming",
+"part": "Introduction",
+"title": "Introduction to DP",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-17-02-01",
+"section": "dynamic-programming",
+"part": "1D DP",
+"title": "Climbing stairs",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-02-02",
+"section": "dynamic-programming",
+"part": "1D DP",
+"title": "Frog Jump",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-02-03",
+"section": "dynamic-programming",
+"part": "1D DP",
+"title": "Frog jump with K distances",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-02-04",
+"section": "dynamic-programming",
+"part": "1D DP",
+"title": "Maximum sum of non adjacent elements",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-02-05",
+"section": "dynamic-programming",
+"part": "1D DP",
+"title": "House robber",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-03-01",
+"section": "dynamic-programming",
+"part": "2D DP",
+"title": "Ninja's training",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-04-01",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Grid unique paths",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-04-02",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Unique paths II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-04-03",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Minimum Falling Path Sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-04-04",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Triangle",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-04-05",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Cherry pickup II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-04-06",
+"section": "dynamic-programming",
+"part": "DP on grids",
+"title": "Count Square Submatrices with All Ones",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-05-01",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best time to buy and sell stock",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-05-02",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best time to buy and sell stock II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-05-03",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best time to buy and sell stock III",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-05-04",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best time to buy and sell stock IV",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-05-05",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best time to buy and sell stock with transaction fees",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-05-06",
+"section": "dynamic-programming",
+"part": "DP on stocks",
+"title": "Best Time to Buy and Sell Stock with Cooldown",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-01",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Subset sum equals to target",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-02",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Partition equal subset sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-03",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Partition a set into two subsets with minimum absolute sum difference",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-06-04",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Count subsets with sum K",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-05",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Count partitions with given difference",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-06",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "0 and 1 Knapsack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-07",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Minimum coins",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-08",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Target sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-09",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Coin change II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-06-10",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Unbounded knapsack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-06-11",
+"section": "dynamic-programming",
+"part": "DP on subsequences",
+"title": "Rod cutting problem",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-07-01",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Longest Increasing Subsequence",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-07-02",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Print Longest Increasing Subsequence",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-07-03",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Largest Divisible Subset",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-07-04",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Longest String Chain",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-07-05",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Longest Bitonic Subsequence",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-07-06",
+"section": "dynamic-programming",
+"part": "LIS",
+"title": "Number of Longest Increasing Subsequences",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-01",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Longest common subsequence",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-02",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Longest common substring",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-03",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Longest palindromic subsequence",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-04",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Minimum insertions to make string palindrome",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-08-05",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Minimum insertions or deletions to convert string A to B",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-06",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Shortest common supersequence",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-08-07",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Distinct subsequences",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-08-08",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Edit distance",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-08-09",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Wildcard matching",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-08-10",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Word Break",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-17-08-11",
+"section": "dynamic-programming",
+"part": "DP on strings",
+"title": "Count Palindromic Subsequences",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-01",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Matrix chain multiplication",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-02",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Burst balloons",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-03",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Palindrome partitioning II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-04",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Partition Array for Maximum Sum",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-05",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Minimum cost to cut the stick",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-17-09-06",
+"section": "dynamic-programming",
+"part": "MCM DP",
+"title": "Different Ways to Evaluate a Boolean Expression",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-03-01-01",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Linear Search",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-01-02",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Largest Element",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-01-03",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Second Largest Element",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-01-04",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Maximum Consecutive Ones",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-01-05",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Left Rotate Array by One",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-01-06",
+"section": "arrays",
+"part": "Fundamentals",
+"title": "Left Rotate Array by K Places",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-02-01",
+"section": "arrays",
+"part": "Logic Building",
+"title": "Move Zeros to End",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-02-02",
+"section": "arrays",
+"part": "Logic Building",
+"title": "Remove duplicates from sorted array",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-02-03",
+"section": "arrays",
+"part": "Logic Building",
+"title": "Find missing number",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-02-04",
+"section": "arrays",
+"part": "Logic Building",
+"title": "Union of two sorted arrays",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-02-05",
+"section": "arrays",
+"part": "Logic Building",
+"title": "Intersection of two sorted arrays",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-01",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Majority Element-I",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-02",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Leaders in an Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-03",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Rearrange array elements by sign",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-04",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Print the matrix in spiral manner",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-05",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Pascal's Triangle I",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-06",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Pascal's Triangle II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-07",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Pascal's Triangle III",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-08",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Rotate matrix by 90 degrees",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-09",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Set Matrix Zeroes",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-10",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Two Sum",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-03-03-11",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "3 Sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-12",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "4 Sum",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-03-03-13",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Sort an array of 0's 1's and 2's",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-14",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Kadane's Algorithm",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-03-15",
+"section": "arrays",
+"part": "FAQs(Medium)",
+"title": "Next Permutation",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-04-01",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Majority Element-II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-04-02",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Find the repeating and missing number",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-04-03",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Count Inversions",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-03-04-04",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Reverse Pairs",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-03-04-05",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Maximum Product Subarray in an Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-03-04-06",
+"section": "arrays",
+"part": "FAQs(Hard)",
+"title": "Merge two sorted arrays without extra space",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-04-01-01",
+"section": "hashing",
+"part": "Theory",
+"title": "Basic Hashing",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-04-02-01",
+"section": "hashing",
+"part": "FAQs",
+"title": "Longest Consecutive Sequence in an Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-04-02-02",
+"section": "hashing",
+"part": "FAQs",
+"title": "Longest subarray with sum K",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-04-02-03",
+"section": "hashing",
+"part": "FAQs",
+"title": "Largest Subarray with Sum 0",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-04-02-04",
+"section": "hashing",
+"part": "FAQs",
+"title": "Count subarrays with given sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-04-02-05",
+"section": "hashing",
+"part": "FAQs",
+"title": "Count subarrays with given xor K",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-01-01",
+"section": "sliding-window-2-pointer",
+"part": "Pattern and Template",
+"title": "Theory",
+"kind": "lesson",
+"level": "Core"
+},
+{
+"id": "DSA-11-02-01",
+"section": "sliding-window-2-pointer",
+"part": "Constant Window",
+"title": "Maximum Points You Can Obtain from Cards",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-03-01",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Longest Substring Without Repeating Characters",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-03-02",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Max Consecutive Ones III",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-03-03",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Fruit Into Baskets",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-03-04",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Longest Substring With At Most K Distinct Characters",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-03-05",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Longest Repeating Character Replacement",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-03-06",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Minimum Window Substring",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-03-07",
+"section": "sliding-window-2-pointer",
+"part": "Longest and Smallest Window Problems",
+"title": "Minimum Window Subsequence",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-04-01",
+"section": "sliding-window-2-pointer",
+"part": "Counting Subarrays / Substrings Problems",
+"title": "Number of Substrings Containing All Three Characters",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-04-02",
+"section": "sliding-window-2-pointer",
+"part": "Counting Subarrays / Substrings Problems",
+"title": "Binary Subarrays With Sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-11-04-03",
+"section": "sliding-window-2-pointer",
+"part": "Counting Subarrays / Substrings Problems",
+"title": "Count number of Nice subarrays",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-11-04-04",
+"section": "sliding-window-2-pointer",
+"part": "Counting Subarrays / Substrings Problems",
+"title": "Subarrays with K Different Integers",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-01-01",
+"section": "binary-search",
+"part": "Fundamentals",
+"title": "Search X in sorted array",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-05-01-02",
+"section": "binary-search",
+"part": "Fundamentals",
+"title": "Lower Bound",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-01-03",
+"section": "binary-search",
+"part": "Fundamentals",
+"title": "Upper Bound",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-01",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Search insert position",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-05-02-02",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Floor and Ceil in Sorted Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-03",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "First and last occurrence",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-04",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Search in rotated sorted array-I",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-05",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Search in rotated sorted array-II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-06",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Find minimum in Rotated Sorted Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-07",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Find out how many times the array is rotated",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-08",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Single element in sorted array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-02-09",
+"section": "binary-search",
+"part": "Logic Building",
+"title": "Count Occurrences in a Sorted Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-03-01",
+"section": "binary-search",
+"part": "On answers",
+"title": "Find square root of a number",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-03-02",
+"section": "binary-search",
+"part": "On answers",
+"title": "Find Nth root of a number",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-03-03",
+"section": "binary-search",
+"part": "On answers",
+"title": "Find the smallest divisor",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-03-04",
+"section": "binary-search",
+"part": "On answers",
+"title": "Koko eating bananas",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-03-05",
+"section": "binary-search",
+"part": "On answers",
+"title": "Minimum days to make M bouquets",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-03-06",
+"section": "binary-search",
+"part": "On answers",
+"title": "Capacity to Ship Packages Within D Days",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-03-07",
+"section": "binary-search",
+"part": "On answers",
+"title": "Kth Missing Positive Number",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-03-08",
+"section": "binary-search",
+"part": "On answers",
+"title": "Painter's Partition",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-01",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Aggressive Cows",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-02",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Book Allocation Problem",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-03",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Find peak element",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-04-04",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Median of 2 sorted arrays",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-05",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Kth element of 2 sorted arrays",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-06",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Minimize Max Distance to Gas Station",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-04-07",
+"section": "binary-search",
+"part": "FAQs",
+"title": "Split array - largest sum",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-05-05-01",
+"section": "binary-search",
+"part": "2D Arrays",
+"title": "Find row with maximum 1's",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-05-02",
+"section": "binary-search",
+"part": "2D Arrays",
+"title": "Search in a 2D Matrix",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-05-03",
+"section": "binary-search",
+"part": "2D Arrays",
+"title": "Search in 2D matrix - II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-05-04",
+"section": "binary-search",
+"part": "2D Arrays",
+"title": "Find Peak Element - II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-05-05-05",
+"section": "binary-search",
+"part": "2D Arrays",
+"title": "Matrix Median",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-01-01",
+"section": "recursion",
+"part": "Implementation Problems",
+"title": "Pow(x,n)",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-01-02",
+"section": "recursion",
+"part": "Implementation Problems",
+"title": "Generate Parentheses",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-01-03",
+"section": "recursion",
+"part": "Implementation Problems",
+"title": "Power Set",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-01-04",
+"section": "recursion",
+"part": "Implementation Problems",
+"title": "Count Good Numbers",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-01-05",
+"section": "recursion",
+"part": "Implementation Problems",
+"title": "Reverse a Stack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-02-01",
+"section": "recursion",
+"part": "Subsequence Pattern Problems",
+"title": "Learn All Patterns of Subsequences (Theory)",
+"kind": "lesson",
+"level": ""
+},
+{
+"id": "DSA-07-02-02",
+"section": "recursion",
+"part": "Subsequence Pattern Problems",
+"title": "Check if there exists a subsequence with sum K",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-02-03",
+"section": "recursion",
+"part": "Subsequence Pattern Problems",
+"title": "Count all subsequences with sum K",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-02-04",
+"section": "recursion",
+"part": "Subsequence Pattern Problems",
+"title": "Generate Binary Strings Without Consecutive 1s",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-03-01",
+"section": "recursion",
+"part": "FAQs (Medium)",
+"title": "Combination Sum",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-03-02",
+"section": "recursion",
+"part": "FAQs (Medium)",
+"title": "Combination Sum II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-03-03",
+"section": "recursion",
+"part": "FAQs (Medium)",
+"title": "Subsets I",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-03-04",
+"section": "recursion",
+"part": "FAQs (Medium)",
+"title": "Subsets II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-07-03-05",
+"section": "recursion",
+"part": "FAQs (Medium)",
+"title": "Combination Sum III",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-04-01",
+"section": "recursion",
+"part": "Hard",
+"title": "Letter Combinations of a Phone Number",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-01",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "Palindrome partitioning",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-02",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "Word Search",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-03",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "N Queen",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-04",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "Rat in a Maze",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-05",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "M Coloring Problem",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-06",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "Sudoku Solver",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-07-05-07",
+"section": "recursion",
+"part": "FAQs (Hard)",
+"title": "Expression Add Operators",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-01-01",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Heaps (Theory Video)",
+"kind": "lesson",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-02",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Heapify Algorithm",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-03",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Build heap from a given Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-04",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Implement Min Heap",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-05",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Implement Max Heap",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-06",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Check if an array represents a min heap",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-07",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Convert Min Heap to Max Heap",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-01-08",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "Heap Sort",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-01-09",
+"section": "heaps",
+"part": "Theory and Implementation",
+"title": "K-th Largest element in an array",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-02-01",
+"section": "heaps",
+"part": "FAQs",
+"title": "Kth largest element in a stream of running integers",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-02-02",
+"section": "heaps",
+"part": "FAQs",
+"title": "Sort a K-Sorted Array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-03",
+"section": "heaps",
+"part": "FAQs",
+"title": "Merge K sorted Lists",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-02-04",
+"section": "heaps",
+"part": "FAQs",
+"title": "Replace Elements by Their Rank",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-05",
+"section": "heaps",
+"part": "FAQs",
+"title": "Task Scheduler",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-06",
+"section": "heaps",
+"part": "FAQs",
+"title": "Hand of Straights",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-07",
+"section": "heaps",
+"part": "FAQs",
+"title": "Design Twitter",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-08",
+"section": "heaps",
+"part": "FAQs",
+"title": "Minimum Cost to Connect Sticks",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-09",
+"section": "heaps",
+"part": "FAQs",
+"title": "Maximum Sum Combination",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-15-02-10",
+"section": "heaps",
+"part": "FAQs",
+"title": "Find Median from Data Stream",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-15-02-11",
+"section": "heaps",
+"part": "FAQs",
+"title": "Top K Frequent Elements",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-01",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implementation using different DS",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-02",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement Stack using Arrays",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-03",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement Queue using Arrays",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-04",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement Stack using Queue",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-05",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement Queue using Stack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-06",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement stack using Linkedlist",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-07",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Implement queue using Linkedlist",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-01-08",
+"section": "stack-queues",
+"part": "Implementation",
+"title": "Balanced Paranthesis",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-01",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Infix to Postfix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-02",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Infix to Prefix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-03",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Prefix to Infix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-04",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Prefix to Postfix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-05",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Postfix to Infix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-02-06",
+"section": "stack-queues",
+"part": "Prefix, Infix and Postfix Conversions",
+"title": "Postfix to Prefix Conversion",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-01",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Next Greater Element",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-02",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Next Greater Element - 2",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-03",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Asteroid Collision",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-04",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Sum of Subarray Minimums",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-05",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Sum of Subarray Ranges",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-06",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Remove K Digits",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-03-07",
+"section": "stack-queues",
+"part": "Monotonic Stack",
+"title": "Next Smaller Element",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-04-01",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Implement Min Stack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-04-02",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Sliding Window Maximum",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-03",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Trapping Rainwater",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-04",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Largest rectangle in a histogram",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-05",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Maximum Rectangles",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-06",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Stock span problem",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-04-07",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Celebrity Problem",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-12-04-08",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "LRU Cache",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-09",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "LFU Cache",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-12-04-10",
+"section": "stack-queues",
+"part": "FAQs",
+"title": "Number of Greater Elements to the Right",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-01-01",
+"section": "greedy-algorithms",
+"part": "Easy",
+"title": "Assign Cookies",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-01-02",
+"section": "greedy-algorithms",
+"part": "Easy",
+"title": "Lemonade Change",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-01-03",
+"section": "greedy-algorithms",
+"part": "Easy",
+"title": "Fractional Knapsack",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-01-04",
+"section": "greedy-algorithms",
+"part": "Easy",
+"title": "Jump Game - I",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-01",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Shortest Job First",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-02",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Job sequencing Problem",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-03",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "N meetings in one room",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-04",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Non-overlapping Intervals",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-05",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Insert Interval",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-06",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Merge Intervals",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-02-07",
+"section": "greedy-algorithms",
+"part": "Scheduling and Interval Problems",
+"title": "Minimum number of platforms required for a railway",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-10-03-01",
+"section": "greedy-algorithms",
+"part": "Hard",
+"title": "Valid Parenthesis Checker",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-10-03-02",
+"section": "greedy-algorithms",
+"part": "Hard",
+"title": "Candy",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-10-03-03",
+"section": "greedy-algorithms",
+"part": "Hard",
+"title": "Jump Game II",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-08-01-01",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Introduction to Singly LinkedList",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-08-01-02",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Traversal in Linked List",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-08-01-03",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Deletion in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-04",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Insertion in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-05",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Deletion of the head of LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-06",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Deletion of the tail of Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-07",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Deletion of the Kth element of Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-08",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Delete the element with value X",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-09",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Insertion at the head of Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-10",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Insertion at the tail of Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-11",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Insertion at the Kth position of Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-12",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Insertion before the value X in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-01-13",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Find the length of the Linked List",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-08-01-14",
+"section": "linked-list",
+"part": "Fundamentals (Single LL)",
+"title": "Search in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-01",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Introduction to Doubly LL",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-08-02-02",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Deletion in Doubly LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-03",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Insertion in DLL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-04",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Convert Array to Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-05",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Delete Tail of Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-06",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Delete Kth Element of Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-07",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Removing given node in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-08",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Insert node before head in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-09",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Insert node before tail in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-10",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Insert node before (kth node) in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-11",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Insert before given node in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-12",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Delete head of Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-02-13",
+"section": "linked-list",
+"part": "Fundamentals (Doubly LL)",
+"title": "Reverse a Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-03-01",
+"section": "linked-list",
+"part": "Logic Building",
+"title": "Add two numbers in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-03-02",
+"section": "linked-list",
+"part": "Logic Building",
+"title": "Segregate odd and even nodes in Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-03-03",
+"section": "linked-list",
+"part": "Logic Building",
+"title": "Sort a Linked List of 0's 1's and 2's",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-03-04",
+"section": "linked-list",
+"part": "Logic Building",
+"title": "Remove Nth node from the back of the LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-03-05",
+"section": "linked-list",
+"part": "Logic Building",
+"title": "Reverse a LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-01",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Add one to a number represented by LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-02",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Find Middle of Linked List",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-08-04-03",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Delete the middle node in LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-04",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Check if LL is palindrome or not",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-05",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Find the intersection point of Y LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-06",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Detect a loop in LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-07",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Find the starting point in LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-04-08",
+"section": "linked-list",
+"part": "FAQs (Medium)",
+"title": "Length of loop in LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-05-01",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Reverse LL in group of given size K",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-08-05-02",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Rotate a LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-05-03",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Merge two Sorted Lists",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-08-05-04",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Flattening of LL",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-08-05-05",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Sort LL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-05-06",
+"section": "linked-list",
+"part": "FAQs (Hard)",
+"title": "Clone a LL with random and next pointer",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-08-06-01",
+"section": "linked-list",
+"part": "FAQS (DLL)",
+"title": "Delete all occurrences of a key in DLL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-06-02",
+"section": "linked-list",
+"part": "FAQS (DLL)",
+"title": "Remove duplicates from sorted DLL",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-08-06-03",
+"section": "linked-list",
+"part": "FAQS (DLL)",
+"title": "Find Pairs with Given Sum in Doubly Linked List",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-06-01-01",
+"section": "strings-basic-and-medium",
+"part": "Parentheses",
+"title": "Remove Outermost Parentheses",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-06-01-02",
+"section": "strings-basic-and-medium",
+"part": "Parentheses",
+"title": "Maximum Nesting Depth of the Parentheses",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-06-02-01",
+"section": "strings-basic-and-medium",
+"part": "String Conversions",
+"title": "Roman to Integer",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-06-02-02",
+"section": "strings-basic-and-medium",
+"part": "String Conversions",
+"title": "String to Integer (atoi)",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-06-03-01",
+"section": "strings-basic-and-medium",
+"part": "Substring Problems",
+"title": "Count Number of Substrings",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-06-03-02",
+"section": "strings-basic-and-medium",
+"part": "Substring Problems",
+"title": "Longest Palindromic Substring",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-06-03-03",
+"section": "strings-basic-and-medium",
+"part": "Substring Problems",
+"title": "Sum of Beauty of All Substrings",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-01",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Selection Sort",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-02",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Bubble Sort",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-03",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Insertion Sorting",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-04",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Merge Sorting",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-05",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Quick Sorting",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-06",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Recursive Bubble Sort",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-02-01-07",
+"section": "sorting",
+"part": "Algorithms",
+"title": "Recursive Insertion Sort",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-18-01-01",
+"section": "tries",
+"part": "Theory",
+"title": "Bit PreRequisites for TRIE Problems",
+"kind": "lesson",
+"level": ""
+},
+{
+"id": "DSA-18-01-02",
+"section": "tries",
+"part": "Theory",
+"title": "Trie Implementation and Operations",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-18-01-03",
+"section": "tries",
+"part": "Theory",
+"title": "Trie Implementation and Advanced Operations",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-18-02-01",
+"section": "tries",
+"part": "Problems",
+"title": "Longest Word with All Prefixes",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-18-02-02",
+"section": "tries",
+"part": "Problems",
+"title": "Number of distinct substrings in a string",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-18-02-03",
+"section": "tries",
+"part": "Problems",
+"title": "Maximum XOR of two numbers in an array",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-18-02-04",
+"section": "tries",
+"part": "Problems",
+"title": "Maximum Xor with an element from an array",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-09-01-01",
+"section": "bit-manipulation",
+"part": "Theory",
+"title": "Introduction to Bits and Tricks",
+"kind": "lesson",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-01",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Check if the i-th bit is Set or Not",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-02",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Check if a Number is Odd or Not",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-03",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Check if a Number is Power of 2 or Not",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-04",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Count the Number of Set Bits",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-05",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Set the Rightmost Unset Bit",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-02-06",
+"section": "bit-manipulation",
+"part": "Bit Fundamentals",
+"title": "Swap Two Numbers",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-03-01",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Minimum Bit Flips to Convert Number",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-03-02",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Single Number - I",
+"kind": "problem",
+"level": "Basic"
+},
+{
+"id": "DSA-09-03-03",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Single Number - II",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-09-03-04",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Single Number - III",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-09-03-05",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Divide two numbers without multiplication and division",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-09-03-06",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "Power Set Bit Manipulation",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-09-03-07",
+"section": "bit-manipulation",
+"part": "Problems",
+"title": "XOR of numbers in a given range",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-19-01-01",
+"section": "strings-advanced-algo",
+"part": "Medium Problems",
+"title": "Reverse every word in a string",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-19-01-02",
+"section": "strings-advanced-algo",
+"part": "Medium Problems",
+"title": "Minimum number of bracket reversals to make an expression balanced",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-19-01-03",
+"section": "strings-advanced-algo",
+"part": "Medium Problems",
+"title": "Count and say",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-19-02-01",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "Hashing In Strings | Theory",
+"kind": "lesson",
+"level": ""
+},
+{
+"id": "DSA-19-02-02",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "Rabin Karp Algorithm",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-19-02-03",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "Z function",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-19-02-04",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "KMP Algorithm or LPS array",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-19-02-05",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "Shortest Palindrome",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-19-02-06",
+"section": "strings-advanced-algo",
+"part": "Advanced Problems (Less asked)",
+"title": "Longest happy prefix",
+"kind": "problem",
+"level": "Pro"
+},
+{
+"id": "DSA-20-01-01",
+"section": "maths",
+"part": "Sieve of Eratosthenes",
+"title": "Print all primes till N",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-20-01-02",
+"section": "maths",
+"part": "Sieve of Eratosthenes",
+"title": "Prime factorisation of a Number",
+"kind": "problem",
+"level": "Core"
+},
+{
+"id": "DSA-20-01-03",
+"section": "maths",
+"part": "Sieve of Eratosthenes",
+"title": "Count primes in range L to R",
+"kind": "problem",
+"level": "Pro"
+}
+]
+}

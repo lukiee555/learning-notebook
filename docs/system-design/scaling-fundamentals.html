@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale From Zero to Millions of Users · System Design</title>
+<meta name="description" content="How a system grows from a single server into a resilient, multi-region architecture - one bottleneck, and one deliberate trade-off, at a time.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details open><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html" aria-current="page">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / Foundations</p><h1>Scale From Zero to Millions of Users</h1><p>How a system grows from a single server into a resilient, multi-region architecture - one bottleneck, and one deliberate trade-off, at a time.</p><p class="chips"><span>Iterative scaling</span><span>Replication vs sharding</span><span>Stateless web tier</span><span>Cache</span><span>CDN</span><span>queues</span></p><p class="meta">Added 24 Sept 2026</p></div><section class="s-final-architecture"><h2 id="final-architecture">Final architecture</h2><p>The end state, reached by fixing one bottleneck at a time - not a day-one design.</p>
+<div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/foundations/final-scalable-system.webp" aria-label="Open image full size"><img src="../media/system-design/foundations/final-scalable-system.webp" alt="Final scalable system: global users reach GeoDNS, which routes to the nearest healthy region. Each region has a CDN, load balancer, stateless web servers, a distributed cache, a sharded database with primary and read replicas, and a message queue feeding workers. Two regions replicate with failover." loading="lazy" decoding="async"></button><figcaption>End-state architecture. Queues, workers, multi-region routing, and supporting services are practical production extensions, not day-one requirements.</figcaption></figure></div><p><strong>Paths:</strong> static → CDN edge · read-hit → cache · read-miss → replica/shard then fill cache · write → primary then replicate + invalidate cache · async → queue → worker · region failure → GeoDNS reroutes to a healthy region.</p>
+</section><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><p><strong>Core idea:</strong> start simple, find the next bottleneck, add the one component that fixes it, and name the trade-off it introduces.</p>
+<ul>
+<li>Single server → split web and data tiers so each scales alone.</li>
+<li>Load balancer + stateless web servers → horizontal scale and failover; sessions move to a shared store.</li>
+<li>Read replicas → read scale and failover, but lag and a primary write bottleneck remain.</li>
+<li>Cache + CDN → fast hot reads and static assets; plan TTL, invalidation, and fallback.</li>
+<li>Multi-DC + GeoDNS → regional failover and lower latency, at the cost of data sync.</li>
+<li>Queue + workers → move slow work off the request path.</li>
+<li>Sharding → split data when one DB can&#39;t hold or serve it; pick a key that spreads data and traffic.</li>
+</ul>
+<p><strong>Remember:</strong> replication copies data (read scale + redundancy); sharding splits data (dataset + traffic scale). A replica is not a backup.</p>
+</section><section class="s-key-ideas"><h2 id="key-ideas">Key ideas</h2><p>The essentials behind each step.</p>
+<ul>
+<li><strong>Vertical vs horizontal:</strong> scale up is simple but capped and still one failure point; scale out adds redundancy but needs traffic distribution and coordination.</li>
+<li><strong>Stateless web tier:</strong> keep no session in local memory, so any healthy server serves any request and autoscaling and rolling deploys work.</li>
+<li><strong>Replication:</strong> writes to primary, reads from replicas; watch lag (stale reads) and remember the primary is still the write bottleneck.</li>
+<li><strong>Cache:</strong> hit returns fast; miss hits the DB then fills the cache. The key must include every input; plan TTL, eviction (LRU/LFU), invalidation, and an outage fallback.</li>
+<li><strong>CDN:</strong> serve static assets from the edge; use versioned filenames and an origin fallback.</li>
+<li><strong>Queue + workers:</strong> enqueue slow work, ack the user, process async; handle retries, duplicates, and backlog.</li>
+<li><strong>Sharding:</strong> <code>shard = hash(key) % N</code>; a good key avoids hotspots and scatter-gather. Challenges: resharding, cross-shard joins and transactions.</li>
+<li><strong>SQL vs NoSQL:</strong> relational for transactions, joins, and a stable schema; NoSQL for simple, huge-scale, flexible access. Often both (polyglot).</li>
+</ul>
+</section><section class="s-active-recall"><h2 id="active-recall">Active recall</h2><details class="q"><summary><span>Why start with a single server?</span></summary><div class="a"><p>Cheap, simple, and fast to build; distributed complexity isn&#39;t justified until requirements demand it.</p>
+</div></details><details class="q"><summary><span>Why does a bigger server add capacity but not availability?</span></summary><div class="a"><p>It is still one machine with no redundancy, so still a single point of failure.</p>
+</div></details><details class="q"><summary><span>Replication vs sharding?</span></summary><div class="a"><p>Replication copies the same data for read scale and redundancy; sharding splits different data for dataset and traffic scale.</p>
+</div></details><details class="q"><summary><span>What causes a stale read after a write?</span></summary><div class="a"><p>Reading a lagging replica, or a stale cache entry that was not invalidated.</p>
+</div></details></section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><p>Every component improves one thing and costs another.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Separate tiers</td>
+<td>Independent scaling</td>
+<td>More moving parts</td>
+</tr>
+<tr>
+<td>Horizontal scaling</td>
+<td>Capacity + redundancy</td>
+<td>Coordination and ops</td>
+</tr>
+<tr>
+<td>Load balancer</td>
+<td>Healthy traffic distribution</td>
+<td>Another critical tier</td>
+</tr>
+<tr>
+<td>Read replicas</td>
+<td>Read throughput + failover</td>
+<td>Lag; primary write bottleneck</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Low latency, fewer DB reads</td>
+<td>Invalidation, staleness, outage</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>Fast assets, origin offload</td>
+<td>Cost, expiry, invalidation</td>
+</tr>
+<tr>
+<td>Stateless tier</td>
+<td>Free routing + autoscaling</td>
+<td>Needs shared state store</td>
+</tr>
+<tr>
+<td>Multi-DC</td>
+<td>Regional resilience, latency</td>
+<td>Data sync + deploy complexity</td>
+</tr>
+<tr>
+<td>Queue + workers</td>
+<td>Decoupling, async scale</td>
+<td>Backlog, retries, duplicates</td>
+</tr>
+<tr>
+<td>Sharding</td>
+<td>Dataset + traffic scale</td>
+<td>Resharding, hotspots, joins</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><p>Each capability adds new ways to fail.</p>
+<ul>
+<li><strong>Queue backlog:</strong> producers outpace workers; scale consumers and alert on queue age and depth.</li>
+</ul>
+<p>Deeper: <a href="load-balancer.html">load balancer</a>, <a href="read-replicas.html">read replicas</a>, <a href="cache-failures.html">cache failures</a>, <a href="cdn-and-edge-caching.html">CDN</a>, <a href="resharding-and-hotspots.html">hotspots</a>.</p>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>100 users - smallest architecture?</span></summary><div class="a"><p>A single server (web + app + DB). Distributed complexity isn&#39;t justified yet.</p>
+</div></details><details class="q"><summary><span>Web CPU saturated, DB healthy - what first?</span></summary><div class="a"><p>Add stateless web servers behind a load balancer; leave the DB alone.</p>
+</div></details><details class="q"><summary><span>Where do sessions live behind a load balancer?</span></summary><div class="a"><p>A shared store (session cache/DB), never only local memory.</p>
+</div></details><details class="q"><summary><span>95% reads - how do replicas help and not help?</span></summary><div class="a"><p>They scale reads and enable failover; they don&#39;t scale writes or guarantee freshness.</p>
+</div></details><details class="q"><summary><span>Why process images behind a queue?</span></summary><div class="a"><p>Keep the request fast; ack the user and let workers do heavy work async.</p>
+</div></details><details class="q"><summary><span>Strip the final diagram for a small startup.</span></summary><div class="a"><p>Keep single server or web+DB; drop CDN, multi-region, queues, and sharding until a real bottleneck demands them.</p>
+<p><strong>Tip:</strong> narrate the evolution - &quot;the bottleneck is X, so I add Y, which improves Z but costs W.&quot;</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="common-patterns.html"><small>Previous</small>Common Patterns for Scaling Systems</a><a class="next" href="latency-and-throughput.html"><small>Next</small>Latency and Throughput</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#final-architecture">Final architecture</a><a href="#quick-revision">Quick Revision</a><a href="#key-ideas">Key ideas</a><a href="#active-recall">Active recall</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

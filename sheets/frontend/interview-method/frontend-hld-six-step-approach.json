@@ -1,0 +1,340 @@
+{
+ "title": "Frontend High-Level Design",
+ "subtitle": "Six steps from a vague idea to a clear design",
+ "aside": "Example all the way: a movie search app.",
+ "icon": "browser",
+ "tall": true,
+ "steps": [
+  "Requirements",
+  "Scope",
+  "Architecture",
+  "Components",
+  "Data and API",
+  "Tools and quality"
+ ],
+ "panels": [
+  {
+   "title": "Requirements",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "It does",
+        "points": [
+         "Search movies by name",
+         "See a list and the details",
+         "Work on phone and desktop"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "It is",
+        "points": [
+         "Results in under 2 s",
+         "Accessible and secure",
+         "SEO, languages, offline, if needed"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scope",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "title": "First version",
+        "checks": [
+         "Search, results, details",
+         "Responsive"
+        ]
+       }
+      ],
+      [
+       {
+        "title": "Later",
+        "points": [
+         "Watchlist, sign-in",
+         "Recommendations, advanced filters"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Architecture",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "User",
+        "icon": "user",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "f": {
+        "t": "Web app",
+        "s": "React",
+        "tone": "green",
+        "icon": "browser",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "Movie API",
+        "s": "REST",
+        "tone": "blue",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "c": {
+        "t": "CDN",
+        "s": "app files, posters",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "f"
+       ],
+       [
+        "f",
+        "a"
+       ],
+       [
+        "f",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "table": [
+      [
+       "Way",
+       "Choose for"
+      ],
+      [
+       "SPA",
+       "Apps behind a login"
+      ],
+      [
+       "SSR",
+       "Public pages, SEO, fast first view"
+      ],
+      [
+       "Static",
+       "Content that rarely changes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Components",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "App",
+        "s": "header, router, footer",
+        "tone": "purple",
+        "at": [
+         2,
+         1
+        ],
+        "w": 2
+       },
+       "s": {
+        "t": "Search page",
+        "tone": "yellow",
+        "at": [
+         1,
+         2
+        ],
+        "w": 2
+       },
+       "d": {
+        "t": "Details page",
+        "tone": "yellow",
+        "at": [
+         3,
+         2
+        ],
+        "w": 2
+       },
+       "b": {
+        "t": "Search bar",
+        "tone": "blue",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "l": {
+        "t": "Movie list",
+        "s": "cards",
+        "tone": "blue",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "i": {
+        "t": "Info",
+        "tone": "green",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "c": {
+        "t": "Similar",
+        "tone": "green",
+        "at": [
+         4,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "s"
+       ],
+       [
+        "a",
+        "d"
+       ],
+       [
+        "s",
+        "b"
+       ],
+       [
+        "s",
+        "l"
+       ],
+       [
+        "d",
+        "i"
+       ],
+       [
+        "d",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Shared: Button, Input, Modal. State lives in the lowest common parent."
+    }
+   ]
+  },
+  {
+   "title": "Data and API",
+   "span": 6,
+   "blocks": [
+    {
+     "code": "GET /api/movies?q=avengers&cursor=...\n\n{ \"results\": [\n    { \"id\": 1, \"title\": \"Avengers\",\n      \"poster\": \"...\", \"rating\": 8.5 } ],\n  \"nextCursor\": \"abc\" }"
+    },
+    {
+     "points": [
+      "REST or GraphQL. Live data: SSE or WebSocket",
+      "Wait for typing to stop, cancel old requests",
+      "Plan loading, empty and error states"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tools and quality",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Area",
+       "Examples"
+      ],
+      [
+       "Framework",
+       "React, Next.js"
+      ],
+      [
+       "Server state",
+       "TanStack Query"
+      ],
+      [
+       "Look",
+       "Design system, Tailwind"
+      ],
+      [
+       "Speed",
+       "Code splitting, lazy images, caching"
+      ],
+      [
+       "Security",
+       "Stop XSS and CSRF, HTTPS"
+      ],
+      [
+       "Accessibility",
+       "Semantic HTML, keyboard, contrast"
+      ],
+      [
+       "After release",
+       "Error tracking, web vitals, A/B tests"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Key decisions to say aloud",
+  "steps": [
+   [
+    "SPA, SSR or static?",
+    "SEO, first load"
+   ],
+   [
+    "Where is the state?",
+    "Server or client"
+   ],
+   [
+    "One app or micro frontends?",
+    "Team size"
+   ],
+   [
+    "What if it is offline or slow?",
+    "Loading, errors, cache"
+   ]
+  ]
+ }
+}

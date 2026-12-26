@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" style="--track:#5b4eb0;--track-dark:#a07be8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistency Models, ACID, and PACELC · System Design</title>
+<meta name="description" content="Pick the weakest guarantee that still protects the business rule - and remember the everyday latency cost of stronger ones.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="note" data-up="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side" aria-label="Main menu">
+<a class="brand" href="../index.html"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500Zm0 15A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg></span>Learning Notebook</a>
+<a class="side-link" href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.500"/><rect x="13" y="4" width="7" height="5" rx="1.500"/><rect x="13" y="11" width="7" height="9" rx="1.500"/><rect x="4" y="15" width="7" height="5" rx="1.500"/></svg><span>Overview</span></a>
+<p class="side-title">Tracks</p>
+<nav aria-label="Tracks"><a class="side-link" style="--track:#c4632f;--track-dark:#d97a48" href="../dsa/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="m10.700 7.200-3.500 8.500M13.300 7.200l3.500 8.500"/></svg><span>DSA</span><b>2</b></a><a class="side-link" style="--track:#5b4eb0;--track-dark:#a07be8" href="../system-design/index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><span>System Design</span><b>50</b></a><a class="side-link" style="--track:#0f86b8;--track-dark:#2496c0" href="../backend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><span>Backend</span></a><a class="side-link" style="--track:#4f8a3a;--track-dark:#64a04f" href="../frontend/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/></svg><span>Frontend System Design</span><b>4</b></a><a class="side-link" style="--track:#b8478a;--track-dark:#d9609a" href="../lld/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/><path d="M11 7.500h5.500V13M13 16.500H7.500V11"/></svg><span>Low-Level Design</span></a><a class="side-link" style="--track:#a8811a;--track-dark:#b3902c" href="../applied-ai/index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 2-5.600 2L12 18.500 10.100 13l-5.600-2 5.600-2ZM19 16v4M17 18h4"/></svg><span>FDE &amp; Applied AI</span><b>1</b></a></nav>
+<p class="side-title">System Design</p><nav><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>All sections</span></a><a class="side-link" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></svg><span>Revision</span><b>34</b></a><details><summary>Interview Method<b>3</b></summary><a href="delivery-framework.html">READ → HD Framework</a><a href="back-of-the-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a href="common-patterns.html">Common Patterns for Scaling Systems</a></details><details><summary>Foundations<b>7</b></summary><a href="scaling-fundamentals.html">Scale From Zero to Millions of Users</a><a href="latency-and-throughput.html">Latency and Throughput</a><a href="api-protocols.html">REST vs GraphQL vs gRPC</a><a href="forward-and-reverse-proxy.html">Forward Proxy and Reverse Proxy</a><a href="load-balancer.html">Load Balancer</a><a href="hashing.html">Hashing</a><a href="leader-election.html">Leader Election</a></details><details><summary>Data Modeling<b>2</b></summary><a href="data-modeling.html">Data Modeling Approach</a><a href="schema-design.html">Schema Design: Keys, Indexes, Normalization</a></details><details><summary>Indexing<b>5</b></summary><a href="db-indexing.html">How Database Indexes Work</a><a href="btree-vs-lsm.html">B+ Tree vs LSM Tree</a><a href="index-optimization.html">Index Optimization Patterns</a><a href="geospatial-indexes.html">Geospatial Indexes</a><a href="inverted-index.html">Inverted Index (Full-Text Search)</a></details><details><summary>Scaling Reads<b>4</b></summary><a href="scaling-reads.html">Scaling Reads: Diagnose and Design</a><a href="query-tuning-and-read-models.html">Query Tuning and Read Models</a><a href="read-replicas.html">Read Replicas: Routing and Freshness</a><a href="cdn-and-edge-caching.html">CDN and Edge Caching</a></details><details><summary>Caching<b>4</b></summary><a href="caching.html">Caching</a><a href="cache-consistency.html">Cache Consistency</a><a href="distributed-cache.html">Distributed Cache Architecture</a><a href="cache-failures.html">Cache Failures and Operations</a></details><details><summary>Sharding<b>4</b></summary><a href="sharding.html">Sharding: When and Why</a><a href="shard-keys.html">Shard Keys and Strategies</a><a href="sharded-queries.html">Routing and Cross-Shard Operations</a><a href="resharding-and-hotspots.html">Hotspots and Resharding</a></details><details><summary>Consistent Hashing<b>4</b></summary><a href="consistent-hashing.html">Consistent Hashing</a><a href="virtual-nodes.html">Virtual Nodes, Weights, and Hot Keys</a><a href="ring-routing-and-replication.html">Ring Routing, Replication, and Failover</a><a href="ring-membership-changes.html">Membership Changes and Rebalancing</a></details><details open><summary>CAP and Consistency<b>3</b></summary><a href="cap-fundamentals.html">What CAP Actually Says</a><a href="consistency-models.html" aria-current="page">Consistency Models, ACID, and PACELC</a><a href="quorums-and-conflicts.html">Quorums, Consensus, and Conflicts</a></details><details><summary>PostgreSQL<b>5</b></summary><a href="postgresql.html">PostgreSQL: When and How to Use It</a><a href="postgresql-indexing.html">PostgreSQL Indexing and Query Plans</a><a href="postgresql-transactions.html">PostgreSQL Transactions, MVCC, and WAL</a><a href="postgresql-replication.html">PostgreSQL Replication, Backups and Pools</a><a href="postgresql-scaling.html">Scaling PostgreSQL: Partitioning and Sharding</a></details><details><summary>Design Questions<b>9</b></summary><a href="url-shortener.html">URL Shortener: Requirements, Data and API</a><a href="url-shortener-read-path.html">URL Shortener: Read Path</a><a href="url-shortener-write-path.html">URL Shortener: Write Path and Short Codes</a><a href="url-shortener-scaling.html">URL Shortener: Scaling and Numbers</a><a href="url-shortener-failures.html">URL Shortener: Failures and Operations</a><a href="ticket-booking.html">Ticket Booking: CAP per Feature</a><a href="product-details-cache.html">Product Details Cache</a><a href="sharding-a-social-platform.html">Sharding a Social Platform</a><a href="elastic-cache.html">Elastic Cache on a Hash Ring</a></details></nav>
+</aside>
+<div class="shade" hidden></div>
+<div class="main">
+<header class="top">
+<button class="icon menu" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="top-title" href="../system-design/index.html">System Design</a>
+<button class="search-open" type="button" aria-label="Search notes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><span>Search notes</span><kbd>/</kbd></button>
+<button class="icon theme" type="button" aria-label="Switch light or dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg></button>
+</header>
+<div class="view"><main id="main"><article class="card"><div class="head"><p class="crumb"><a href="index.html">System Design</a> / CAP and Consistency</p><h1>Consistency Models, ACID, and PACELC</h1><p>Pick the weakest guarantee that still protects the business rule - and remember the everyday latency cost of stronger ones.</p><p class="chips"><span>CAP C vs ACID C</span><span>Consistency spectrum</span><span>Session guarantees</span><span>PACELC</span></p><p class="meta">Added 18 Oct 2026</p></div><div class="gallery n1"><figure><button class="zoom" type="button" data-full="../media/system-design/cap-theorem/cap-consistency-models-acid-and-pacelc.webp" aria-label="Open image full size"><img src="../media/system-design/cap-theorem/cap-consistency-models-acid-and-pacelc.webp" alt="CAP consistency versus ACID, isolation, session guarantees, consistency spectrum, CP/AP behavior, PACELC, and feature-level decisions." loading="lazy" decoding="async"></button><figcaption>Consistency models, ACID, and PACELC</figcaption></figure></div><section class="s-quick-revision"><h2 id="quick-revision">Quick Revision</h2><ul>
+<li>CAP C = linearizability; ACID C = invariants; isolation, atomicity, durability are separate.</li>
+<li>Linearizable &gt; sequential: both have one order, only linearizable respects real time.</li>
+<li>Strict serializable = serializable + real-time order (often the real booking need).</li>
+<li>Session guarantees (read-your-writes, monotonic reads) make AP feel right to users.</li>
+<li><strong>PACELC:</strong> if Partitioned → A or C; Else → Latency or C.</li>
+</ul>
+</section><section class="s-cap-vs-acid"><h2 id="cap-vs-acid">CAP vs ACID</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Question</th>
+<th>Mechanisms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CAP consistency</td>
+<td>Atomic op in real-time order?</td>
+<td>Leader, quorum, consensus, fencing</td>
+</tr>
+<tr>
+<td>ACID consistency</td>
+<td>Invariants preserved per transaction?</td>
+<td>Constraints, validation</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>How do concurrent transactions interleave?</td>
+<td>Locks, MVCC, serializable validation</td>
+</tr>
+<tr>
+<td>Atomicity</td>
+<td>All-or-nothing commit?</td>
+<td>WAL, transaction protocol</td>
+</tr>
+<tr>
+<td>Durability</td>
+<td>Survives failures?</td>
+<td>Replicated log, fsync, backups</td>
+</tr>
+</tbody></table>
+</div><p>&quot;ACID database&quot; says nothing about partition behavior. A key can be linearizable without multi-key transactions; an AP counter can keep its invariant without linearizable reads.</p>
+</section><section class="s-consistency-spectrum"><h2 id="consistency-spectrum">Consistency spectrum</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Promise</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linearizable</td>
+<td>Latest completed op, real-time order</td>
+<td>Locks, inventory ownership, leader state</td>
+</tr>
+<tr>
+<td>Strict serializable</td>
+<td>Serializable + real time</td>
+<td>Financial/reservation transactions</td>
+</tr>
+<tr>
+<td>Serializable</td>
+<td>Equivalent to some serial order</td>
+<td>Multi-row invariants</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td>One order, not real time</td>
+<td>Some replicated state machines</td>
+</tr>
+<tr>
+<td>Causal</td>
+<td>Dependent ops in order</td>
+<td>Replies, collaborative workflows</td>
+</tr>
+<tr>
+<td>Read-your-writes</td>
+<td>See your own updates</td>
+<td>Profiles, carts</td>
+</tr>
+<tr>
+<td>Monotonic reads</td>
+<td>View never goes backwards</td>
+<td>Sessions across replicas</td>
+</tr>
+<tr>
+<td>Monotonic writes</td>
+<td>Your writes applied in order</td>
+<td>Ordered settings</td>
+</tr>
+<tr>
+<td>Bounded staleness</td>
+<td>≤ K versions or T time behind</td>
+<td>Catalog, dashboards</td>
+</tr>
+<tr>
+<td>Eventual</td>
+<td>Converge once writes stop</td>
+<td>Search, analytics</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Session tricks:</strong> session token/min version; never route back to an older replica; writes-follow-reads; sticky sessions.</li>
+<li><strong>Read-your-writes in AP:</strong> return a version token; route to a replica that applied it, wait, fall back to the write authority, or show &quot;not yet visible&quot;.</li>
+<li><strong>Expose staleness:</strong> <code>version</code>/<code>lastUpdatedAt</code>, non-final indicators, fail closed for security/money.</li>
+</ul>
+</section><section class="s-pacelc-and-latency"><h2 id="pacelc-and-latency">PACELC and latency</h2><ul>
+<li><strong>Sync cross-region quorum:</strong> stronger, waits for WAN latency.</li>
+<li><strong>Local write + async replication:</strong> fast; stale remote reads, possible failover loss.</li>
+<li><strong>Bounded-staleness local read:</strong> fast with a declared freshness limit.</li>
+<li><strong>Global linearizable read:</strong> stronger ordering, more tail latency.</li>
+</ul>
+<pre tabindex="0"><code>local async ack           ≈ 5 ms + processing
+cross-region majority ack ≈ 70 ms + processing   → ~65 ms is the price of strong writes
+
+staleness ≈ queue delay + network + apply + retry/backoff + measurement error
+SLA (99.99%) ≠ CAP availability: CP can beat the SLA; AP can miss it</code></pre></section><section class="s-trade-offs"><h2 id="trade-offs">Trade-offs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Benefit</th>
+<th>Cost / risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linearizable reads</td>
+<td>Simple latest-value model</td>
+<td>Coordination; partition-unavailable</td>
+</tr>
+<tr>
+<td>Bounded staleness</td>
+<td>Predictable freshness, lower latency</td>
+<td>App tolerates stale window</td>
+</tr>
+<tr>
+<td>Eventual</td>
+<td>Available, fast</td>
+<td>No immediate freshness; repair mandatory</td>
+</tr>
+<tr>
+<td>Read-your-writes</td>
+<td>Good UX without global strong</td>
+<td>Session routing/tokens</td>
+</tr>
+<tr>
+<td>Cross-region quorum</td>
+<td>Strong multi-region</td>
+<td>WAN latency on critical path</td>
+</tr>
+<tr>
+<td>Local write + async</td>
+<td>Low latency</td>
+<td>Stale remote reads, harder failover</td>
+</tr>
+</tbody></table>
+</div></section><section class="s-failure-modes"><h2 id="failure-modes">Failure modes</h2><ul>
+<li><strong>Read-your-writes breaks after region switch:</strong> min-version token, stickiness, leader fallback.</li>
+<li><strong>Monotonic reads go backwards:</strong> track last-seen version; route or wait.</li>
+<li><strong>&quot;Up&quot; but serving stale data:</strong> measure staleness, divergence, session violations.</li>
+<li><strong>Cross-region quorum p99 explodes:</strong> topology-aware placement, fewer sync regions, deadlines.</li>
+</ul>
+</section><section class="s-interview-practice"><h2 id="interview-practice">Interview practice</h2><details class="q"><summary><span>Linearizability vs serializability?</span></summary><div class="a"><p>Linearizable: real-time order per object. Serializable: transactions in some serial order. Strict serializable: both - often what multi-record booking needs.</p>
+</div></details><details class="q"><summary><span>High availability vs CAP availability?</span></summary><div class="a"><p>HA is an uptime goal; CAP A is the theoretical promise that every non-failing node responds during a partition.</p>
+</div></details><details class="q"><summary><span>What does PACELC add?</span></summary><div class="a"><p>The everyday trade-off: even without a partition, stronger consistency costs coordination latency.</p>
+</div></details><details class="q"><summary><span>Make a social profile AP but show users their own update?</span></summary><div class="a"><p>Write locally, return a version token, read from a replica that has applied it. Others may briefly see the old profile.</p>
+</div></details><details class="q"><summary><span>Is eventual consistency &quot;randomly wrong forever&quot;?</span></summary><div class="a"><p>No - replicas converge if writes stop and repair works; still needs conflict ordering, anti-entropy, tombstones, monitoring.</p>
+</div></details><details class="q"><summary><span>What is causal consistency good for?</span></summary><div class="a"><p>Keeping dependent actions ordered (reply after post) without globally ordering everything - better latency than linearizability.</p>
+</div></details></section><nav class="pager" aria-label="More notes"><a class="prev" href="cap-fundamentals.html"><small>Previous</small>What CAP Actually Says</a><a class="next" href="quorums-and-conflicts.html"><small>Next</small>Quorums, Consensus, and Conflicts</a></nav></article></main><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#quick-revision">Quick Revision</a><a href="#cap-vs-acid">CAP vs ACID</a><a href="#consistency-spectrum">Consistency spectrum</a><a href="#pacelc-and-latency">PACELC and latency</a><a href="#trade-offs">Trade-offs</a><a href="#failure-modes">Failure modes</a><a href="#interview-practice">Interview practice</a></nav></div>
+</div>
+</div>
+<dialog class="search" aria-label="Search notes"><input type="search" placeholder="Search all notes" aria-label="Search all notes" autocomplete="off"><div class="results"></div></dialog>
+<dialog class="viewer" aria-label="Image"><button class="icon close" type="button" aria-label="Close image">✕</button><div class="stage"><img alt=""></div></dialog>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

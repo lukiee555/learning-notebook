@@ -1,0 +1,301 @@
+{
+ "title": "B+ Tree or LSM Tree",
+ "subtitle": "Two ways to find a key fast, with opposite costs",
+ "aside": "B+ tree: steady reads. LSM tree: very fast writes.",
+ "icon": "db",
+ "tall": true,
+ "panels": [
+  {
+   "title": "B+ tree",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "r": {
+        "t": "100 | 300 | 500",
+        "s": "root page",
+        "tone": "blue",
+        "at": [
+         2,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "10  50  90",
+        "tone": "green",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "110  180  250",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "320  350  400",
+        "s": "id 350 is here",
+        "tone": "orange",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "d": {
+        "t": "510  680  900",
+        "tone": "green",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ],
+       [
+        "r",
+        "c"
+       ],
+       [
+        "r",
+        "d"
+       ],
+       [
+        "a",
+        "b",
+        "",
+        "line"
+       ],
+       [
+        "b",
+        "c",
+        "",
+        "line"
+       ],
+       [
+        "c",
+        "d",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "points": [
+      "Each box is one disk page with hundreds of keys, so 3 to 4 levels hold millions of rows",
+      "**One key:** walk from the root to one leaf",
+      "**Range:** find the first key, then follow the linked leaves",
+      "**Write:** change the page in place, split it when full"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "LSM tree",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Log",
+       "s": "safe on disk",
+       "tone": "purple",
+       "icon": "doc"
+      },
+      {
+       "t": "MemTable",
+       "s": "sorted, in memory",
+       "tone": "yellow",
+       "icon": "bolt"
+      },
+      {
+       "t": "SSTable",
+       "s": "sorted file, never changed",
+       "tone": "blue",
+       "icon": "doc"
+      },
+      {
+       "t": "Compaction",
+       "s": "merges files",
+       "tone": "green",
+       "icon": "gear"
+      }
+     ]
+    },
+    {
+     "title": "Reading: newest first",
+     "flow": [
+      "MemTable",
+      {
+       "t": "Bloom filter",
+       "s": "skips files",
+       "tone": "yellow"
+      },
+      {
+       "t": "SSTables",
+       "tone": "blue"
+      },
+      {
+       "t": "Newest value wins",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "points": [
+      "Writes only append, so they are very fast",
+      "A delete writes a marker, removed later by compaction"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "B-tree or B+ tree?",
+   "span": 6,
+   "blocks": [
+    {
+     "points": [
+      "**B-tree:** any node may hold the row or its pointer",
+      "**B+ tree:** inner nodes only guide, the leaves hold the data",
+      "Leaves are linked, so ranges are quick",
+      "Most databases that say \"B-tree\" use something close to a B+ tree"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "LSM: pick two",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "w": {
+        "t": "Fast writes",
+        "tone": "red",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "r": {
+        "t": "Fast reads",
+        "tone": "blue",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "s": {
+        "t": "Little space",
+        "tone": "purple",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "w",
+        "r",
+        "",
+        "line"
+       ],
+       [
+        "w",
+        "s",
+        "",
+        "line"
+       ],
+       [
+        "r",
+        "s",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Compaction moves the cost between the three. If it falls behind, files pile up, reads slow down and writes stall."
+    }
+   ]
+  },
+  {
+   "title": "Compared",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Need",
+       "B+ tree",
+       "LSM tree"
+      ],
+      [
+       "Reads",
+       "One path, steady",
+       "May check several files"
+      ],
+      [
+       "Ranges, ORDER BY",
+       "Very good",
+       "Good, but merges files"
+      ],
+      [
+       "Heavy writes",
+       "Random page writes, page splits",
+       "Append and flush in batches"
+      ],
+      [
+       "Watch out for",
+       "Bloat, page splits, many extra indexes",
+       "Compaction backlog, delete markers"
+      ],
+      [
+       "Used in",
+       "PostgreSQL, MySQL InnoDB",
+       "Cassandra, RocksDB, ScyllaDB"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Say your workload first",
+  "steps": [
+   [
+    "Mixed reads and writes?",
+    "B+ tree"
+   ],
+   [
+    "Ranges and ORDER BY?",
+    "B+ tree"
+   ],
+   [
+    "Endless writes, logs, metrics?",
+    "LSM tree"
+   ],
+   [
+    "Not sure?",
+    "B+ tree, then measure"
+   ]
+  ]
+ }
+}

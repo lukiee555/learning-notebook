@@ -1,0 +1,199 @@
+{
+ "title": "Keys and Constraints",
+ "subtitle": "Let the database enforce the rules",
+ "aside": "Checks in the app alone can race. The database is the last safety net.",
+ "icon": "lock",
+ "panels": [
+  {
+   "title": "Two tables",
+   "span": 6,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "table": [
+         [
+          "users",
+          ""
+         ],
+         [
+          "id",
+          "PRIMARY KEY"
+         ],
+         [
+          "email",
+          "UNIQUE"
+         ],
+         [
+          "username",
+          "UNIQUE"
+         ],
+         [
+          "created_at",
+          "NOT NULL"
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "table": [
+         [
+          "posts",
+          ""
+         ],
+         [
+          "id",
+          "PRIMARY KEY"
+         ],
+         [
+          "user_id",
+          "FOREIGN KEY"
+         ],
+         [
+          "content",
+          "NOT NULL"
+         ],
+         [
+          "created_at",
+          "NOT NULL"
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "posts.user_id",
+        "tone": "green",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "u": {
+        "t": "users.id",
+        "tone": "blue",
+        "at": [
+         2,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "u",
+        "must exist"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Why each rule exists",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Rule",
+       "Protects you from"
+      ],
+      [
+       "PRIMARY KEY",
+       "No stable identity. Do not use email, it changes"
+      ],
+      [
+       "FOREIGN KEY",
+       "A post by a user who does not exist"
+      ],
+      [
+       "UNIQUE",
+       "Duplicates, such as two likes"
+      ],
+      [
+       "NOT NULL",
+       "Missing required values"
+      ],
+      [
+       "CHECK",
+       "Bad values, such as price below 0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One user, two likes at the same time",
+   "span": 7,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Request A",
+       "Database",
+       "Request B"
+      ],
+      "messages": [
+       [
+        "Request A",
+        "Database",
+        "any like? no"
+       ],
+       [
+        "Request B",
+        "Database",
+        "any like? no"
+       ],
+       [
+        "Request A",
+        "Database",
+        "insert"
+       ],
+       [
+        "Request B",
+        "Database",
+        "insert: duplicate!"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "The fix",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "PRIMARY KEY (user_id, post_id)\n\nINSERT INTO likes (user_id, post_id)\nVALUES (?, ?)\nON CONFLICT DO NOTHING;"
+    },
+    {
+     "text": "The second insert does nothing, so a retry is safe too."
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Rule to remember",
+  "steps": [
+   [
+    "Must be true always?",
+    "Put it in the database"
+   ],
+   [
+    "Two steps must agree?",
+    "Use a transaction"
+   ],
+   [
+    "May be sent twice?",
+    "Make it safe to repeat"
+   ]
+  ]
+ }
+}

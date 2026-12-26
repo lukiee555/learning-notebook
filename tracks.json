@@ -1,0 +1,411 @@
+{
+  "title": "Learning Notebook",
+  "sheetStyle": "clean",
+  "tracks": [
+    {
+      "id": "dsa",
+      "title": "DSA",
+      "about": "Every question of the course, in study order, with Java and Python side by side.",
+      "color": "#c4632f",
+      "sections": [
+        {
+          "id": "binary-trees",
+          "title": "Binary Trees"
+        },
+        {
+          "id": "binary-search-trees",
+          "title": "Binary Search Trees"
+        },
+        {
+          "id": "graphs",
+          "title": "Graphs"
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic Programming"
+        },
+        {
+          "id": "arrays",
+          "title": "Arrays"
+        },
+        {
+          "id": "hashing",
+          "title": "Hashing"
+        },
+        {
+          "id": "sliding-window-2-pointer",
+          "title": "Sliding Window / 2 Pointer"
+        },
+        {
+          "id": "binary-search",
+          "title": "Binary Search"
+        },
+        {
+          "id": "recursion",
+          "title": "Recursion"
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps"
+        },
+        {
+          "id": "stack-queues",
+          "title": "Stack / Queues"
+        },
+        {
+          "id": "greedy-algorithms",
+          "title": "Greedy Algorithms"
+        },
+        {
+          "id": "linked-list",
+          "title": "Linked-List"
+        },
+        {
+          "id": "strings-basic-and-medium",
+          "title": "Strings (Basic and Medium)"
+        },
+        {
+          "id": "sorting",
+          "title": "Sorting"
+        },
+        {
+          "id": "tries",
+          "title": "Tries"
+        },
+        {
+          "id": "bit-manipulation",
+          "title": "Bit Manipulation"
+        },
+        {
+          "id": "strings-advanced-algo",
+          "title": "Strings (Advanced Algo)"
+        },
+        {
+          "id": "maths",
+          "title": "Maths"
+        }
+      ],
+      "course": "dsa-course.json",
+      "languages": [
+        "java",
+        "python"
+      ],
+      "colorDark": "#d97a48",
+      "icon": "tree"
+    },
+    {
+      "id": "system-design",
+      "title": "System Design",
+      "about": "Building blocks, deep dives and full designs for high-level design rounds.",
+      "color": "#5b4eb0",
+      "sections": [
+        {
+          "id": "interview-method",
+          "title": "Interview Method"
+        },
+        {
+          "id": "foundations",
+          "title": "Foundations"
+        },
+        {
+          "id": "data-modeling",
+          "title": "Data Modeling"
+        },
+        {
+          "id": "indexing",
+          "title": "Indexing"
+        },
+        {
+          "id": "scaling-reads",
+          "title": "Scaling Reads"
+        },
+        {
+          "id": "caching",
+          "title": "Caching"
+        },
+        {
+          "id": "sharding",
+          "title": "Sharding"
+        },
+        {
+          "id": "consistent-hashing",
+          "title": "Consistent Hashing"
+        },
+        {
+          "id": "cap-theorem",
+          "title": "CAP and Consistency"
+        },
+        {
+          "id": "postgresql",
+          "title": "PostgreSQL"
+        },
+        {
+          "id": "scaling-writes",
+          "title": "Scaling Writes"
+        },
+        {
+          "id": "real-time-updates",
+          "title": "Real-time Updates"
+        },
+        {
+          "id": "contention",
+          "title": "Dealing with Contention"
+        },
+        {
+          "id": "multi-step-processes",
+          "title": "Multi-step Processes"
+        },
+        {
+          "id": "large-blobs",
+          "title": "Handling Large Blobs"
+        },
+        {
+          "id": "long-running-tasks",
+          "title": "Long Running Tasks"
+        },
+        {
+          "id": "questions",
+          "title": "Design Questions"
+        }
+      ],
+      "colorDark": "#a07be8",
+      "icon": "layers"
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "about": "Spring Boot, multithreading, Kafka, Docker and Kubernetes.",
+      "color": "#0f86b8",
+      "sections": [
+        {
+          "id": "introduction-to-spring-boot",
+          "title": "Introduction to Spring Boot"
+        },
+        {
+          "id": "spring-web-mvc",
+          "title": "Spring Web MVC"
+        },
+        {
+          "id": "spring-data-jpa-and-hibernate",
+          "title": "Spring Data JPA & Hibernate"
+        },
+        {
+          "id": "production-ready-features",
+          "title": "Production Ready Features"
+        },
+        {
+          "id": "spring-security-i",
+          "title": "Spring Security I"
+        },
+        {
+          "id": "spring-security-ii",
+          "title": "Spring Security II"
+        },
+        {
+          "id": "spring-testing",
+          "title": "Spring Testing"
+        },
+        {
+          "id": "deployment-and-ci-cd",
+          "title": "Deployment & CI/CD"
+        },
+        {
+          "id": "spring-ai",
+          "title": "Spring AI"
+        },
+        {
+          "id": "aspect-oriented-programming",
+          "title": "Aspect-Oriented Programming"
+        },
+        {
+          "id": "caching-and-transactions",
+          "title": "Caching & Transactions"
+        },
+        {
+          "id": "microservices-i",
+          "title": "Microservices I"
+        },
+        {
+          "id": "microservices-ii",
+          "title": "Microservices II"
+        },
+        {
+          "id": "apache-kafka",
+          "title": "Apache Kafka"
+        },
+        {
+          "id": "docker-and-docker-compose",
+          "title": "Docker & Docker Compose"
+        },
+        {
+          "id": "kubernetes-i",
+          "title": "Kubernetes I"
+        },
+        {
+          "id": "kubernetes-ii",
+          "title": "Kubernetes II"
+        },
+        {
+          "id": "async-and-blocking-task-scheduling",
+          "title": "Async & Blocking Task Scheduling"
+        },
+        {
+          "id": "project-reactor",
+          "title": "Project Reactor"
+        },
+        {
+          "id": "spring-webflux-and-virtual-threads",
+          "title": "Spring WebFlux & Virtual Threads"
+        },
+        {
+          "id": "java-multithreading",
+          "title": "Java Multithreading"
+        },
+        {
+          "id": "more-backend-topics",
+          "title": "More Backend Topics"
+        }
+      ],
+      "colorDark": "#2496c0",
+      "icon": "server"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend System Design",
+      "about": "Interview method, performance, networking, security and more.",
+      "color": "#4f8a3a",
+      "sections": [
+        {
+          "id": "interview-method",
+          "title": "Interview Method"
+        },
+        {
+          "id": "networking",
+          "title": "Networking"
+        },
+        {
+          "id": "communication",
+          "title": "Communication"
+        },
+        {
+          "id": "security",
+          "title": "Security"
+        },
+        {
+          "id": "testing",
+          "title": "Testing"
+        },
+        {
+          "id": "performance",
+          "title": "Performance"
+        },
+        {
+          "id": "database-and-caching",
+          "title": "Database & Caching"
+        },
+        {
+          "id": "logging-and-monitoring",
+          "title": "Logging & Monitoring"
+        },
+        {
+          "id": "accessibility",
+          "title": "Accessibility"
+        },
+        {
+          "id": "offline-support",
+          "title": "Offline Support"
+        },
+        {
+          "id": "low-level-design",
+          "title": "Low Level Design"
+        },
+        {
+          "id": "high-level-design",
+          "title": "High Level Design"
+        },
+        {
+          "id": "system-design",
+          "title": "System Design"
+        },
+        {
+          "id": "interview-questions",
+          "title": "Interview Questions"
+        }
+      ],
+      "colorDark": "#64a04f",
+      "icon": "window"
+    },
+    {
+      "id": "lld",
+      "title": "Low-Level Design",
+      "about": "Class design, concurrency and problem breakdowns.",
+      "color": "#b8478a",
+      "sections": [
+        {
+          "id": "foundations-and-delivery",
+          "title": "Foundations & Delivery"
+        },
+        {
+          "id": "concurrency",
+          "title": "Concurrency"
+        },
+        {
+          "id": "problem-breakdowns",
+          "title": "Problem Breakdowns"
+        }
+      ],
+      "colorDark": "#d9609a",
+      "icon": "blocks"
+    },
+    {
+      "id": "applied-ai",
+      "title": "FDE & Applied AI",
+      "about": "LLMs, RAG, agents, evaluation, production AI and the machine learning behind them.",
+      "color": "#a8811a",
+      "sections": [
+        {
+          "id": "understand-modern-llms",
+          "title": "Understand modern LLMs"
+        },
+        {
+          "id": "llm-application-engineering",
+          "title": "LLM application engineering"
+        },
+        {
+          "id": "rag-and-document-intelligence",
+          "title": "RAG and document intelligence"
+        },
+        {
+          "id": "agentic-ai-mcp-and-skills",
+          "title": "Agentic AI, MCP and Skills"
+        },
+        {
+          "id": "ai-evaluation-reliability-and-security",
+          "title": "AI evaluation, reliability and security"
+        },
+        {
+          "id": "fine-tuning-open-weight-models-and-multimodal-ai",
+          "title": "Fine-tuning, open-weight models and multimodal AI"
+        },
+        {
+          "id": "production-ai-and-ai-system-design",
+          "title": "Production AI and AI system design"
+        },
+        {
+          "id": "forward-deployed-engineering",
+          "title": "Forward Deployed Engineering"
+        },
+        {
+          "id": "machine-learning-basics",
+          "title": "Machine Learning Basics"
+        },
+        {
+          "id": "deep-learning-basics",
+          "title": "Deep Learning Basics"
+        }
+      ],
+      "colorDark": "#b3902c",
+      "icon": "spark"
+    }
+  ]
+}

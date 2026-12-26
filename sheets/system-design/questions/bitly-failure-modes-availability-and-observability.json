@@ -1,0 +1,343 @@
+{
+ "title": "URL Shortener: When Things Fail",
+ "subtitle": "Keep redirects working, and never send people to the wrong place",
+ "aside": "Redirects matter most. Creating links can wait a little.",
+ "icon": "server",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Where it can break",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "User",
+        "icon": "user",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "c": {
+        "t": "CDN",
+        "s": "1. outage, misses",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "g": {
+        "t": "Gateway",
+        "s": "2. slow network",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "i": {
+        "t": "ID counter",
+        "s": "3. not reachable",
+        "tone": "red",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "w": {
+        "t": "Create service",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "r": {
+        "t": "Redirect service",
+        "s": "4. viral link",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "p": {
+        "t": "Primary DB",
+        "s": "5. fails",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "k": {
+        "t": "Redis",
+        "s": "6. outage",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         3,
+         3
+        ]
+       },
+       "s": {
+        "t": "Replicas",
+        "s": "7. lag",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         1,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "c"
+       ],
+       [
+        "c",
+        "g"
+       ],
+       [
+        "g",
+        "w"
+       ],
+       [
+        "g",
+        "r"
+       ],
+       [
+        "i",
+        "w"
+       ],
+       [
+        "w",
+        "p"
+       ],
+       [
+        "r",
+        "k"
+       ],
+       [
+        "k",
+        "p",
+        "miss"
+       ],
+       [
+        "p",
+        "s"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "A link goes viral",
+   "span": 5,
+   "blocks": [
+    {
+     "svg": "<svg viewBox=\"0 0 320 96\"><path d=\"M10 6v76h300\" fill=\"none\" stroke=\"#8c8175\" stroke-width=\"1.5\"/><path d=\"M10 74c60 0 100-2 130-14s26-48 44-48 22 34 48 44 50 12 78 14v12H10z\" fill=\"#e4eef9\" stroke=\"#3b6db3\" stroke-width=\"2\"/><text x=\"16\" y=\"18\" font-size=\"12\" fill=\"#776d63\">requests/s</text><text x=\"306\" y=\"94\" text-anchor=\"end\" font-size=\"12\" fill=\"#776d63\">time</text></svg>"
+    },
+    {
+     "checks": [
+      "Cache the redirect at the CDN",
+      "One request loads, others wait",
+      "More redirect servers",
+      "Rate limit abuse"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cache and CDN",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "CDN down",
+       "Second CDN, or go to the origin with limits"
+      ],
+      [
+       "Many misses",
+       "Single-flight, small local cache"
+      ],
+      [
+       "Old target",
+       "Short TTL, delete on change"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Database",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "Primary fails",
+       "Promote a replica, retry writes with an ID"
+      ],
+      [
+       "Replica lag",
+       "Cache first, then ask the primary"
+      ],
+      [
+       "Too much load",
+       "Pool, replicas, breaker"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ID generator",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Fix"
+      ],
+      [
+       "Counter is down",
+       "Servers keep a spare range of IDs"
+      ],
+      [
+       "Same code twice",
+       "UNIQUE in the database, try again"
+      ],
+      [
+       "Codes run out",
+       "One more character"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What the user gets",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Case",
+       "Answer"
+      ],
+      [
+       "Working link",
+       "302 and the target"
+      ],
+      [
+       "Expired",
+       "410 Gone"
+      ],
+      [
+       "Unknown or deleted",
+       "404 Not Found"
+      ],
+      [
+       "Too many requests",
+       "429, try later"
+      ],
+      [
+       "Create sent twice",
+       "Same result, by idempotency key"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Runbook",
+   "span": 7,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Alert",
+       "tone": "red"
+      },
+      {
+       "t": "What is hit?",
+       "s": "create or redirect",
+       "tone": "yellow"
+      },
+      {
+       "t": "Contain",
+       "s": "limits, breaker",
+       "tone": "orange"
+      },
+      {
+       "t": "Fail over",
+       "tone": "blue"
+      },
+      {
+       "t": "Check",
+       "tone": "green"
+      },
+      {
+       "t": "Tell users",
+       "tone": "purple"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alerts",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "Redirect success rate and p99",
+      "CDN and Redis hit rate",
+      "Replica lag, database connections",
+      "IDs left, queue length"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Three promises",
+  "steps": [
+   [
+    "Protect the origin",
+    "Limits, cache, breaker"
+   ],
+   [
+    "Never a wrong target",
+    "Check expiry and versions"
+   ],
+   [
+    "Recover fast",
+    "Failover, alerts, runbook"
+   ]
+  ]
+ }
+}

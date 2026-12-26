@@ -1,0 +1,391 @@
+{
+ "title": "CDN, Edge and Protecting the Origin",
+ "subtitle": "Answer close to the user, and keep traffic away from the database",
+ "aside": "The origin should see only what nobody else could answer.",
+ "icon": "cloud",
+ "tall": true,
+ "panels": [
+  {
+   "title": "Hit or miss",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "u": {
+        "t": "User",
+        "icon": "user",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "e": {
+        "t": "Edge",
+        "s": "nearest location",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "s": {
+        "t": "Origin shield",
+        "s": "one shared cache",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "o": {
+        "t": "App servers",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         4,
+         1
+        ]
+       },
+       "d": {
+        "t": "Database",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "u",
+        "e"
+       ],
+       [
+        "e",
+        "s",
+        "miss",
+        "dashed"
+       ],
+       [
+        "s",
+        "o",
+        "miss",
+        "dashed"
+       ],
+       [
+        "o",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "GeoDNS or anycast sends each user to the nearest edge. The shield joins misses from all edges into one."
+    }
+   ]
+  },
+  {
+   "title": "Headers",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "Cache-Control: public, max-age=86400,\n  stale-while-revalidate=60\nETag: \"abc123\""
+    },
+    {
+     "table": [
+      [
+       "Content",
+       "Rule"
+      ],
+      [
+       "app.3f2a.js",
+       "New name per version, keep 1 year"
+      ],
+      [
+       "Public page",
+       "Short time, then check again"
+      ],
+      [
+       "Private data",
+       "private or no-store"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Clear old content",
+   "span": 4,
+   "blocks": [
+    {
+     "points": [
+      "**Change the file name:** best for assets",
+      "**Purge** by URL or tag when data changes",
+      "**Short TTL** for the rest"
+     ]
+    },
+    {
+     "crosses": [
+      "Never put one user's page in a shared cache"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Very popular content",
+   "span": 4,
+   "blocks": [
+    {
+     "checks": [
+      "Longer edge time, serve stale while loading",
+      "Several copies of the key",
+      "Single-flight: one request loads",
+      "Prepare the cache before a big event",
+      "Limit per user and per key"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Protect the origin",
+   "span": 4,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Rate limit",
+       "tone": "yellow"
+      },
+      {
+       "t": "Single-flight",
+       "tone": "blue"
+      },
+      {
+       "t": "Circuit breaker",
+       "tone": "orange"
+      },
+      {
+       "t": "Serve old content",
+       "tone": "green"
+      },
+      {
+       "t": "Say no to extra work",
+       "s": "503",
+       "tone": "red"
+      }
+     ],
+     "down": true
+    }
+   ]
+  },
+  {
+   "title": "Shards for reads",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "q": {
+        "t": "Router",
+        "s": "by user_id",
+        "tone": "yellow",
+        "icon": "gear",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Shard A",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Shard B",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard C",
+        "s": "+ replicas",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "q",
+        "a"
+       ],
+       [
+        "q",
+        "b"
+       ],
+       [
+        "q",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "**Good:** one user, one shard. **Costly:** ask every shard, then merge. Limit it, set a timeout, accept a partial answer."
+    }
+   ]
+  },
+  {
+   "title": "Global lists",
+   "span": 6,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Need",
+       "Better than asking all shards"
+      ],
+      [
+       "Trending, top 10",
+       "Count from events, save the result"
+      ],
+      [
+       "Search",
+       "A search index"
+      ],
+      [
+       "Reports",
+       "A warehouse"
+      ],
+      [
+       "Celebrity page",
+       "Its own cache"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Compare",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "CDN",
+       "App cache",
+       "Replicas",
+       "Shards"
+      ],
+      [
+       "Good for",
+       "Public content",
+       "Hot data",
+       "More reads",
+       "More data"
+      ],
+      [
+       "Speed",
+       "Best",
+       "Very fast",
+       "Fast",
+       "Fast on one shard"
+      ],
+      [
+       "Can be old?",
+       "Yes",
+       "Yes",
+       "A little",
+       "On its replicas"
+      ],
+      [
+       "Effort",
+       "Low",
+       "Low",
+       "Medium",
+       "High"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "When it fails",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Problem",
+       "Do"
+      ],
+      [
+       "Edge is down",
+       "Another location or CDN"
+      ],
+      [
+       "Origin overloaded",
+       "Serve stale, drop extra work"
+      ],
+      [
+       "A shard is down",
+       "Its replica, or a partial answer"
+      ],
+      [
+       "Old page after a fix",
+       "Purge now"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "How to approach it",
+  "steps": [
+   [
+    "Public or static?",
+    "CDN"
+   ],
+   [
+    "Repeated?",
+    "App cache"
+   ],
+   [
+    "DB still busy?",
+    "Replicas"
+   ],
+   [
+    "Too big?",
+    "Shard by the common key"
+   ],
+   [
+    "Global top 10?",
+    "Precompute"
+   ],
+   [
+    "Always",
+    "limits and breaker"
+   ]
+  ],
+  "inOrder": true
+ }
+}

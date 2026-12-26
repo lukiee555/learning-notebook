@@ -1,0 +1,275 @@
+{
+ "title": "Forward and Reverse Proxy",
+ "subtitle": "Both stand in the middle, for different sides",
+ "aside": "A forward proxy works for the client. A reverse proxy works for the server.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "Forward proxy",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "Laptop",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "Laptop",
+        "icon": "browser",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "p": {
+        "t": "Forward proxy",
+        "tone": "orange",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "i": {
+        "t": "Internet",
+        "tone": "teal",
+        "icon": "cloud",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "p"
+       ],
+       [
+        "b",
+        "p"
+       ],
+       [
+        "p",
+        "i"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Websites see the proxy, not the laptop."
+    }
+   ]
+  },
+  {
+   "title": "Reverse proxy",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "i": {
+        "t": "Client",
+        "icon": "browser",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "p": {
+        "t": "Reverse proxy",
+        "tone": "orange",
+        "icon": "server",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "a": {
+        "t": "App server",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "b": {
+        "t": "App server",
+        "tone": "green",
+        "icon": "server",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "i",
+        "p"
+       ],
+       [
+        "p",
+        "a"
+       ],
+       [
+        "p",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Clients see one address and never the servers behind it."
+    }
+   ]
+  },
+  {
+   "title": "Compared",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Forward",
+       "Reverse"
+      ],
+      [
+       "Stands in front of",
+       "Clients",
+       "Servers"
+      ],
+      [
+       "Set up by",
+       "Client or company",
+       "Service owner"
+      ],
+      [
+       "Main jobs",
+       "Filter sites, hide clients, cache",
+       "Balance load, TLS, cache, protect"
+      ],
+      [
+       "The other side knows?",
+       "Site does not see the client",
+       "Client does not see the servers"
+      ],
+      [
+       "Examples",
+       "Squid, company proxies",
+       "Nginx, HAProxy, Envoy, AWS ALB, Cloudflare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "One request",
+   "span": 5,
+   "blocks": [
+    {
+     "sequence": {
+      "actors": [
+       "Client",
+       "Proxy",
+       "App"
+      ],
+      "messages": [
+       [
+        "Client",
+        "Proxy",
+        "HTTPS request"
+       ],
+       [
+        "Proxy",
+        "App",
+        "chosen by path, host or load"
+       ],
+       [
+        "App",
+        "Proxy",
+        "response",
+        "dashed"
+       ],
+       [
+        "Proxy",
+        "Client",
+        "compressed, maybe cached",
+        "dashed"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "What a reverse proxy gives you",
+   "span": 7,
+   "blocks": [
+    {
+     "cols": [
+      [
+       {
+        "checks": [
+         "**Load balancing** with health checks",
+         "**TLS** handled in one place",
+         "**Caching** and compression"
+        ]
+       }
+      ],
+      [
+       {
+        "checks": [
+         "**Security:** WAF, rate limits, hidden servers",
+         "**Routing** by URL, host or header",
+         "**Logs** for all traffic"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Careful",
+   "span": 5,
+   "blocks": [
+    {
+     "crosses": [
+      "One proxy is a single point of failure: run two or more",
+      "The app sees the proxy's address: read X-Forwarded-For, but only from your own proxy"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Which one?",
+  "steps": [
+   [
+    "Control what staff can open?",
+    "Forward"
+   ],
+   [
+    "Hide the client?",
+    "Forward"
+   ],
+   [
+    "Spread load over servers?",
+    "Reverse"
+   ],
+   [
+    "TLS, caching, WAF in one place?",
+    "Reverse"
+   ]
+  ]
+ }
+}

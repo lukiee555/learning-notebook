@@ -1,0 +1,328 @@
+{
+ "title": "URL Shortener: Growing Step by Step",
+ "subtitle": "From one database to 100 million daily users",
+ "aside": "Reads are far more than writes, so scale redirects first.",
+ "icon": "cloud",
+ "tall": true,
+ "steps": [
+  "Indexed database",
+  "Redis",
+  "CDN",
+  "Split services",
+  "Replicas",
+  "ID ranges",
+  "Shards"
+ ],
+ "panels": [
+  {
+   "title": "The numbers",
+   "span": 7,
+   "blocks": [
+    {
+     "code": "Redirects  100M users × 5 a day  = 500M a day\nAverage    500M ÷ 86,400         ≈ 5,800 per second\nPeak       × 100 (viral day)     ≈ 580,000 per second\nStorage    1B links × 500 bytes  = 500 GB"
+    },
+    {
+     "text": "**Meaning:** storage fits on one machine. The reads do not."
+    }
+   ]
+  },
+  {
+   "title": "How many codes?",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Length",
+       "Codes (62 characters)"
+      ],
+      [
+       "6",
+       "56.8 billion"
+      ],
+      [
+       "7",
+       "3.5 trillion"
+      ]
+     ]
+    },
+    {
+     "text": "With 1 billion links, 6 or 7 characters are plenty."
+    }
+   ]
+  },
+  {
+   "title": "What a cache saves",
+   "span": 5,
+   "blocks": [
+    {
+     "title": "Reads that reach the database",
+     "bars": [
+      [
+       "No cache",
+       100,
+       "100%",
+       "red"
+      ],
+      [
+       "90% hits",
+       14.5,
+       "14.5%",
+       "green"
+      ]
+     ]
+    },
+    {
+     "code": "5% uncacheable + 95% × (1 - 0.9) = 14.5%"
+    }
+   ]
+  },
+  {
+   "title": "Split reads and writes",
+   "span": 7,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "g": {
+        "t": "Gateway",
+        "tone": "yellow",
+        "icon": "server",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "r": {
+        "t": "Redirect service",
+        "s": "many servers",
+        "tone": "green",
+        "icon": "gear",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "w": {
+        "t": "Create service",
+        "s": "few servers",
+        "tone": "blue",
+        "icon": "gear",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "k": {
+        "t": "Redis and CDN",
+        "tone": "orange",
+        "icon": "bolt",
+        "at": [
+         1,
+         3
+        ]
+       },
+       "s": {
+        "t": "Replicas",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         2,
+         3
+        ]
+       },
+       "p": {
+        "t": "Primary",
+        "tone": "purple",
+        "icon": "db",
+        "at": [
+         3,
+         3
+        ]
+       }
+      },
+      "edges": [
+       [
+        "g",
+        "r"
+       ],
+       [
+        "g",
+        "w"
+       ],
+       [
+        "r",
+        "k"
+       ],
+       [
+        "r",
+        "s"
+       ],
+       [
+        "w",
+        "p"
+       ],
+       [
+        "p",
+        "s"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Each side grows alone."
+    }
+   ]
+  },
+  {
+   "title": "Unique codes without waiting",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Counter",
+       "s": "Redis INCR",
+       "tone": "orange"
+      },
+      {
+       "t": "Range",
+       "s": "1M IDs per server",
+       "tone": "yellow"
+      },
+      {
+       "t": "Base62",
+       "s": "123456 → w7e",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "text": "Regions get different ranges, so they never meet. A lost range leaves a harmless gap."
+    }
+   ]
+  },
+  {
+   "title": "Shard last",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "h": {
+        "t": "hash(short_code)",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 3
+       },
+       "a": {
+        "t": "Shard 1",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Shard 2",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard 3",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "h",
+        "a"
+       ],
+       [
+        "h",
+        "b"
+       ],
+       [
+        "h",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Every lookup has the code, so it always goes to one shard."
+    }
+   ]
+  },
+  {
+   "title": "What to watch at each size",
+   "span": 12,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Stage",
+       "First sign of trouble",
+       "Next step"
+      ],
+      [
+       "One database",
+       "Reads get slower at peak",
+       "Redis"
+      ],
+      [
+       "Redis",
+       "One link takes most of the traffic",
+       "CDN"
+      ],
+      [
+       "Replicas",
+       "New links give 404 for a moment",
+       "Fill the cache on create"
+      ],
+      [
+       "Primary",
+       "Disk or writes near the limit",
+       "Shard by code"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Trade-offs",
+  "steps": [
+   [
+    "Longer cache?",
+    "Faster, but older"
+   ],
+   [
+    "More CDN?",
+    "Faster, costs more"
+   ],
+   [
+    "Shards?",
+    "More room, more work"
+   ],
+   [
+    "Longer codes?",
+    "More links, less pretty"
+   ]
+  ]
+ }
+}

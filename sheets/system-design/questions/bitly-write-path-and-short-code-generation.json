@@ -1,0 +1,294 @@
+{
+ "title": "URL Shortener: Creating a Link",
+ "subtitle": "A short, unique code, even when requests repeat",
+ "aside": "The UNIQUE rule in the database is the final guard.",
+ "icon": "gear",
+ "tall": true,
+ "panels": [
+  {
+   "title": "From form to link",
+   "span": 12,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Form",
+       "s": "URL, alias, expiry",
+       "icon": "browser"
+      },
+      {
+       "t": "Gateway",
+       "s": "login, rate limit",
+       "tone": "yellow",
+       "icon": "server"
+      },
+      {
+       "t": "Check",
+       "s": "URL, alias, abuse",
+       "tone": "green",
+       "icon": "gear"
+      },
+      {
+       "t": "Make code",
+       "tone": "orange",
+       "icon": "star"
+      },
+      {
+       "t": "Save",
+       "s": "database first",
+       "tone": "purple",
+       "icon": "db"
+      },
+      {
+       "t": "Cache",
+       "s": "best effort",
+       "tone": "red",
+       "icon": "bolt"
+      },
+      {
+       "t": "Answer",
+       "s": "201 and short URL",
+       "tone": "teal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "API",
+   "span": 5,
+   "blocks": [
+    {
+     "code": "POST /api/urls\nIdempotency-Key: abc-123\n{ \"longUrl\": \"https://example.com/a\",\n  \"customAlias\": \"design123\",\n  \"expiresAt\": \"2027-12-31\" }\n\n201 { \"shortUrl\": \"https://short.ly/design123\" }\n409 alias is already taken"
+    }
+   ]
+  },
+  {
+   "title": "Table",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Column",
+       "Type",
+       "Why"
+      ],
+      [
+       "short_code",
+       "VARCHAR, primary key",
+       "Fast lookup, unique"
+      ],
+      [
+       "long_url",
+       "TEXT NOT NULL",
+       "The target"
+      ],
+      [
+       "created_at, expires_at",
+       "TIMESTAMP",
+       "Expiry may be empty"
+      ],
+      [
+       "owner_id",
+       "BIGINT, may be empty",
+       "Who can change it"
+      ],
+      [
+       "is_custom_alias",
+       "BOOLEAN",
+       "Chosen or generated"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Counter + Base62: usual choice",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "Next ID",
+       "s": "123456789",
+       "tone": "blue"
+      },
+      {
+       "t": "Base62",
+       "s": "0-9 a-z A-Z",
+       "tone": "yellow"
+      },
+      {
+       "t": "8m0Kx",
+       "tone": "green"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "Never the same number twice",
+      "Short codes, no retries"
+     ]
+    },
+    {
+     "crosses": [
+      "Codes are easy to guess: mix the number first (Sqids or a secret step)"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hash or random + retry",
+   "span": 6,
+   "blocks": [
+    {
+     "flow": [
+      {
+       "t": "hash(URL + salt)",
+       "tone": "blue"
+      },
+      {
+       "t": "First 7 characters",
+       "tone": "yellow"
+      },
+      {
+       "t": "Taken? New salt",
+       "tone": "red"
+      }
+     ]
+    },
+    {
+     "checks": [
+      "No central counter"
+     ]
+    },
+    {
+     "crosses": [
+      "Clashes happen, so check and try again",
+      "Each retry costs time"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Compare",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Way",
+       "Unique",
+       "Guessable",
+       "Use when"
+      ],
+      [
+       "Counter",
+       "Always",
+       "Yes, unless mixed",
+       "You want it simple"
+      ],
+      [
+       "Hash + retry",
+       "After a check",
+       "Hard",
+       "No shared counter"
+      ],
+      [
+       "Random",
+       "After a check",
+       "Very hard",
+       "Links should be hard to find"
+      ],
+      [
+       "Custom alias",
+       "After a check",
+       "Chosen by the user",
+       "Brand names"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alias rules",
+   "span": 5,
+   "blocks": [
+    {
+     "checks": [
+      "3 to 50 letters, digits, - or _",
+      "One form of upper and lower case",
+      "Block words such as admin, api, login",
+      "Check for spam and harmful sites"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "If something fails",
+   "span": 7,
+   "blocks": [
+    {
+     "table": [
+      [
+       "When",
+       "Then"
+      ],
+      [
+       "Counter is down",
+       "Use the spare range, or a DB sequence"
+      ],
+      [
+       "Save fails",
+       "Error, safe to retry"
+      ],
+      [
+       "Cache fails",
+       "Ignore it, the first click will fill it"
+      ],
+      [
+       "Answer is lost",
+       "Same key returns the same link"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "In the browser",
+   "span": 5,
+   "blocks": [
+    {
+     "points": [
+      "States: idle, loading, success, error",
+      "Turn the button off while sending",
+      "Copy button and a clear message",
+      "Browser checks help the user, the server decides"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Remember",
+  "steps": [
+   [
+    "Unique?",
+    "UNIQUE on short_code"
+   ],
+   [
+    "Sent twice?",
+    "Idempotency key"
+   ],
+   [
+    "Order of saving?",
+    "Database first, then cache"
+   ],
+   [
+    "Guessable codes?",
+    "Shuffle the number first"
+   ]
+  ]
+ }
+}

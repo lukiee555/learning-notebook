@@ -1,0 +1,353 @@
+{
+ "title": "CAP Theorem",
+ "subtitle": "When the network splits, you give up consistency or availability",
+ "aside": "Splits will happen, so P is not optional. The real choice is C or A.",
+ "icon": "server",
+ "panels": [
+  {
+   "title": "The three letters",
+   "span": 5,
+   "blocks": [
+    {
+     "table": [
+      [
+       "",
+       "Means",
+       "Does not mean"
+      ],
+      [
+       "C",
+       "Linearizable: reads see the latest write",
+       "The C in ACID"
+      ],
+      [
+       "A",
+       "Every working node answers",
+       "99.99% uptime"
+      ],
+      [
+       "P",
+       "Works even if messages are lost",
+       "Something you can switch off"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Normal day",
+   "span": 3,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "A",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "B",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "c": {
+        "t": "C",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         3,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b",
+        "",
+        "line"
+       ],
+       [
+        "b",
+        "c",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "All talk to each other. You can have **both** C and A."
+    }
+   ]
+  },
+  {
+   "title": "Network split",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "a": {
+        "t": "A",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         1,
+         1
+        ]
+       },
+       "b": {
+        "t": "B",
+        "tone": "green",
+        "icon": "db",
+        "at": [
+         2,
+         1
+        ]
+       },
+       "x": {
+        "t": "✕",
+        "tone": "red",
+        "at": [
+         3,
+         1
+        ]
+       },
+       "c": {
+        "t": "C",
+        "tone": "orange",
+        "icon": "db",
+        "at": [
+         4,
+         1
+        ]
+       }
+      },
+      "edges": [
+       [
+        "a",
+        "b",
+        "",
+        "line"
+       ]
+      ]
+     }
+    },
+    {
+     "cols": [
+      [
+       {
+        "title": "CP",
+        "tone": "blue",
+        "text": "A and B work, C refuses"
+       }
+      ],
+      [
+       {
+        "title": "AP",
+        "tone": "green",
+        "text": "All answer, C may be old"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Consistency models",
+   "span": 4,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Strong to weak",
+       "Promise"
+      ],
+      [
+       "Linearizable",
+       "Latest write"
+      ],
+      [
+       "Sequential",
+       "One agreed order"
+      ],
+      [
+       "Causal",
+       "Cause before effect"
+      ],
+      [
+       "Session",
+       "Your own writes"
+      ],
+      [
+       "Eventual",
+       "Agrees some day"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quorums",
+   "span": 4,
+   "blocks": [
+    {
+     "code": "N = 3 copies, W = 2, R = 2\nR + W > N  →  sets overlap\nmajority = floor(N/2) + 1 = 2"
+    },
+    {
+     "points": [
+      "Overlap helps, but you still need versions and one leader per term",
+      "Raft and Paxos need a majority, so they are CP"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PACELC",
+   "span": 4,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "p": {
+        "t": "Network split?",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 2
+       },
+       "a": {
+        "t": "A or C",
+        "s": "available or consistent",
+        "tone": "red",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "L or C",
+        "s": "fast or consistent",
+        "tone": "blue",
+        "at": [
+         2,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "p",
+        "a",
+        "yes"
+       ],
+       [
+        "p",
+        "b",
+        "no"
+       ]
+      ]
+     }
+    },
+    {
+     "text": "Even on a normal day, waiting for more copies makes requests slower."
+    }
+   ]
+  },
+  {
+   "title": "Ticket booking: one app, both choices",
+   "span": 8,
+   "blocks": [
+    {
+     "table": [
+      [
+       "Feature",
+       "Can be old?",
+       "Rule",
+       "Choice"
+      ],
+      [
+       "Event details, search",
+       "Yes",
+       "Fresh is nice to have",
+       "**AP**"
+      ],
+      [
+       "Seat reservation",
+       "No",
+       "Never sold twice",
+       "**CP**"
+      ],
+      [
+       "Payment",
+       "No",
+       "Never charged twice",
+       "**CP**"
+      ],
+      [
+       "Reviews, analytics",
+       "Yes",
+       "Can be merged later",
+       "**AP**"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Remember",
+   "span": 4,
+   "blocks": [
+    {
+     "crosses": [
+      "\"Pick two of three\"",
+      "\"One label for the whole system\""
+     ]
+    },
+    {
+     "checks": [
+      "\"During a split, for this operation, I choose...\""
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Choose CP or AP for a feature",
+  "steps": [
+   [
+    "Is it replicated?",
+    "assume splits"
+   ],
+   [
+    "What must hold?",
+    "the business rule"
+   ],
+   [
+    "Can it be old?",
+    "yes: AP, no: CP"
+   ],
+   [
+    "Mechanism",
+    "quorum, retries"
+   ],
+   [
+    "Healing",
+    "merge and measure"
+   ]
+  ],
+  "inOrder": true
+ }
+}

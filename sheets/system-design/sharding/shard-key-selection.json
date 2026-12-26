@@ -1,0 +1,168 @@
+{
+ "title": "Shard Key: Good and Risky",
+ "subtitle": "Spread the writes, but keep common reads on one shard",
+ "aside": "Sharding comes after indexes, caches and replicas.",
+ "icon": "db",
+ "panels": [
+  {
+   "title": "Good: the owner of the data",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "q": {
+        "t": "GET /users/42/posts",
+        "s": "hash(42) picks one shard",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 4
+       },
+       "a": {
+        "t": "Shard 1",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "Shard 2",
+        "s": "all posts of 42",
+        "tone": "green",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "Shard 3",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "d": {
+        "t": "Shard 4",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "q",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "checks": [
+      "One read, one shard",
+      "New posts spread over all shards"
+     ]
+    },
+    {
+     "crosses": [
+      "A celebrity can still overload one shard"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Risky: only time",
+   "span": 6,
+   "blocks": [
+    {
+     "graph": {
+      "nodes": {
+       "q": {
+        "t": "All new writes",
+        "tone": "yellow",
+        "at": [
+         1,
+         1
+        ],
+        "w": 4
+       },
+       "a": {
+        "t": "January",
+        "s": "quiet",
+        "at": [
+         1,
+         2
+        ]
+       },
+       "b": {
+        "t": "February",
+        "s": "quiet",
+        "at": [
+         2,
+         2
+        ]
+       },
+       "c": {
+        "t": "March",
+        "s": "quiet",
+        "at": [
+         3,
+         2
+        ]
+       },
+       "d": {
+        "t": "April",
+        "s": "hot",
+        "tone": "red",
+        "at": [
+         4,
+         2
+        ]
+       }
+      },
+      "edges": [
+       [
+        "q",
+        "d"
+       ]
+      ]
+     }
+    },
+    {
+     "crosses": [
+      "Three shards rest while one struggles"
+     ]
+    },
+    {
+     "checks": [
+      "Fix: hash(user_id) for the shard, then split by month inside it, to drop old data easily"
+     ]
+    }
+   ]
+  }
+ ],
+ "rule": {
+  "title": "Before you choose",
+  "steps": [
+   [
+    "Many values?",
+    "High cardinality"
+   ],
+   [
+    "Even load?",
+    "Check the biggest user"
+   ],
+   [
+    "Common read?",
+    "One shard"
+   ],
+   [
+    "Joins across shards?",
+    "Should be rare"
+   ]
+  ]
+ }
+}
